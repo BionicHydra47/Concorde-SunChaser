@@ -1,0 +1,96 @@
+#version 430
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform writeonly image2D printOut;
+layout(rgba32f,binding=1) uniform writeonly image2D opticalStats;
+uniform sampler2D s0,s1,s2,s3,s4,s5,s6,s7,s8;
+uniform float exposure,iris,fmm,phase,frameScale,grain,flareGate,peak,sunRadius,wrapGain;
+uniform vec2 beadXY,moonXY;
+uniform float yOrigin;
+float Y(vec3 s){return dot(s,vec3(.218,.686,.096));}
+uint pcg(uint x){x=x*747796405u+2891336453u;uint y=((x>>((x>>28u)+4u))^x)*277803737u;return (y>>22u)^y;}
+float h(uint x){return float(pcg(x)>>9u)*(1./8388608.);}
+float tri(uint x){return h(x)+h(x+19173u)+h(x+17431u)-1.5;}
+float G(float x){return exp(-x*x);}
+vec3 stock(vec3 E){
+    E=max(vec3(0.),E);
+    float y=max(1.e-8,Y(E));
+    float toe=y/(.00185+y);
+    float density=toe*(1.069*y)/(1.+1.011*y);
+    float sat=mix(.95,.31,smoothstep(1.3,6.65,y));
+    vec3 stock=mix(vec3(1.),E/y,sat)*density;
+    vec3 base=vec3(.017,.029,.063);
+    vec3 dye=pow(max(vec3(0.),stock),vec3(.454545));
+    return base+(1.-base)*dye;
+}
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(p,imageSize(printOut))))return;
+    vec2 uv=(vec2(p)+.5)/vec2(imageSize(printOut)), px=1./vec2(imageSize(printOut));
+    vec2 sensorPx=(vec2(p)+.5)/frameScale+vec2(0.,yOrigin);
+    vec2 alpha=(sensorPx-vec2(1280.,536.))/1280.;
+    float field=length(alpha);
+    float zoom=(fmm-825.)/230.;
+    vec2 d=alpha*(.13+.36*field*field)*(.75+.36*zoom)*frameScale*px;
+    vec4 s=textureLod(s0,uv,0.);
+    vec3 core=vec3(textureLod(s0,uv+d,0.).r,s.g,textureLod(s0,uv-.83*d,0.).b);
+    float iris2=(18./iris)*(18./iris);
+    vec4 g1=textureLod(s1,uv,0.),g2=textureLod(s2,uv,0.),g3=textureLod(s3,uv,0.),g4=textureLod(s4,uv,0.);
+    vec4 g5=textureLod(s5,uv,0.),g6=textureLod(s6,uv,0.),g7=textureLod(s7,uv,0.),g8=textureLod(s8,uv,0.);
+    // The foreground receives only deflected image energy from the exposed side.
+    // No linear outline following geometry, no fixed edge tint.
+    // Flux spread is tied to delivery positions (2, 4 and 6 px), independent
+    // of render size. Each pyramid texel carries uncovered background only.
+    float layer=clamp(log2(frameScale*2.),0.,2.);
+    vec3 w1=mix(g1.rgb,g2.rgb,min(layer,1.));
+    vec3 w2=mix(g2.rgb,g3.rgb,min(layer,1.));
+    vec3 w3=mix(g2.rgb,g3.rgb,.56);
+    if(layer>1.){
+        w1=mix(g2.rgb,g3.rgb,layer-1.);
+        w2=mix(g3.rgb,g4.rgb,layer-1.);
+        w3=mix(g3.rgb,g4.rgb,.56);
+    }else{w3=mix(w3,mix(g3.rgb,g4.rgb,.56),layer);}
+    vec3 bridge=wrapGain*clamp(s.a,0.,1.)*
+       (.112*max(w1-core,vec3(0.))+.034*max(w2-core,vec3(0.))+.011*max(w3-core,vec3(0.)));
+    vec3 spill=(vec3(.019,.016,.015)*g1.rgb+vec3(.007,.006,.006)*g2.rgb+
+                vec3(.0024,.0021,.0022)*g3.rgb+vec3(.0014,.00135,.00148)*g4.rgb+
+                vec3(.00077,.00094,.00115)*g5.rgb+vec3(.00050,.00072,.00105)*g6.rgb+
+                vec3(.00036,.00049,.00067)*g7.rgb+vec3(.00019,.00029,.00053)*g8.rgb);
+    vec3 scene=(core+iris2*(spill+bridge))*(1.-(.134+.063*zoom)*field*field);
+    // One point-source pupil response. The mesh is measured over the emitting
+    // area before *all* point-dependent lens terms. The line has no separate ends.
+    vec2 q=sensorPx-beadXY;
+    float R=length(q);
+    float gain=flareGate*peak*iris2;
+    float rx=abs(q.x);
+    float j=abs(q.y-.00022*q.x);
+    float falloff=exp(-rx/(100.+29.*zoom));
+    float line=G(j/(1.07+.54*zoom+.0024*rx))*(.431*falloff+.49*exp(-rx*.015));
+    float soft=G((q.y+.65)/(4.1+.008*rx))*(.118*exp(-rx*.0093)+.185*exp(-rx*.016));
+    float veiling=G(q.y/(14.+.0093*rx))*G(rx/166.)*.024;
+    vec3 streak=(vec3(.85,.99,1.15)*line+vec3(.74,.91,1.24)*soft+vec3(.90,.98,1.12)*veiling);
+    streak*=.92+.08*G((rx-137.)/61.);
+    // Limb-aligned response of the finite source; no isolated painted disc,
+    // no concentric ring. The response extends into the adjacent inner corona.
+    vec2 normal=normalize(beadXY-moonXY);
+    float tangential=dot(q,vec2(-normal.y,normal.x));
+    float radial=length(sensorPx-moonXY)-sunRadius;
+    vec3 hot=vec3(1.,.994,.946)*(6.3*G(tangential/9.)*G((radial-.72)/2.09)
+          +1.45*G(tangential/17.)*G((radial-1.32)/4.82)+.42*G(tangential/26.)*G((radial-1.98)/9.3));
+    vec3 glow=vec3(1.,.91,.78)*(.19*G(R/23.)+.067*exp(-R/31.));
+    vec3 halation=vec3(1.,.30,.19)*(.082*G((radial-4.)/9.)*G(tangential/18.));
+    streak*=.66;
+    vec3 diffraction=vec3(.91,.89,.78)*(.11*G(q.x/1.9)*exp(-abs(q.y)/29.)+
+                 .048*G((q.y-.73*q.x)/2.2)*exp(-R/30.)+.052*G((q.y+.81*q.x)/1.7)*exp(-R/29.));
+    vec2 samplePx=sensorPx-vec2(1280.,536.);
+    vec2 source=beadXY-vec2(1280.,536.);
+    float ghost=G(length(samplePx+source*.74)/24.)*.00086+G(length(samplePx+source*1.58)/52.)*.00052;
+    vec3 point=gain*(streak+hot+glow+halation+diffraction+vec3(.49,.79,1.01)*ghost);
+    vec3 film=stock(exposure*(scene+point));
+    uint seed=uint(p.x)+uint(p.y)*3181u+uint(phase+1.)*3719783u;
+    float L=clamp(Y(film),0.,1.);
+    float density=.0045+.0079*sqrt(L*(1.-L));
+    vec3 dye=vec3(tri(seed+751633u),tri(seed+999104u),tri(seed+175444u));
+    film+=grain*density*(tri(seed)+.26*dye);
+    imageStore(printOut,p,vec4(clamp(film,0.,1.),1.));
+    imageStore(opticalStats,p,vec4(Y(bridge),Y(streak)*gain,Y(point),Y(scene)));
+}

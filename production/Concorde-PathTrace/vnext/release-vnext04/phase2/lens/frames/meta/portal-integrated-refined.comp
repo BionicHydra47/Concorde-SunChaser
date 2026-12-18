@@ -1,0 +1,577 @@
+#version 430
+#define LEAF 10
+#define PROOF 1
+
+// RTX 5080 / GLSL compute: primary visibility, NEE and sampled BSDF paths, no mesh raster.
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform image2D accum;
+#ifdef PROOF
+layout(rgba32f,binding=1) uniform image2D counts;
+#endif
+uniform vec3 cam,fw,right,up,sun;
+uniform vec2 dim,jitter;
+uniform float scale,time0,power,daylight,illumination;
+uniform sampler2D env,back;
+uniform int j,spp,orbit,bounces;
+struct Node{vec4 lo;vec4 hi;};
+struct Tri{vec4 a;vec4 b;vec4 c;};
+struct Surf{vec4 n1;vec4 n2;vec4 n3;vec4 albedo;vec4 props;};
+layout(std430,binding=0) readonly buffer Tree{Node node[];};
+layout(std430,binding=1) readonly buffer Soup{Tri tri[];};
+layout(std430,binding=2) readonly buffer Atlas{Surf surf[];};
+const float PI=3.141592654;
+const float TAU=6.283185307;
+uint pcg(uint x) {
+ x=x*747796405u+2891336453u;
+ uint y=((x>>((x>>28u)+4u))^x)*277803737u;
+ return (y>>22u)^y;
+}
+uint pix;
+layout(std430,binding=3) readonly buffer SobolTable{uint net[];};
+// Owen scrambling in inverted-bit order, random digit flips per pixel and dimension.
+uint owen(uint x,uint seed){
+ x+=seed;x^=x*0x6c50b47cu;x^=x*0xb82f1e52u;x^=x*0xc7afe638u;x^=x*0x8d22f6e6u;
+ return bitfieldReverse(x);
+}
+float u01(uint u){return (float(u>>9u)+.5)/8388608.;}
+
+float qmc(uint d){return u01(owen(net[(uint(j)<<5u)+(d&31u)],pcg(pix+d*0x7ba345fdu)));}
+vec2 pair2(uint d){return vec2(qmc(d),qmc(d+1u));}
+bool trace(vec3 o,vec3 d,float reach,bool anyHit,out int id,out float nearest,out vec2 bary) {
+ vec3 inv=1./mix(d,vec3(1e-19),lessThan(abs(d),vec3(1e-19)));
+ uint stack[32];int sp=0;uint cur=1u;
+ nearest=reach;id=-1;
+ for(;;) {
+  Node n=node[cur];vec3 p=(n.lo.xyz-o)*inv,q=(n.hi.xyz-o)*inv;
+  vec3 a=min(p,q),b=max(p,q);
+  if(max(0.,max(max(a.x,a.y),a.z))<=min(nearest,min(min(b.x,b.y),b.z))) {
+   if(n.lo.w>=0.) {
+    uint side=uint(d[int(n.lo.w)]<0.);
+    uint child=uint(n.hi.w);stack[sp++]=child+1u-side;cur=child+side;continue;
+   }
+   int start=-int(n.lo.w)-1;
+   for(int k=start;k<start+int(n.hi.w);k++) {
+    Tri t=tri[k];
+    vec3 x=cross(d,t.c.xyz),delta=o-t.a.xyz;
+    float det=dot(t.b.xyz,x);
+    if(abs(det)<1.e-15)continue;
+    float u=dot(delta,x)/det;if(u<-.000001||u>1.000001)continue;
+    vec3 y=cross(delta,t.b.xyz);
+    float v=dot(y,d)/det;if(v<-.000001||u+v>1.000001)continue;
+    float z=dot(t.c.xyz,y)/det;
+    if(z<.000075||z>nearest)continue;
+    id=k;nearest=z;bary=vec2(u,v);
+    if(anyHit)return true;
+   }
+  }
+  if(sp==0)break;
+  cur=stack[--sp];
+ } return id>=0;
+}
+mat3 basis(vec3 n){
+ vec3 t=normalize(cross(abs(n.z)<.992?vec3(0,0,1):vec3(1,0,0),n));
+ return mat3(t,cross(n,t),n);
+}
+vec3 hemisphere(vec2 u){
+ float a=TAU*u.x;
+ return vec3(cos(a)*sqrt(u.y),sin(a)*sqrt(u.y),sqrt(max(0.,1.-u.y)));
+}
+vec3 vndf(vec3 v,float alpha,vec2 u) {
+ // Heitz visible normal sampling of the GGX distribution.
+ vec3 vh=normalize(vec3(alpha*v.xy,v.z));
+ float l=dot(vh.xy,vh.xy);
+ vec3 t=l<1.e-9?vec3(1,0,0):vec3(-vh.y,vh.x,0.)*inversesqrt(l);
+ vec3 b=cross(vh,t);
+ vec2 z=hemisphere(u).xy;
+ z.y=mix(sqrt(max(0.,1.-z.x*z.x)),z.y,.5+.5*vh.z);
+ vec3 nh=t*z.x+b*z.y+vh*sqrt(max(0.,1.-dot(z,z)));
+ return normalize(vec3(alpha*nh.xy,max(.000001,nh.z)));
+}
+vec3 F(vec3 f0,float c) {
+ float a=1.-clamp(c,0.,1.);return f0+(1.-f0)*(a*a*a*a*a);
+}
+float lambda(float c,float a2){return sqrt(c*c*(1.-a2)+a2);}
+vec3 sky(vec3 d,float radius) {
+ vec2 uv=vec2(atan(d.y,d.x)/TAU,asin(clamp(d.z,-1.,1.))/PI)+.5;
+ return max(vec3(0.),textureLod(env,uv,clamp(log2(max(1.,radius*130.)),0.,5.)).rgb);
+}
+
+
+// Measured in metres in the aircraft frame. Nw follows the modelled window's centre plane.
+const vec3 apertureCentre=vec3(-7.530000,-.074000,1.626220);
+const vec3 axisN=vec3(-.002775,-.058408,.998289);
+const vec3 starDirection=vec3(.129728,-.049655,.990306);
+const vec3 starCool=vec3(1.,.922,.825);
+const float crownIndex=1.475;
+const float objectiveIndex=1.561;
+
+float dielectric(float co,float ni,float nt){
+  float e=ni/nt;float s=e*e*max(.0,1.-co*co);
+  if(s>=1.)return 1.;
+  float ct=sqrt(1.-s);
+  float rs=(ni*co-nt*ct)/(ni*co+nt*ct);
+  float rp=(ni*ct-nt*co)/(ni*ct+nt*co);
+  return .5*(rs*rs+rp*rp);
+}
+float sphereImpact(vec3 o,vec3 d,vec3 c){
+  vec3 delta=c-o;
+  if(dot(d,delta)<0.)return 1e20;
+  return length(cross(delta,d));
+}
+float sphereNear(vec3 o,vec3 d,vec3 c,float R){
+  float b=sphereImpact(o,d,c);
+  if(b>R)return 1e18;
+  float t=dot(c-o,d);
+  return t-sqrt(max(0.,R*R-b*b));
+}
+bool instrumentLens=false,barrelWall=false,plateBack=false,exteriorBlocked=false,secondFace=false,irisHit=false;
+
+vec3 outerReflection,transmittedLight;
+// The input mesh is the original Pupil06 split across tagged material classes.
+// All geometry below is intersected through the same world-space acceleration structure.
+// Dawn corona is the original angular line integral and occluding sphere in cover06.glsl.
+#ifdef PROOF
+layout(rgba32f,binding=2) uniform image2D opticalPlanes;
+layout(rgba32f,binding=3) uniform image2D opticalSilhouettes;
+layout(rgba32f,binding=4) uniform image2D opticalPower;
+#endif
+const vec3 EY=vec3(.2126,.7152,.0722);
+uniform int ablation; // 0 all, 1 suppress outer reflection, 2 suppress transmission
+uniform float coronalGain;
+// 1973 eclipse: the moving shadow canopy has not reached the far side of the
+// atmosphere. This large lobe is fixed in aircraft space, never screen or eye space.
+// It is sampled both on misses and by NEE (balance MIS), with BVH visibility.
+const vec3 rimE=vec3(.056,.068,.092);
+const vec3 rimD=vec3(.600,.770,.165);
+const float rimK=22.;
+float rimPdf(vec3 w){
+ return (rimK+1.)/TAU*pow(max(0.,dot(w,normalize(rimD))),rimK);
+}
+float rimG(vec3 w){return smoothstep(-.064,.034,w.z);}
+vec3 rimRadiance(vec3 w,float pdf){
+ return rimE*(PI*pdf*rimG(w));
+}
+vec3 sampleRim(vec2 u){
+ float t=TAU*u.x,c=pow(u.y,1./(rimK+1.));
+ return basis(normalize(rimD))*vec3(sqrt(max(0.,1.-c*c))*vec2(cos(t),sin(t)),c);
+}
+float opaquePdf(float si,float nv,float nl,float nh,float a2){
+ float q=nh*nh*(a2-1.)+1.;
+ return mix(nl/PI,a2/(2.*PI*q*q*(nv+lambda(nv,a2))),si);
+}
+// B portal. Real local-coordinate bore-plane intersections, a weak
+// curved 3.1 mm crown shell and an independent far-field register.
+// No iris, lettering, mirror picture, black curtain or port alpha wipe.
+layout(rgba32f,binding=5) uniform image2D portSamples;
+uniform sampler2D B2Head,B2Wide,emulsion1205;
+uniform vec3 locX,locY;
+uniform vec2 thinLens;
+uniform vec4 portField;        // registered image centre in GL pixels, radius, actual frame
+uniform vec2 srcMoon,wideMoon,emulsionMoon; // GL pixel centres, Y up
+uniform float sourceRadius,overscanRadius,emulsionRadius;
+vec3 portalSky(vec2 angle,float mip){
+ vec2 headSize=vec2(textureSize(B2Head,0));
+ vec2 wideSize=vec2(textureSize(B2Wide,0));
+ vec2 pixel=srcMoon+sourceRadius*angle;
+ vec2 skyPixel=wideMoon+overscanRadius*angle;
+ vec2 fence=clamp(skyPixel,vec2(2.),wideSize-2.);
+ float over=length(skyPixel-fence)/(wideSize.x*300./1280.);
+ vec3 wide=textureLod(B2Wide,fence/wideSize,mip).rgb*exp(-.45*over);
+ vec2 border=min(pixel,headSize-pixel);
+ float main=smoothstep(-headSize.x*6./1280.,0.,min(border.x,border.y));
+ return mix(wide,textureLod(B2Head,pixel/headSize,mip).rgb,main);
+}
+vec3 clearRoofSky(vec3 p,vec3 d,float cone,bool countSource){
+ vec3 b=sky(d,cone)*mix(vec3(.85,.98,1.20),vec3(.93,1.09,1.35),smoothstep(-.18,.27,d.z));
+ if(d.z<=.23)return b;
+ return (mix(vec3(.010,.021,.044),vec3(.024,.049,.106),smoothstep(-.06,.65,d.z))+
+          vec3(.24,.179,.122)*exp(-abs(d.z+.10)*10.))*vec3(1.,1.21,1.62);
+}
+// Turning marks are real projected microroughness, filtered below a pixel.
+float toolFinish(vec3 Pmm,float projected_mm){
+ float rho=length(Pmm.xy);
+ float w=1.-smoothstep(.087,.26,projected_mm);
+ return w*(.64*sin(rho*38.7)+.26*sin(rho*63.4+sin(rho*1.14))+.10*sin(rho*102.2));
+}
+vec3 portalGrazing(vec3 d,vec3 n,vec3 p,float r,bool lip){
+ vec3 v=-d;
+ vec3 key=normalize(vec3(-.341,.674,.655));
+ vec3 fill=normalize(vec3(.67,.23,.708));
+ float nd=max(0.,dot(n,key)), nd2=max(0.,dot(n,fill));
+ float projected=2000.*scale*length(cam-apertureCentre)/dim.x;
+ float machine=toolFinish(p,projected);
+ float rough=(lip?.170:.209)+.016*machine;
+ float a2=rough*rough*rough*rough;
+ vec3 h=normalize(v+key), h2=normalize(v+fill);
+ float nh=clamp(dot(n,h),.0,1.);
+ float nh2=clamp(dot(n,h2),.0,1.);
+ float q=1.+nh*nh*(a2-1.), q2=1.+nh2*nh2*(a2-1.);
+ float D=a2/(PI*q*q);
+ float D2=a2/(PI*q2*q2);
+ float fr=.073+.18*pow(1.-clamp(dot(h,v),0.,1.),5.);
+ vec3 black=vec3(.0044,.0064,.0098)*(1.+.082*machine);
+ vec3 diffuse=black*(.081+.18*nd+.045*nd2);
+ // Real finite rim-light lobes; no high-light value clamp. Strongest on the
+ // tiny bevel. Long shadow still isolates the deeper pupil.
+ vec3 spec=(.0065*D*nd+.00074*D2*nd2)*fr*vec3(.72,.86,1.0);
+ return (diffuse+spec)*(lip?1.:.36);
+}
+vec3 planeMm(vec3 a,vec3 b,float z){return a+b*((z-a.z)/b.z);}
+vec3 sphereMm(vec3 a,vec3 b,float z,float R,out vec3 n){
+ vec3 centre=vec3(0.,0.,z-R);
+ vec3 v=a-centre;
+ float k=dot(b,v);
+ float t=-k-sqrt(max(.0,R*R-dot(v,v)+k*k));
+ vec3 P=a+b*t;
+ n=normalize(P-centre);
+ return P;
+}
+vec2 slopes(vec3 d){return d.xy/max(.18,-d.z);}
+float pupilRecovery(float f){
+ float u=clamp((f-1195.)/9.,0.,1.);
+ // Ease the exposure up before the last large piece of dark barrel leaves.
+ // Noon still arrives optically, not as a one-frame exposure switch.
+ u+=.91*u*(1.-u)*smoothstep(.09,.62,u);
+ return u*u*u*(10.+u*(6.*u-15.));
+}
+vec3 latentAt(vec2 v,vec2 angular,float lod,float f){
+ // Same B2 exposure photographed by the native emulsion renderer. Overscan
+ // only outside the image gate comes directly from B2 wide, not a second sky.
+ vec2 dims0=vec2(textureSize(emulsion1205,0));
+ vec2 z=min(v,dims0-v);
+ float main=smoothstep(-12.*dims0.x/1280.,4.*dims0.x/1280.,min(z.x,z.y));
+ vec3 raw=portalSky(angular,lod*.72);
+ float y=dot(raw,vec3(.239,.667,.094));
+ float edgeAA=max(.0026,.83*exp2(lod)/sourceRadius);
+ float g=length(angular)-1.;
+ float base=.024+.046*pow(max(y,0.),.76)+.174*max(y-.19,0.);
+ float contrast=mix(base,.945*pow(max(1.e-5,y),.657),smoothstep(-1.48*edgeAA,.7*edgeAA,g));
+ vec3 open=vec3(.031,.030,.032)+vec3(.97,.935,.84)*contrast*.87;
+ vec3 positive=textureLod(emulsion1205,v/dims0,lod).rgb;
+ vec3 display=mix(open,positive,main);
+ // The same registration is used for every ray. The cooler direct view
+ // and late emulsion differ in transmission/colour only, not alpha timing.
+ float optical=1.-pupilRecovery(f);
+ // Radial redistribution of the real B2 emission, not a dim grey photo.
+ // The near limb holds silver energy; the off-axis wide plumes die quickly.
+ float radius=length(angular);
+ float gap=max(.0,radius-1.002);
+ vec2 axis=angular/max(.001,radius);
+ vec3 branch=portalSky(axis*1.183,.28);
+ float streamer=dot(branch,vec3(.2126,.7152,.0722));
+ float lobe=smoothstep(.54,.804,streamer);
+ float rfall=exp(-gap*mix(72.,14.5,pow(lobe,1.27))*pow(optical,.83));
+ float atten=.010+.990*rfall;
+ float Y=dot(raw,vec3(.2126,.7152,.0722));
+ // The subpixel limb transition follows the source texture/PSF rather than
+ // drawing a solid ring. Do not brighten the black lunar surface.
+ float energy=pow(Y,2.20);
+ float peak=energy*(.685+.315*lobe)/(1.+.123*energy*energy);
+ float silverLight=pow(peak*(radius<1.002?1.:atten),1./2.2);
+ vec3 live=mix(raw,vec3(Y),.90)*(silverLight/max(.00001,Y))*vec3(.987,1.002,1.018);
+ vec3 transfer=clamp((live+.00018)/(display+.00018),vec3(.048),vec3(6.2));
+ display*=pow(transfer,vec3(.99*optical));
+ return min(display,vec3(.99));
+}
+vec3 traversePortal(vec3 p,vec3 d,vec2 px,bool eye,out vec4 optical){
+ mat3 local=transpose(mat3(locX,locY,normalize(axisN)));
+ vec3 hit=local*(p-apertureCentre)*1000.;
+ vec3 w=local*d;
+ optical=vec4(0.);
+ if(w.z>-.15)return vec3(.00047,.00083,.00156);
+ vec3 o=hit;
+ float primary=eye?1.:0.;
+ float f=portField.w;
+ // Photography focus rides away from the front land. Integrate finite
+ // entrance-pupil rays only on the bore geometry; far-field stays focused.
+ vec2 s=pair2(23u);
+ float apert=primary*mix(.12,.60,smoothstep(1180.,1200.,f));
+ o.xy+=apert*sqrt(s.x)*vec2(cos(s.y*TAU),sin(s.y*TAU));
+ vec3 outer=planeMm(o,w,1.10);
+ float r=length(outer.xy);
+ vec3 nR=vec3(outer.xy/max(.01,r),0.);
+ if(r>55.4) {
+  float bevel=1.-smoothstep(55.4,58.7,r);
+  vec3 norm=normalize(vec3(0.,0.,1.)-nR*.85*bevel);
+  return portalGrazing(w,norm,outer,r,true)*(.78+.22*smoothstep(57.,58.5,r));
+ }
+ vec3 n1,n2;
+ vec3 front=sphereMm(planeMm(o,w,7.0),w,2.45,281.,n1);
+ float ca=clamp(-dot(w,n1),.0,1.);
+ vec3 w1=refract(w,n1,1./1.48);
+ if(w1.z>-.15)return portalGrazing(w,-nR,outer,r,false);
+ vec3 back=sphereMm(front+.006*w1,w1,-.68,274.,n2);
+ vec3 w2=refract(w1,n2,1.48);
+ if(w2.z>-.16)return portalGrazing(w,-nR,outer,r,false);
+ // Deep narrow bore; taper and same-axis exit opening test occlusion.
+ // There is no opaque surface carrying the eclipse; sightline exits it.
+ vec3 turn1=planeMm(back,w2,-9.0);
+ vec3 end=planeMm(back,w2,-19.8);
+ float r1=length(turn1.xy),r2=length(end.xy);
+ float loss=max(r1-53.6,r2-51.65);
+ if(loss>=0.){
+  vec3 wall=r2>r1-1.95?end:turn1;
+  vec3 inset=normalize(vec3(-normalize(wall.xy),.31));
+  vec3 dark=portalGrazing(w2,inset,wall,max(r1,r2),false);
+  return dark*(.54+.46*exp(-loss*.43));
+ }
+ vec3 refl=reflect(w,n1);
+ float r0=.0034+.079*pow(1.-ca,5.);
+ float flint=.0019+.041*pow(1.-clamp(abs(dot(n2,w1)),0.,1.),5.);
+ // A compact ambient catchlight on the true convex interface. Light is
+ // evaluated in the reflected direction, not drawn on the image or rim.
+ vec2 a=refl.xy-vec2(-.253,.135);
+ vec2 x=vec2(.93*a.x-.36*a.y,.36*a.x+.93*a.y);
+ float skyKey=exp(-dot(x/vec2(.022,.0075),x/vec2(.039,.014)));
+ float grazing=pow(1.-ca,5.);
+ float arRim=exp(-pow((length(refl.xy-vec2(-.065,.039))-.274)/.046,2.))*
+     smoothstep(-.069,.189,refl.y)*smoothstep(-.33,.18,-refl.x);
+ float AR=(.0011+.024*grazing)*arRim;
+ vec3 mirrored=(r0+flint)*skyKey*vec3(8.0,8.7,9.2)+AR*vec3(.54,.87,.76);
+ mirrored+=AR*max(.0,-refl.x)*vec3(.43,.21,.60)*.39;
+ // Convert the small physical angular perturbation of the crown shell
+ // into the camera's own basis. Unit magnification runs at the end of the bore.
+ vec2 aberr=slopes(w2)-slopes(w);
+ vec3 error=transpose(local)*vec3(aberr,0.);
+ vec2 shift=vec2(dot(error,right),dot(error,up))*dim.x/(2.*scale);
+ shift*=.34*(1.-smoothstep(1198.,1204.,f));
+ vec2 ang=(px+shift-portField.xy)/max(.45,portField.z);
+ vec2 neg=emulsionMoon+ang*emulsionRadius;
+ float lod=max(0.,log2(emulsionRadius/max(2.4,portField.z)));
+ vec3 img=latentAt(neg,ang,lod,f);
+ // Reverse-GGX glass close to face: opening edges go dark from optical
+ // pupil clipping, not a screen-space iris. Keep lamp reflections tiny.
+ // Keep the geometrical stop fixed. Only effective pupil transmission and
+ // the black barrel's off-axis throughput change, not the aperture shape.
+ float ride=pupilRecovery(f);
+ float vwidth=mix(11.4,8.6,ride);
+ float vig=smoothstep(0.,1.,clamp((-loss)/vwidth,0.,1.));
+ float tau=(1.-r0)*(1.-flint)*exp(-clamp(length(back-front),0.,12.)*.0037);
+ float v=mix(mix(.053,.095,ride),1.,pow(vig,.74));
+ float open=smoothstep(1147.,1172.,f);
+ float trans=mix(v*tau*open,1.,ride);
+ vec3 energy=pow(max(img,vec3(0.)),vec3(2.2));
+ vec3 observed=energy*trans+mirrored*(1.-smoothstep(1197.8,1204.,f));
+ if(eye) {
+  optical=vec4(observed,1.);
+  return vec3(0.);
+ }
+ return vec3(.0009,.0012,.0017)+observed*.016;
+}
+
+vec3 liner(vec3 p){
+ float y=(p.y<0.?-1.:1.)*(abs(p.y)<4.928?4.219292:5.636708);
+ float r=length(p.yz-vec2(y,-1.524348));
+ float x=p.x+20.117954;
+ if(r>.68||x<.02||x>1.25)return vec3(0.);
+ float a=atan(p.y-y,p.z+1.524348);
+ float v=exp(-pow((r-.455)*14.,2.))*(.87+.13*sin(a*24.));
+ return vec3(.092,.029,.010)*v*smoothstep(.02,.19,x)*(1.-smoothstep(.64,1.23,x))*.55;
+}
+
+struct Splinter{
+ vec3 origin,dir,weight;
+ int dz,medium;
+};
+void main(){
+ ivec2 px=ivec2(gl_GlobalInvocationID.xy);
+ if(any(greaterThanEqual(px,ivec2(dim))))return;
+ pix=pcg(uint(px.x)+uint(px.y)*8192u);
+ vec2 uv=(vec2(px)+.5+jitter)/dim;
+ vec3 o=cam,d=normalize(fw+scale*(2.*uv.x-1.)*right+scale*(2.*uv.y-1.)*(dim.y/dim.x)*up);
+ vec3 dPin=d;
+ if (thinLens.x>0.) {
+   vec2 s=pair2(24u);
+   vec2 ap=thinLens.x*sqrt(s.x)*vec2(cos(TAU*s.y),sin(TAU*s.y));
+   // Small physical focus-plane tilt of the virtual close-up camera.
+   // The plane still intersects the crown; projected roof edges go soft.
+   float activity=smoothstep(1174.,1186.,portField.w)*(1.-smoothstep(1200.8,1204.,portField.w));
+   vec3 plane=normalize(fw+activity*(.044*right-.031*up));
+   vec3 focusAnchor=apertureCentre-.00165*normalize(axisN);
+   vec3 focus=cam+dPin*dot(focusAnchor-cam,plane)/max(.045,dot(dPin,plane));
+   o=cam+ap.x*right+ap.y*up;
+   d=normalize(focus-o);
+ }
+ vec3 beta=vec3(1.),L=vec3(0.);
+ float z=0.,cone=0.,prevPdf=0.;vec4 audit=vec4(0.);
+ vec4 plate=vec4(0.), silhouette=vec4(0.), energy=vec4(0.);
+ // Deterministically split reflection and transmission at up to four optically
+ // significant interfaces from the eye. Only one continuation needs saving: finish
+ // the reflected subtree before stepping through the lens. Secondary paths use
+ // unbiased Fresnel selection, including TIR and re-entry. A depth is a real event.
+ Splinter saved;
+ saved.dz=-1;
+ vec4 through=vec4(0.);bool stem=true,delta=false,fromFront=false,primaryGlass=false;
+ int medium=0,firstDepth=0;
+ for(int branch=0;branch<5;branch++){
+  if(branch>0) {
+   if(saved.dz<0)break;
+   o=saved.origin;d=saved.dir;beta=saved.weight;
+   firstDepth=saved.dz;medium=saved.medium;saved.dz=-1;
+   delta=true;stem=true;fromFront=false;cone=0.;
+  }
+  int opaqueCount=0;
+  for(int depth=firstDepth;depth<=bounces;depth++){
+   uint base=uint(depth)*9u+uint(branch)*1543u;
+   int id;float t;vec2 bary;
+   if(!trace(o,d,15000.,false,id,t,bary)){
+    
+    vec3 val=depth==0?texelFetch(back,px,0).rgb:clearRoofSky(o,d,cone,delta);
+    if(depth>0){
+     float pdf=rimPdf(d);
+     val+=rimRadiance(d,pdf)*(delta?1.:prevPdf/max(1.e-20,prevPdf+pdf));
+    }
+    // A ray escaping a crack in the airframe cannot leave a dielectric solid.
+    if(medium!=0)val=vec3(0.);
+    vec3 E=beta*val;L+=E;
+    if(depth>1)audit.w+=dot(E,EY);
+    if(primaryGlass){
+     if(fromFront){
+      energy.x+=dot(E,EY);
+      if(depth==1){
+       
+       
+      }
+     } else {
+      energy.y+=dot(E,EY);
+      if(firstDepth>=3)energy.z+=dot(E,EY);
+      if(firstDepth>=4)energy.w+=dot(E,EY);
+     }
+    }
+    break;
+   }
+   if(depth==0){z=t;audit.x=1.;}else if(depth==1)audit.y=1.;else if(depth==2)audit.z=1.;
+   Tri tr=tri[id];Surf m=surf[id];vec3 v=-d;
+   vec3 ng=normalize(cross(tr.b.xyz,tr.c.xyz));if(dot(ng,v)<0.)ng=-ng;
+   vec3 n0=m.n1.xyz*(1.-bary.x-bary.y)+m.n2.xyz*bary.x+m.n3.xyz*bary.y;
+   vec3 n=dot(n0,n0)>.01?normalize(n0):ng;
+   if(dot(n,ng)<0.)n=-n;
+   if(dot(n,v)<.0001)n=ng;
+   vec3 p=tr.a.xyz+tr.b.xyz*bary.x+tr.c.xyz*bary.y;
+   if(medium==1)beta*=exp(-t*vec3(9.5,5.6,3.4));
+   if(medium==2)beta*=exp(-t*vec3(2.4,1.3,.6));
+   int kind=int(round(m.props.w)); // 11 cover, 12 backing, 13-14 objective, 15 iris, 16 barrel
+   if(kind==11){
+    vec4 samplePort;
+    vec3 outGlass=traversePortal(p,d,uv*dim,depth==0,samplePort);
+    if(depth==0)through=samplePort;
+    L+=beta*outGlass;
+    break;
+   }
+   if(stem&&primaryGlass){
+    if(kind==15)silhouette.x=1.;
+    else silhouette.w=1.;
+   }
+   stem=false;delta=false;opaqueCount++;
+   vec3 from=p+.000035*ng+.000009*n;
+   float nv=clamp(dot(n,v),.00001,1.);
+   float metal=clamp(m.props.x,0.,1.);
+   vec3 C=clamp(m.albedo.rgb,0.,1.);
+   float rough=clamp(m.props.y*.85,.085,1.);
+   vec3 local_f=transpose(mat3(locX,locY,normalize(axisN)))*(p-apertureCentre);
+   float rr=length(local_f.xy);
+   float reach=(1.-smoothstep(.159,.283,rr))*(1.-smoothstep(.024,.043,abs(local_f.z)))*
+               smoothstep(1154.,1176.,portField.w);
+   if (kind==21 || reach>.00001) {
+     float pxmm=2000.*scale*length(cam-apertureCentre)/dim.x;
+     vec3 q=local_f*1000.;
+     // Spatially stable fine enamel, muted when below this ray's footprint.
+     float fine=(sin(q.x*3.17+sin(q.y*.96)*2.2)*sin(q.y*3.73+sin(q.x*1.44)))*
+         (1.-smoothstep(.22,.60,pxmm));
+     float orange=sin(.92*q.x+.91*q.y)*sin(.77*q.y-.84*q.x);
+     float flow=.63*fine+.37*orange;
+     vec3 coat=C;
+     float filmAO=1.;
+     if (kind==21) {
+       float mach=smoothstep(.28,.75,metal);
+       float slot=1.-smoothstep(.01,.105,dot(C,vec3(.24,.67,.09)));
+       float edge=1.-max(.0,dot(n,normalize(axisN)));
+       // Machined original fasteners preserve their recesses and topology.
+       // Outer flange is satin painted alloy, not bare nickel and not blue rubber.
+       vec3 enamel=mix(C,vec3(.665,.705,.750),.67*(1.-mach));
+       vec3 steel=mix(C,vec3(.272,.321,.384),.13);
+       coat=mix(enamel,steel,mach);
+       filmAO=(1.-.13*slot)*(1.-.075*edge);
+       float useMetal=mix(.115,.86,mach);
+       metal=mix(metal,useMetal,reach*.81);
+       float granular=mix(.340,.207,mach)+mix(.054,.017,mach)*flow;
+       rough=mix(rough,granular,reach*.89);
+     } else {
+       rough=mix(rough,.307+.062*flow,reach*.74);
+       float seam=exp(-pow((rr-.1137)/.0019,2.));
+       filmAO=1.-.072*seam*max(.0,dot(n,normalize(axisN)));
+       coat*=1.+.013*flow;
+     }
+     C=mix(C,coat*filmAO,reach);
+   }
+   float alpha=rough*rough,a2=alpha*alpha;
+   vec3 f0=mix(vec3(.026+.018*(kind>=15?.08:m.props.w)),C,metal);
+   vec3 diffuse=C*(1.-metal);
+   vec3 edge=F(f0,nv);
+   float se=dot(edge,vec3(.30,.58,.12));
+   float df=(1.-se)*dot(diffuse,vec3(.30,.58,.12));
+   float pSpec=clamp(se/max(.00001,se+df),.07,.985);
+   vec3 here=C*m.props.z+liner(p);
+   int sh; float st; vec2 sb;
+   vec3 mdir=sampleRim(pair2(base+3u));
+   float rnl=clamp(dot(n,mdir),0.,1.);
+   if(rnl>0.&&dot(ng,mdir)>0.&&rimG(mdir)>0.&&!trace(from,mdir,90.,true,sh,st,sb)){
+    vec3 h=normalize(v+mdir);
+    float nh=clamp(dot(h,n),0.,1.);
+    float q=nh*nh*(a2-1.)+1.;
+    float ggx=.5*a2/(max(.0000001,rnl*lambda(nv,a2)+nv*lambda(rnl,a2))*q*q);
+    vec3 fr=F(f0,dot(v,h));
+    float pdf=rimPdf(mdir);
+    float mis=depth==bounces?1.:pdf/max(1.e-20,pdf+opaquePdf(pSpec,nv,rnl,nh,a2));
+    here+=rnl*rimE*(mis*rimG(mdir))*((1.-fr)*diffuse+ggx*fr);
+   }
+   vec3 E=beta*here;L+=E;
+   if(depth>0)audit.w+=dot(E,EY);
+   if(primaryGlass){
+    if(fromFront)energy.x+=dot(E,EY);
+    else{
+     energy.y+=dot(E,EY);
+     if(firstDepth>=3)energy.z+=dot(E,EY);
+     if(firstDepth>=4)energy.w+=dot(E,EY);
+    }
+   }
+   if(depth==bounces)break;
+   mat3 B=basis(n);
+   vec2 u=pair2(base);
+   if(qmc(2u+base)<pSpec){
+    vec3 h=B*vndf(transpose(B)*v,alpha,u);
+    d=reflect(-v,h);
+    float ni=clamp(dot(n,d),0.,1.);
+    if(ni<=.0)break;
+    float ratio=ni*(nv+lambda(nv,a2))/max(.0000001,ni*lambda(nv,a2)+nv*lambda(ni,a2));
+    beta*=F(f0,dot(v,h))*ratio/pSpec;
+    cone=max(cone,.23*alpha);
+   }else{
+    d=B*hemisphere(u);
+    vec3 h=normalize(v+d);
+    beta*=diffuse*(1.-F(f0,dot(v,h)))/(1.-pSpec);
+    cone=max(cone,.27);
+   }
+   if(dot(d,ng)<=0.)break;
+   prevPdf=opaquePdf(pSpec,nv,clamp(dot(n,d),0.,1.),clamp(dot(n,normalize(d+v)),0.,1.),a2);
+   // Don't throw away most barrel paths simply because they crossed a pair of panes.
+   // Use the same variance reduction and sampling weights as exposed enamel.
+   if(opaqueCount>=3){
+    float rr=clamp(max(beta.x,max(beta.y,beta.z)),primaryGlass?.32:.13,.96);
+    if(qmc(7u+base)>rr)break;
+    beta/=rr;
+   }
+   o=from;
+  }
+ }
+ vec4 oldPort=j==0?vec4(0.):imageLoad(portSamples,px);
+ imageStore(portSamples,px,oldPort+through/float(spp));
+ vec4 add=vec4(L,z)/float(spp);
+ imageStore(accum,px,(j==0?vec4(0.):imageLoad(accum,px))+add);
+#ifdef PROOF
+ imageStore(counts,px,(j==0?vec4(0.):imageLoad(counts,px))+audit);
+ imageStore(opticalPlanes,px,(j==0?vec4(0.):imageLoad(opticalPlanes,px))+plate);
+ imageStore(opticalSilhouettes,px,(j==0?vec4(0.):imageLoad(opticalSilhouettes,px))+silhouette);
+ imageStore(opticalPower,px,(j==0?vec4(0.):imageLoad(opticalPower,px))+energy);
+#endif
+}

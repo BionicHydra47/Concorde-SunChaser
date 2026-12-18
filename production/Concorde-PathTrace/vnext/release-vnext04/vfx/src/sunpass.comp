@@ -1,0 +1,54 @@
+#version 430
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform writeonly image2D plate;
+uniform vec3 viewx,viewy,viewz;
+uniform float fpx,frameScale,heatScale;
+uniform vec2 cropOffset,wakeAxis,pupil;
+uniform float cocInfinityDiameterPx;
+uniform vec4 nozzle01,nozzle23;
+uniform int mode;
+// SOLAR
+vec2 refractJet(vec2 p,vec2 origin,float key){
+    vec2 from=p-origin;
+    float m=length(wakeAxis);
+    vec2 rear=wakeAxis/m;
+    vec2 across=vec2(-rear.y,rear.x);
+    vec2 pos=vec2(dot(from,rear),dot(from,across))/m;
+    float z=pos.x;
+    if(z<0.||z>38.||abs(pos.y)>6.)return vec2(0.);
+    float w=.52+.087*z;
+    float theta=phase*.052;
+    pos.y+=.13*w*sin(.65*z+key+.71*theta);
+    float q=pos.y/w;
+    if(abs(q)>2.82)return vec2(0.);
+    float plume=smoothstep(0.,1.2,z)*G(q*1.01)*exp(-z*.052)*(1.-smoothstep(22.,38.,z));
+    vec3 adv=vec3(z/(.73+.032*z)-phase*.121,pos.y*1.52,key+theta);
+    vec2 t=nz(adv).xy+.51*nz(adv*vec3(1.76,2.15,1.03)).xy+.28*nz(adv*vec3(3.4,4.2,1.46)).xy;
+    return m*.134*plume*(.55*t.x*rear+t.y*across);
+}
+void main(){
+    ivec2 i=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(i,imageSize(plate))))return;
+    vec2 xy=vec2(i)+.5;
+    if(mode==1){
+        vec2 xy0=(xy/vec2(imageSize(plate))-.5)*5.6*MR;
+        vec3 q=normalize(vec3(xy0,1.));
+        imageStore(plate,i,vec4(light(q),1.));
+    }else{
+        vec2 p=xy/frameScale+cropOffset;
+        // Transparent displacement alone, before foreground visibility. No added colour.
+        vec2 d=heatScale*(refractJet(p,nozzle01.xy,1.28)+refractJet(p,nozzle01.zw,13.1)+
+                          refractJet(p,nozzle23.xy,37.6)+refractJet(p,nozzle23.zw,48.2));
+        vec2 uv=p+d-vec2(1280.,536.)-.5*cocInfinityDiameterPx*pupil;
+        vec3 ray=normalize(viewz+(uv.x*viewx+uv.y*viewy)/fpx);
+        vec2 angular=ray.xy/MR;
+        vec3 screen=vec3(angular+physSec*vec2(-.34,.17),1.11+phase*.0019);
+        vec2 seeing=.00056*nz(screen*13.).xy+.00024*nz(screen*40.).xy;
+        ray=normalize(ray+MR*vec3(seeing,0.));
+        vec3 radiance=light(ray);
+        // Moon and open sky see the same column of clear high stratospheric air.
+        float air=(.88+.17*clamp(.5+uv.y/1072.,0.,1.)+.06*n(vec3(angular*.84,.29)));
+        vec3 airglow=exp2(.64)*air*vec3(.000074,.000136,.000353);
+        imageStore(plate,i,vec4(airglow+radiance,dot(radiance,vec3(.23,.67,.10))));
+    }
+}

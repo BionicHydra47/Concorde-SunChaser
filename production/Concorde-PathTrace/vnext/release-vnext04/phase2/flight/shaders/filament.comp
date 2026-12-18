@@ -1,0 +1,294 @@
+#version 430
+#define LEAF 10
+#define PROOF 1
+
+// RTX 5080 / GLSL compute: primary visibility, NEE and sampled BSDF paths, no mesh raster.
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform image2D accum;
+layout(r32f,binding=2) uniform image2D specAudit;
+#ifdef PROOF
+layout(rgba32f,binding=1) uniform image2D counts;
+#endif
+uniform vec3 cam,fw,right,up,sun;
+uniform vec2 dim,jitter;
+uniform float scale,time0,power,daylight,illumination,slot,beat;
+uniform sampler2D env,back;
+uniform int j,spp,orbit,bounces;
+struct Node{vec4 lo;vec4 hi;};
+struct Tri{vec4 a;vec4 b;vec4 c;};
+struct Surf{vec4 n1;vec4 n2;vec4 n3;vec4 albedo;vec4 props;};
+layout(std430,binding=0) readonly buffer Tree{Node node[];};
+layout(std430,binding=1) readonly buffer Soup{Tri tri[];};
+layout(std430,binding=2) readonly buffer Atlas{Surf surf[];};
+const float PI=3.141592654;
+const float TAU=6.283185307;
+uint pcg(uint x) {
+ x=x*747796405u+2891336453u;
+ uint y=((x>>((x>>28u)+4u))^x)*277803737u;
+ return (y>>22u)^y;
+}
+uint pix;
+layout(std430,binding=3) readonly buffer SobolTable{uint net[];};
+// Owen scrambling in inverted-bit order, random digit flips per pixel and dimension.
+uint owen(uint x,uint seed){
+ x+=seed;x^=x*0x6c50b47cu;x^=x*0xb82f1e52u;x^=x*0xc7afe638u;x^=x*0x8d22f6e6u;
+ return bitfieldReverse(x);
+}
+float u01(uint u){return (float(u>>9u)+.5)/8388608.;}
+
+float qmc(uint d){return u01(owen(net[(uint(j)<<5u)+(d&31u)],pcg(pix+d*0x7ba345fdu)));}
+vec2 pair2(uint d){return vec2(qmc(d),qmc(d+1u));}
+bool trace(vec3 o,vec3 d,float reach,bool anyHit,out int id,out float nearest,out vec2 bary) {
+ vec3 inv=1./mix(d,vec3(1e-19),lessThan(abs(d),vec3(1e-19)));
+ uint stack[32];int sp=0;uint cur=1u;
+ nearest=reach;id=-1;
+ for(;;) {
+  Node n=node[cur];vec3 p=(n.lo.xyz-o)*inv,q=(n.hi.xyz-o)*inv;
+  vec3 a=min(p,q),b=max(p,q);
+  if(max(0.,max(max(a.x,a.y),a.z))<=min(nearest,min(min(b.x,b.y),b.z))) {
+   if(n.lo.w>=0.) {
+    uint side=uint(d[int(n.lo.w)]<0.);
+    uint child=uint(n.hi.w);stack[sp++]=child+1u-side;cur=child+side;continue;
+   }
+   int start=-int(n.lo.w)-1;
+   for(int k=start;k<start+int(n.hi.w);k++) {
+    Tri t=tri[k];
+    vec3 x=cross(d,t.c.xyz),delta=o-t.a.xyz;
+    float det=dot(t.b.xyz,x);
+    if(abs(det)<1.e-15)continue;
+    float u=dot(delta,x)/det;if(u<-.000001||u>1.000001)continue;
+    vec3 y=cross(delta,t.b.xyz);
+    float v=dot(y,d)/det;if(v<-.000001||u+v>1.000001)continue;
+    float z=dot(t.c.xyz,y)/det;
+    if(z<.000075||z>nearest)continue;
+    id=k;nearest=z;bary=vec2(u,v);
+    if(anyHit)return true;
+   }
+  }
+  if(sp==0)break;
+  cur=stack[--sp];
+ } return id>=0;
+}
+mat3 basis(vec3 n){
+ vec3 t=normalize(cross(abs(n.z)<.992?vec3(0,0,1):vec3(1,0,0),n));
+ return mat3(t,cross(n,t),n);
+}
+vec3 hemisphere(vec2 u){
+ float a=TAU*u.x;
+ return vec3(cos(a)*sqrt(u.y),sin(a)*sqrt(u.y),sqrt(max(0.,1.-u.y)));
+}
+vec3 vndf(vec3 v,float alpha,vec2 u) {
+ // Heitz visible normal sampling of the GGX distribution.
+ vec3 vh=normalize(vec3(alpha*v.xy,v.z));
+ float l=dot(vh.xy,vh.xy);
+ vec3 t=l<1.e-9?vec3(1,0,0):vec3(-vh.y,vh.x,0.)*inversesqrt(l);
+ vec3 b=cross(vh,t);
+ vec2 z=hemisphere(u).xy;
+ z.y=mix(sqrt(max(0.,1.-z.x*z.x)),z.y,.5+.5*vh.z);
+ vec3 nh=t*z.x+b*z.y+vh*sqrt(max(0.,1.-dot(z,z)));
+ return normalize(vec3(alpha*nh.xy,max(.000001,nh.z)));
+}
+vec3 F(vec3 f0,float c) {
+ float a=1.-clamp(c,0.,1.);return f0+(1.-f0)*(a*a*a*a*a);
+}
+float lambda(float c,float a2){return sqrt(c*c*(1.-a2)+a2);}
+vec3 sky(vec3 d,float radius) {
+ vec2 uv=vec2(atan(d.y,d.x)/TAU,asin(clamp(d.z,-1.,1.))/PI)+.5;
+ 
+ vec3 b=max(vec3(0.),textureLod(env,uv,clamp(log2(max(1.,radius*130.)),0.,5.)).rgb);
+ if(orbit==0){
+  // Day: suppress the warm ground hemisphere, retain actual sky and direct sun.
+  float elevation=smoothstep(-.25,.34,d.z);
+  return b*mix(vec3(.47,.60,.78),vec3(.92,.97,1.02),elevation);
+ }
+ float low=smoothstep(-.071,.89,-d.z);
+ float skyBand=exp(-abs(d.z+.064)*5.);
+ vec3 night=vec3(.016,.027,.061)*low+vec3(.009,.021,.047);
+ vec3 deep=b*vec3(1.84,1.57,1.27);
+ vec3 horizon=vec3(.042,.056,.089)*skyBand*(.65+.55*d.y);
+ 
+ if(slot>.5){
+  // The airframe is silhouetted against eclipsed radiance. An oblique, dim warm
+  // return from the horizon, not a luminous blue material, preserves the hull.
+  float terminator=exp(-abs(d.z+.105)*3.65);
+  float flank=.5+.5*dot(normalize(vec3(.32,.88,-.34)),d);
+  vec3 flood=vec3(.024,.020,.015)*terminator*flank*flank;
+  return ((deep+night+horizon)*vec3(.59,.395,.211)+flood)*(.74+.31*illumination);
+ }
+ // Partial-only ambient. Slot > .5 returned above, unchanged.
+ return (deep+night+horizon)*vec3(.118,.150,.182)*(.71+.39*illumination);
+ 
+ 
+}
+vec3 hot(vec3 p){
+ float axis=sign(p.y)*(abs(p.y)<4.928?4.219292:5.636708);
+ vec2 q=p.yz-vec2(axis,-1.524348);
+ float r=length(q),x=p.x+20.117954;
+ if(r>.72||x<-.005||x>1.35||power<.001)return vec3(0.);
+ float a=atan(q.x,q.y);
+ float core=exp(-pow(abs(r-.459)*10.,2.))*(1.-smoothstep(.51,1.25,x))*smoothstep(.008,.13,x);
+ float rim=exp(-abs(r-.632)*58.)*(1.-smoothstep(.09,.38,x));
+ return vec3(1.,.208,.036)*(.0007+.996*power*power)*((.83+.23*sin(a*24.+sin(13.*a))+.10*cos(a*32.-time0*21.)+.19*cos(a*5.+axis)+.085*cos(a*73.+x*7.)) *core+.058*rim);
+}
+void main(){
+ ivec2 px=ivec2(gl_GlobalInvocationID.xy);
+ if(any(greaterThanEqual(px,ivec2(dim))))return;
+ pix=pcg(uint(px.x)+uint(px.y)*8192u);
+ vec2 uv=(vec2(px)+.5+jitter)/dim;
+ vec3 o=cam,d=normalize(fw+scale*(2.*uv.x-1.)*right+scale*(2.*uv.y-1.)*(dim.y/dim.x)*up);
+ vec3 beta=vec3(1.),L=vec3(0.);
+ float advance=max(0.,length(o)-180.);o+=d*advance;float z=0.,cone=0.;vec4 audit=vec4(0.);float glintEnergy=0.;
+ for(int depth=0;depth<=bounces;depth++){
+  uint base=uint(depth)*6u;
+  int id;float t;vec2 bary;
+  if(!trace(o,d,15000.,false,id,t,bary)){
+   // Back is the native angular miss function at the shutter midpoint; env is a 360 degree
+   // evaluation of that same sky/terrain/volume program, both regenerated for every frame.
+   vec3 val=depth==0?texelFetch(back,px,0).rgb:sky(d,cone);
+   L+=beta*val;
+   if(depth>1)audit.w+=dot(beta*val,vec3(.2126,.7152,.0722));
+   break;
+  }
+  if(depth==0){z=t+advance;audit.x=1.;}else if(depth==1)audit.y=1.;else if(depth==2)audit.z=1.;
+  Tri tr=tri[id];Surf m=surf[id];vec3 v=-d;
+  vec3 ng=normalize(cross(tr.b.xyz,tr.c.xyz));if(dot(ng,v)<0.)ng=-ng;
+  vec3 n0=m.n1.xyz*(1.-bary.x-bary.y)+m.n2.xyz*bary.x+m.n3.xyz*bary.y;
+  vec3 n=dot(n0,n0)>.01?normalize(n0):ng;
+  if(dot(n,ng)<0.)n=-n;
+  if(dot(n,v)<.0001)n=ng;
+  vec3 p=tr.a.xyz+tr.b.xyz*bary.x+tr.c.xyz*bary.y;
+  vec3 from=p+.00022*ng+.00004*n;
+  float nv=clamp(dot(n,v),.00001,1.);
+  float metal=clamp(m.props.x,0.,1.);
+  vec3 C=clamp(m.albedo.rgb,0.,1.);
+  float rough=clamp(m.props.y*.85,.065,1.);
+  
+ float tip=sign(p.y)*(abs(p.y)<4.928?4.219292:5.636708);
+ float noz=length(p.yz-vec2(tip,-1.524348));float nd=p.x+20.117954;
+ float soot=(1.-smoothstep(.49,.646,noz))*smoothstep(.01,.094,nd)*(1.-smoothstep(.87,1.54,nd));
+ C=mix(C,vec3(.00018,.00021,.00026)+C*.0007,soot);
+ rough=mix(rough,.77,soot);metal*=1.-soot;
+ float alpha=rough*rough,a2=alpha*alpha;
+ 
+  vec3 f0=mix(vec3(.026+.018*m.props.w),C,metal);
+  f0*=1.-.991*soot; vec3 diffuse=C*(1.-metal);
+  
+ float scuff=sin(62.*atan(p.y-tip,p.z+1.524348)+nd*4.1);
+ vec3 liner=vec3(.0041,.0024,.0019)*soot*(.97+.15*scuff)*(.73+.41*smoothstep(.14,.52,noz));
+ vec3 here=C*m.props.z+hot(p)+liner;
+ 
+  // Solar irradiance divided by pi, sun integrated over an angular disk with visibility rays.
+  vec3 key=orbit==0?mix(vec3(.007,.016,.030),vec3(1.32,1.21,1.01),daylight):vec3(.47,.49,.54)*illumination;
+  vec3 l=normalize(sun+.00458*basis(sun)*vec3(hemisphere(pair2(3u+base)).xy,0.));
+  
+ if(orbit!=0){
+  vec2 rSun=pair2(3u+base);float theta=TAU*rSun.x;
+  vec2 az=vec2(cos(theta),sin(theta));
+  if(slot>.5){
+   vec2 q=az*(1.083+.31*rSun.y*rSun.y);
+   l=normalize(sun+.004582*(right*q.x+up*q.y));
+   key=vec3(.11,.118,.136)*illumination*(1.+.24*cos(theta*2.-.2));
+  }else{
+   vec2 q=az*sqrt(rSun.y);
+   l=normalize(sun+.004582*(right*q.x+up*q.y));
+   vec2 m=q+mix(.458,.158,smoothstep(0.,1.,beat))*normalize(vec2(.932,-.37));
+   key=vec3(3.25,3.17,3.09)*step(1.079,length(m))*(.41+.59*sqrt(1.-rSun.y));
+  }
+ }
+ float nl=clamp(dot(n,l),0.,1.);
+ 
+  int sh;float st;vec2 sb;
+  if(nl>0.&&dot(ng,l)>0.&&!trace(from,l,90.,true,sh,st,sb)){
+   vec3 h=normalize(v+l);
+   float nh=clamp(dot(h,n),0.,1.);
+   float q=nh*nh*(a2-1.)+1.;
+   float ggx=.5*a2/(max(.0000001,nl*lambda(nv,a2)+nv*lambda(nl,a2))*q*q);
+   vec3 fr=F(f0,dot(v,h));
+   here+=min(vec3(17.),nl*key*((1.-fr)*diffuse+ggx*fr));
+  }
+  
+// NEE for the subpixel rounded leading edges. The baseline triangles are
+// faceted; a perfectly sharp triangle viewed from 6 km almost never catches a
+// source 0.26 degrees wide exactly behind it. Integrate the unresolved bevel
+// over a .23 m footprint, using a sampled unobscured solar direction, local
+// surface, Schlick reflectance and two BVH visibility probes. This is a
+// radiometric approximation, not a painted outline or a screen-space mask.
+if(depth==0 && orbit!=0 && slot<.5){
+ // A soft reflection of the narrow, cool twilight horizon in the
+ // fuselage clear-coat. Reflection must escape the aircraft; neither
+ // nacelle interreflection nor plane screen position drives this lobe.
+ vec3 rd=reflect(-v,n);
+ float lobe=exp(-pow(abs(rd.z+.13)/(.348+.65*rough),2.));
+ float polar=.26+.74*smoothstep(-.18,.75,rd.y);
+ if(lobe>.002 && dot(rd,ng)>0. && !trace(from,rd,95.,true,sh,st,sb)){
+  vec3 nf=F(f0,nv);
+  here+=vec3(.129,.194,.293)*clamp(nf,vec3(.009),vec3(.09))*lobe*polar*(1.-soot);
+ }
+ float sd=mix(.458,.158,smoothstep(0.,1.,beat));
+ vec2 u=pair2(25u);
+ float cusp=acos(clamp((1.079*1.079-1.-sd*sd)/(2.*sd),-1.,1.));
+ float a=-.378+(2.*u.x-1.)*cusp;
+ float rho=sqrt(1.079*1.079-pow(abs(sd*sin(a+.378)),2.))-sd*cos(a+.378);
+ float rad=sqrt(mix(rho*rho,1.,u.y));
+ vec3 keyRay=normalize(sun+.004582*rad*(right*cos(a)+up*sin(a)));
+ vec3 ht=normalize(keyRay+v);
+ vec3 transverse=normalize(ht-v*dot(ht,v));
+ vec3 bevel=p+transverse*.231;
+ vec3 probe=bevel+v*65.;
+ float ln=dot(n,transverse);
+ if(ln>-.22 && !trace(probe,-v,130.,true,sh,st,sb) &&
+             !trace(bevel,keyRay,95.,true,sh,st,sb)){
+  // Half-vector pairs that face the Sun on this locally rounded shoulder.
+  float incidence=max(.00001,dot(v,ht));
+  float face=.022+.978*pow(max(0.,ln),2.04);
+  float weight=(1.-rho*rho)/max(.0001,2.*(sd-.079));
+  float mu=sqrt(max(0.,1.-rad*rad));
+  float gain=weight*(.41+.59*mu)*face;
+  float approach=exp(-140.*length(keyRay+v));
+  vec3 rim=F(f0,incidence)*mix(vec3(.77,.917,1.08),vec3(1.06,.977,.89),approach);
+  rim*=gain*mix(.39,.92,1.-rough)*(.65+4.92*approach)*(1.-soot);
+  // A flat trailing edge spans multiple shutter positions. Respect
+  // the material's actual bevel and avoid over-lighting base faces.
+  rim*=mix(.013,1.,smoothstep(-.39,.16,ng.x));
+  glintEnergy=dot(rim,vec3(.2126,.7152,.0722));
+  here+=rim;
+ }
+}
+  L+=beta*here;
+  if(depth>0)audit.w+=dot(beta*here,vec3(.2126,.7152,.0722));
+  if(depth==bounces)break;
+  mat3 B=basis(n);
+  vec3 edge=F(f0,nv);
+  float se=dot(edge,vec3(.30,.58,.12));
+  float df=(1.-se)*dot(diffuse,vec3(.30,.58,.12));
+  float pSpec=clamp(se/max(.00001,se+df),.07,.985);
+  vec2 u=pair2(0u+base);
+  if(qmc(2u+base)<pSpec){
+   vec3 h=B*vndf(transpose(B)*v,alpha,u);
+   d=reflect(-v,h);
+   float ni=clamp(dot(n,d),0.,1.);
+   if(ni<=.0)break;
+   float ratio=ni*(nv+lambda(nv,a2))/max(.0000001,ni*lambda(nv,a2)+nv*lambda(ni,a2));
+   beta*=F(f0,dot(v,h))*ratio/pSpec;
+   cone=max(cone,.23*alpha);
+  }else{
+   d=B*hemisphere(u);
+   vec3 h=normalize(v+d);
+   beta*=diffuse*(1.-F(f0,dot(v,h)))/(1.-pSpec);
+   cone=max(cone,.27);
+  }
+  if(dot(d,ng)<=0.)break;
+  if(depth>=2) {
+   float rr=clamp(max(beta.x,max(beta.y,beta.z)),.13,.96);
+   if(qmc(5u+base)>rr)break;
+   beta/=rr;
+  }
+  o=from;
+ }
+ imageStore(specAudit,px,(j==0?vec4(0.):imageLoad(specAudit,px))+vec4(glintEnergy/float(spp)));
+ vec4 add=vec4(L,z)/float(spp);
+ imageStore(accum,px,(j==0?vec4(0.):imageLoad(accum,px))+add);
+#ifdef PROOF
+ imageStore(counts,px,(j==0?vec4(0.):imageLoad(counts,px))+audit);
+#endif
+}

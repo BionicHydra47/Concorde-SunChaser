@@ -1,0 +1,482 @@
+{
+  "name": "Concorde-SunChaser",
+  "version": "VNext04",
+  "format": "source-only",
+  "license": "MIT",
+  "production_frame_count": 1772,
+  "production_fps": 24,
+  "production_size": [
+    2560,
+    1072
+  ],
+  "demo": "examples/render_eclipse.py",
+  "demo_scope": "Camera03 B2 procedural eclipse background; no aircraft body, soundtrack, or historical image",
+  "standalone_demo_requires": [
+    "Python >= 3.10",
+    "numpy",
+    "Pillow",
+    "ModernGL",
+    "OpenGL 4.3 capable driver"
+  ],
+  "private_full_film_reproducible": false,
+  "excluded": [
+    "Film/master and all rendered media",
+    "Music and sound samples, including the private-review score",
+    "Historical reference footage, textures, images and fonts",
+    "Unverified mesh binaries and geometry caches",
+    "Private approvals, paths, logs and editing history",
+    "Third-party and compiled runtimes"
+  ],
+  "source_modifications": [
+    "Private drive locations replaced by repository-relative source locations or neutral legacy markers",
+    "Demo context checks OpenGL 4.3, not a specific GPU brand and model",
+    "Source text normalized to UTF-8 LF; private production hashes therefore may differ"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "path": ".gitignore",
+      "size": 169,
+      "sha256": "4be1278ba1a2ff82bd1cd930ec3fd2f365a98c148722b89a6d6551d698fbc9ba"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1070,
+      "sha256": "bc13e4f2d65527769f0a80c966f15b6db273ca4e340d46f5cb8c130452ff37d7"
+    },
+    {
+      "path": "examples/render_eclipse.py",
+      "size": 2354,
+      "sha256": "128213a4807a0cdeb7bba49bc7779e0f84de04a03424f68987b099406e3b7a8a"
+    },
+    {
+      "path": "production/Concorde-PathTrace/flight/path.comp",
+      "size": 7330,
+      "sha256": "1a87c33a72274b3571fdc97b1005d440ed5332ba66b068b156b4a7c5b41a8d7d"
+    },
+    {
+      "path": "production/Concorde-PathTrace/flight/sah.cpp",
+      "size": 3537,
+      "sha256": "51e35a004aa6b7d4d31ebb9278f8177630ebb0e9247b417e2aedf9915947891c"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext03/film-composite/src/camera_insert.glsl",
+      "size": 4605,
+      "sha256": "7950dfe5f7ee9d3bd2ec5ed2e7c5eb6c1dbe9479428856311ea597e81e37aa76"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/film/src/emulsion.glsl",
+      "size": 4449,
+      "sha256": "91ff88bd258f5186078ef1cfa0d206d8f447f65974021a2fab3e4657e1951b4d"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/film/src/geometry.py",
+      "size": 7237,
+      "sha256": "6568fdb802cb98131cd641bd8441b08c39dcd9fd488b2e185f76603e8b616b4f"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/film/src/measure.py",
+      "size": 3271,
+      "sha256": "82024c25398205abbec6dce77cf3ec169065beaf104e642746e8189421391dfc"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/film/src/shaders.py",
+      "size": 7408,
+      "sha256": "16e023d2e545719d1e6c8f08a07eaab955a365f310a5816c9324cab222385113"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/flight/cpu_audit.py",
+      "size": 9572,
+      "sha256": "f4fa70aea9d83a20b22106be2033f7d535f1e65e5fd79374d981fb9c7d78bf74"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/flight/flight04.py",
+      "size": 7789,
+      "sha256": "92e5dcd20a3559d55d484170e7a7756445b42700cbb8bda0cc89daa274abd301"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/flight/render_phase1.py",
+      "size": 13964,
+      "sha256": "ec2ed09bceb534f38d5edd8e6298910946794ec2c70bc154dc4a3aec0988006f"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p5/filament/develop.glsl",
+      "size": 2712,
+      "sha256": "96c9bc31b263b898cd4d9d5fc604f8ee8c4251bd99a70e5e23aff7e866e4b1fc"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p5/filament/filament.glsl",
+      "size": 2001,
+      "sha256": "4615a839d020b216cf339f4bbc6261f225042a1be7286c1571b6698e7ff23922"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p5/filament/grazing.glsl",
+      "size": 2350,
+      "sha256": "6e7232bc1b9cc52bed35aba8f14dff1332ccfc130c6b9059072c563a68f5fa00"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p5/filament/pyramid.glsl",
+      "size": 325,
+      "sha256": "df1f3ec37607b0b4373920351f6f556ba9ec299217b660e199a6a0a5c84c15a4"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p5/filament/render.py",
+      "size": 10051,
+      "sha256": "e7d142e77ce26ffa1023fcac5b7f795d96d24492695e99e502a454a0017576f8"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p6-optics-abc/B-portal/port.glsl",
+      "size": 7036,
+      "sha256": "7590b54d8d2cc1ece81de647e301b1576ade3116c11365ba508ea3e6160e80b4"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p6-optics-abc/B-portal/portal.py",
+      "size": 9478,
+      "sha256": "3ffa78a4978a92de1fd32adeb73e074981cac8f35e0243231bcba389ba5859d1"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p6-optics-abc/B-refined/port.glsl",
+      "size": 9070,
+      "sha256": "b807269cf14453a2e2caa09ac5c2ed774250b3fed9f256b9f81704e5286381d5"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase1p6-optics-abc/B-refined/refined.py",
+      "size": 12897,
+      "sha256": "2537dc5c40beee68a351c411686875fbc8f9228fa1c2fa575ba1d3ccd3b12622"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/conform/audit.py",
+      "size": 19022,
+      "sha256": "533b46b3d43777e71c2111f8a2e8936e9b73c5f8f481a796a39e9462dd6b3492"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/conform/common.py",
+      "size": 4774,
+      "sha256": "7b6cebecc4d165c8298b14e786b8b86a91e97dd9198476834c548e906d9004bb"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/conform/conform.py",
+      "size": 6087,
+      "sha256": "2a4ec024afdffafdb8c64a2f3841742022a3eff6c7aa44888a531931c9f5240d"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/conform/cutcheck.py",
+      "size": 3428,
+      "sha256": "7aafd231dba1152d61638683fa1df90a51152376d1d378f65ddc9d8180485c8c"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/conform/encode_sequential.py",
+      "size": 5976,
+      "sha256": "e67d388262ef4cc5dc2437ce1aae1576b7edfbb6cfb40d820131169f45b4e4ea"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/conform/finish.py",
+      "size": 2402,
+      "sha256": "a82be59e760ac6c26f419fbddb2b58a141d60983332841115b02c35e33541d31"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/conform/source_lock.py",
+      "size": 10754,
+      "sha256": "a723e249b4dfd3e82fbbc570e5e10c1d48b18fb46670fe436b2bc6f4a544eaf3"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/film/proof/landing-active.glsl",
+      "size": 10743,
+      "sha256": "842930cecf7a56b3fe7c78d9a933cf600b3e37e8520c6b2afcf8e8caa2e31b9c"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/film/proof/print-active.glsl",
+      "size": 5024,
+      "sha256": "5f94a6bfe5c547cebce22eb88dca8a43c701f902c071165f7468c97ceaaabd85"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/film/proof/strip-active.glsl",
+      "size": 12652,
+      "sha256": "fb143830689e1cfc59293ca85bc5da279827c21bc857852ee749631ac21772bb"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/film/render_film.py",
+      "size": 16273,
+      "sha256": "262b1ac5103c3525ce0f3c4c16f79850033bbca3c3372f18aab4f5eec5200e6e"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/film/sampling.py",
+      "size": 1902,
+      "sha256": "41326636953c738d2425925bd65a8d2886fe3ad698f82c50c64cf3835037eac5"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/film/verify_film.py",
+      "size": 7830,
+      "sha256": "a5d0dc56eb2f885a49eeaccede5cc4e1c2f257ea61b1f42abed54157832ac6ff"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/render_step3.py",
+      "size": 25014,
+      "sha256": "02c4d3dd5031b6fc3729e42b1ddb1331a841bc1e0ad796074d89f3a88990a44c"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/develop.glsl",
+      "size": 1043,
+      "sha256": "1b684682cf13006c9db205ca4c378bc9d4ffa729acff308102bb8d768db3f2b3"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/filament-native-grade.glsl",
+      "size": 2713,
+      "sha256": "072196bafa964a9581c0374522611f7752d13b8c2ed364877b56a96a6b76aa35"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/filament-native-pyramid.glsl",
+      "size": 325,
+      "sha256": "df1f3ec37607b0b4373920351f6f556ba9ec299217b660e199a6a0a5c84c15a4"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/filament-sky.glsl",
+      "size": 2001,
+      "sha256": "4615a839d020b216cf339f4bbc6261f225042a1be7286c1571b6698e7ff23922"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/filament.comp",
+      "size": 12032,
+      "sha256": "952b68a12d22db51ae24224d8d5b009c472ace24ddcbd5f5efc5edaaa4b87bb7"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/flyby-twilight.glsl",
+      "size": 7230,
+      "sha256": "743fe9916b6bb309002e8ef0aa750119fa39f9a84a03a95f5ea6de9f021797b6"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/flyby.comp",
+      "size": 9482,
+      "sha256": "75340fa226e9f5e8f623d831c487e5c696fe92072318936881abc3492b03041c"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/pursuit-develop.glsl",
+      "size": 1043,
+      "sha256": "1b684682cf13006c9db205ca4c378bc9d4ffa729acff308102bb8d768db3f2b3"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/pursuit.comp",
+      "size": 20140,
+      "sha256": "968bec7e5c7f62fc66bb82c8d06a0aa08257d945016afe949024a6697879f679"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/flight/shaders/trace.comp",
+      "size": 20140,
+      "sha256": "968bec7e5c7f62fc66bb82c8d06a0aa08257d945016afe949024a6697879f679"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/frames/meta/portal-grade-early.glsl",
+      "size": 4400,
+      "sha256": "5e18d3b868d38ea4d231d7af8ad101de146de1cafc38885dd2d95c38a5604fd9"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/frames/meta/portal-grade-refined.glsl",
+      "size": 4400,
+      "sha256": "5e18d3b868d38ea4d231d7af8ad101de146de1cafc38885dd2d95c38a5604fd9"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/frames/meta/portal-integrated-early.comp",
+      "size": 19934,
+      "sha256": "a49eeac47a862cc8dcdb9bed77d143989774e34422a47d250c3ae78383123588"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/frames/meta/portal-integrated-refined.comp",
+      "size": 23868,
+      "sha256": "d6a96343ea2ba660c11cc3fca171495a75858713b0a5eb735c8d45c9e34985a0"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/phase2-early-port.glsl",
+      "size": 7263,
+      "sha256": "c54543d94e1336c06636d122f4ad2d554c7d4a18b1ec346964b5610895233f42"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/phase2-early-transport.py",
+      "size": 9963,
+      "sha256": "9bc8ea59d64cb864eff8c442ffc3596df5329368d7d1f6eb4a5d4e8807a87976"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/phase2-refined-port.glsl",
+      "size": 9297,
+      "sha256": "ed0cd36f35c4f1839f8811ce3daf87e468d7581472763bc1c97a9149906b25ab"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/phase2-refined-transport.py",
+      "size": 13300,
+      "sha256": "536d9f170bc65cac53b8d3263200cea71816f6138c0bc083fa99c9e370c641f2"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/lens/production_lens.py",
+      "size": 18956,
+      "sha256": "1bae3c88700cc14dd86c7a2798a9f96f4b11d12315e3917a13fb8a883147401b"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/phase2/vfx-final/render_camera03.py",
+      "size": 4386,
+      "sha256": "35a0710f037df78b0cce84ea7d700eea73d690100af8b423feda1dac222b7b95"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/review/baseline.py",
+      "size": 8186,
+      "sha256": "e99a6499409e11858379f93e1ecc458f7d01ecb4abd7f267389bf36a0768e9fb"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/phase1/optics-hemisphere/optics-bead-nearside.comp",
+      "size": 5628,
+      "sha256": "b68df304bea23e8f272554cf033aa27ee6faf7b1d965ead81eb27dcd43c5f84e"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/aircraft.comp",
+      "size": 6690,
+      "sha256": "cceb7ea0eec1c524dd2f00e24168ac810ff5e34ad3e874aad2ba3d793b60ba64"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/camera.py",
+      "size": 2952,
+      "sha256": "8e1df556378d8b6563140429bec3a9feb93d06acc683e1c53428bd038670de54"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/combine.comp",
+      "size": 1285,
+      "sha256": "e4d2a591b26eb4ee36559322b1ad590b50bdc1b3987d671b5342fcf3acded324"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/film.py",
+      "size": 7469,
+      "sha256": "8e7e7de1bd3048071fd2dbc2ade5845f90923d6900574d96ff843f2b2ee10774"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/gpu.py",
+      "size": 3695,
+      "sha256": "5c5ca8a9878c5774363393b82c607c3a65543c9320fc2631e60b1392fc874e70"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/irradiance.py",
+      "size": 1967,
+      "sha256": "85bc21ae2bb5d9b567e3f078190e110063b1e6b4c05c4ab94ab0e3ced34888a1"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/occult.comp",
+      "size": 1035,
+      "sha256": "920695801d3643ad166114b8eaa8d6d26ac8991f1f5d937c6010dde7b38d3005"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/occult.py",
+      "size": 2781,
+      "sha256": "c6293d49bd0ca49c5d8115515c3ea70006986eb32874a315737825540f6556a1"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/optics.comp",
+      "size": 5290,
+      "sha256": "1ea6d99394b7222ba619a97ec857171f66a0bb81ec405671979b6e36aadb18d6"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/pyramid.comp",
+      "size": 573,
+      "sha256": "408b4b42acf50d15ebac7a6dc11db5563064755afaadba9d9234cbb0547c2f59"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/renderer.py",
+      "size": 9106,
+      "sha256": "6e51f34c6a6a1fdbaab0c40785ce4269f84577c8fcb19587d223db29bdad5e62"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/resolve.comp",
+      "size": 1729,
+      "sha256": "cab2d85ec713dfce49978eb33742b8bf573abcbcf6cc3d2c9bfd465af594dc5b"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/solar.glsl",
+      "size": 7460,
+      "sha256": "538fd92ff00ccf66ff6343e1b422b70167b2c15d97351c46a91b6271a70e444e"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/sunpass.comp",
+      "size": 2400,
+      "sha256": "aaf239de386b0fd528676dcc034de33b36a38a5caca8b230f4542f70eb60ade8"
+    },
+    {
+      "path": "production/Concorde-PathTrace/vnext/release-vnext04/vfx/src/trajectory.py",
+      "size": 3085,
+      "sha256": "3a6c993d2de7296cb5c969c79f6a2f57e9dc31d125280a1bb0d3fb52e18e0e69"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/bvh.py",
+      "size": 3165,
+      "sha256": "7646f75ea73f23899ba5346bdbfe02317bbd9e46e4d8c8c1de1d663dfd5f754b"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/cine10.py",
+      "size": 6447,
+      "sha256": "92a9e06b58833a6305c14437f0d6de183b3dd9080b54b3dbde7eb725c1e5c184"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/forge8.py",
+      "size": 13537,
+      "sha256": "0806b38dea94675daf89ab1d70fefa96dee4916d1bfbde256c0d91c930f86f35"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/layout4.py",
+      "size": 3985,
+      "sha256": "0efba945e036ae425e3cf36d27f7859510316d0ec9ad5a735f7b1291335f1f48"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/motion5.py",
+      "size": 2261,
+      "sha256": "4ae9a9f9b03354c937cd12f4c4a1c028d1b98a664940395b9c976b21acf6d2ef"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/motion6.py",
+      "size": 4692,
+      "sha256": "b25f6b48101aa3d7a9cd218f30653211016f58ee13024f8722cc2bfb628e6d74"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/stage4.py",
+      "size": 11294,
+      "sha256": "74ab6d84a844b6dc40be1f8c2c461a20ce677b2123540abdf2946f856883afc8"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/stella.py",
+      "size": 6703,
+      "sha256": "835c2b4b8428298ec51f232983acabbf19497184c49372791d04a12fd984c96b"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/trace10.glsl",
+      "size": 10123,
+      "sha256": "9fb2ca5b06cff0c984d90b8f2327b4076c8fd01bf8f51bb595603fdb6ba7b8a6"
+    },
+    {
+      "path": "production/Concorde-Production/Atelier-001/works10.py",
+      "size": 17938,
+      "sha256": "a294aee2e4f80337b32616995cdec336ea5187f27fee23d3eb7fd11902f6a570"
+    },
+    {
+      "path": "production/Concorde-Production/Rebuild-GPU/engine/settings23/quad.glsl",
+      "size": 113,
+      "sha256": "58bd04a0042a2fc8e06e172cbc734ad041b25e51fe49b48ee841e9f49ea4f7b6"
+    },
+    {
+      "path": "production/Concorde-Production/SunChaser/focalE.py",
+      "size": 10762,
+      "sha256": "026cecbe4c231406edc55468cb698a9b7bbb6e5f453f4849fa7d6ad2d1660f5f"
+    },
+    {
+      "path": "production/Concorde-Production/SunChaser/returnC.py",
+      "size": 7416,
+      "sha256": "66d038e75cc258275235d92c822fdb9ce245eec8a503034d74b35fbbd9d06287"
+    },
+    {
+      "path": "production/Concorde-Production/concorde/cockpit/cockpit.py",
+      "size": 22378,
+      "sha256": "8abc43a184b849b993f01d8464ce8b42d4009bcc7d9958d200c361e7d414f0d5"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 138,
+      "sha256": "0c52ee8691fd1d8c174448703b6c109b07aa915be3627d2ba64fd3a75e166f56"
+    }
+  ]
+}

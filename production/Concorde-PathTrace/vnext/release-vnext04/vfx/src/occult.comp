@@ -1,0 +1,23 @@
+#version 430
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform writeonly image2D meter;
+uniform vec2 beadXY,pupil;
+uniform float nearPlane,fpx,focusM,pupilRadiusM;
+uniform vec2 extent,moonXY;
+uniform int j;
+uniform vec3 fw,rt,up,anchor;
+// TRACE_LIBRARY
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(p,imageSize(meter))))return;
+    vec2 q=2.*(vec2(p)+.5)/vec2(imageSize(meter))-1.;
+    vec2 sy=normalize(beadXY-moonXY),sx=vec2(sy.y,-sy.x);
+    vec2 uv=(beadXY+sx*(q.x*extent.x)+sy*(q.y*extent.y)-vec2(1280.,536.))/fpx;
+    // A distant source sees parallel rays from the different points of the pupil,
+    // NOT rays converging on the aircraft. The emitting arc covers finite solid angle.
+    vec3 lens=(rt*pupil.x-up*pupil.y)*pupilRadiusM;
+    vec3 delta=rt*uv.x-up*uv.y;
+    vec3 d=normalize(fw+delta),o=anchor+delta*nearPlane+lens;
+    float t;int id;vec2 bary;bool hit=trace(o,d,145.,false,id,t,bary);
+    imageStore(meter,p,vec4(hit?1.:0.,hit?o+d*t:vec3(0.)));
+}

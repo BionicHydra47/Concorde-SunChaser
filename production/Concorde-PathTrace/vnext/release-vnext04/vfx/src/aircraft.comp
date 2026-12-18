@@ -1,0 +1,151 @@
+#version 430
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=1) uniform image2D air;
+layout(rgba32f,binding=2) uniform image2D stats;
+layout(rgba32f,binding=3) uniform image2D lensInput;
+layout(rgba32f,binding=4) uniform image2D solarStats;
+uniform sampler2D solarMap,skyImage,skyIrr;
+uniform float useCV;
+uniform vec2 origin,jitter;
+uniform float focusM,pupilRadiusM;
+uniform int totalSamples;
+uniform float frameScale,nearPlane,fpx;
+uniform int j,qInStratum,nSamples,depthMax,withoutLight;
+uniform vec3 fw,rt,up,anchor,sun,moon,east,south,zenith;
+uniform vec2 solarOff;
+uniform float scatterGain;
+// TRACE_LIBRARY
+vec3 vault(vec3 d){
+    float h=dot(d,zenith);
+    // Deep umbra: attenuated ground return, a thin supporting crescent close
+    // to the horizon, no fill source beneath the aircraft or painted rim.
+    float grazing=exp(-abs(h+.029)*23.);
+    float az=.5+.5*dot(d,-.89*east+.455*south);
+    float twilight=smoothstep(-.26,.08,h);
+    vec3 low=vec3(.00328,.00432,.00629)*(.55+.83*az*az);
+    vec3 sky=vec3(.0056,.0093,.0154)*(1.-.51*max(.0,h));
+    vec3 band=vec3(.137,.147,.161)*grazing*(.22+1.12*az*az*az);
+    // +0.67 EV in the open-sky bounce and ground return, without a rim shader.
+    return exp2(.67)*(1.43*mix(low,sky,twilight)+1.51*band+vec3(.032,.038,.045)*pow(max(0.,dot(d,sun)),29.));
+}
+vec3 cosineVault(vec3 n){
+    vec3 axis=vec3(dot(n,east),dot(n,south),dot(n,sun));
+    vec2 uv=vec2(.5+atan(axis.y,axis.x)/TAU,acos(clamp(axis.z,-1.,1.))/PI);
+    return textureLod(skyIrr,uv,0.).rgb;
+}
+vec3 bounceSun(vec3 n,vec3 ng,vec3 v,vec3 from,vec3 diffuse,vec3 f0,float nv,float a2,uint si,out float gate){
+    gate=0.;
+    // Annular NEE centered on the *moon*. Lighting is evaluated against a 3D radiance
+    // quadrature, not a constant white disc. There are zero samples from inside the Moon.
+    vec2 u=pair2(si+9u);
+    float theta=TAU*u.x;
+    vec2 rad=vec2(cos(theta),sin(theta));
+    float radial=1.002+1.64*u.y*(.24+.76*u.y);
+    float deriv=1.64*(.24+1.52*u.y);
+    vec2 off=solarOff+radial*rad;
+    vec3 L=normalize(moon+.004944*radial*(rad.x*east+rad.y*south));
+    float nl=clamp(dot(n,L),0.,1.);
+    if(nl<=0.||dot(ng,L)<=0.)return vec3(0.);
+    vec3 raw=textureLod(solarMap,off/5.6+.5,0.).rgb;
+    float omega=TAU*.004944*.004944*radial*deriv;
+    int idx;float dt;vec2 b;
+    if(trace(from,L,88.,true,idx,dt,b))return vec3(0.);
+    gate=1.;
+    vec3 hv=L+v;
+    if(dot(hv,hv)<1.e-10)return vec3(0.);
+    vec3 H=normalize(hv);
+    float nh=max(.0,dot(n,H));float q=nh*nh*(a2-1.)+1.;
+    float Dggx=.5*a2/(max(1.e-9,nl*lambda(nv,a2)+nv*lambda(nl,a2))*q*q);
+    vec3 fres=F(f0,max(0.,dot(v,H)));
+    vec3 bsdf=((1.-fres)*diffuse+Dggx*fres)/PI;
+    return min(vec3(2.8),raw*nl*bsdf*omega*scatterGain);
+}
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy)+ivec2(origin);
+    if(any(greaterThanEqual(p,imageSize(air))))return;
+    pix=pcg(uint(p.x)+uint(p.y)*8192u);
+    vec2 uv=((vec2(p)+.5+jitter)/frameScale-vec2(1280.,536.))/fpx;
+    vec3 shift=rt*uv.x-up*uv.y;
+    // Stratified thin lens: each equal-area annulus is sampled once. A per-pixel
+    // random rotation + a coprime golden angle prevents a fixed aperture rosette.
+    vec2 lensU=pair2(2027u);
+    float radius=pupilRadiusM*sqrt((float(j)+lensU.x)/float(totalSamples));
+    float phi=TAU*fract(.61803398875*float(j)+u01(pcg(pix+31897u))+.14*(lensU.y-.5));
+    vec3 lens=radius*(rt*cos(phi)-up*sin(phi));
+    // Start at the entrance pupil and converge at C+focusM*(fw+shift).
+    // Algebraic origin advance to the BVH anchor avoids cancellation at 3.7 km.
+    vec3 d=normalize(fw+shift-lens/focusM);
+    vec3 o=anchor+shift*nearPlane+lens*(1.-nearPlane/focusM);
+    vec3 beta=vec3(1.),L=vec3(0.);
+    vec4 checks=vec4(0.);
+    vec4 sunPass=vec4(0.);
+    float coverage=0.;
+    for(int depth=0;depth<=depthMax;depth++){
+        uint si=uint(depth)*131u;
+        int id;float dist;vec2 bary;
+        if(!trace(o,d,145.,false,id,dist,bary)){
+            if(depth>0){
+                vec3 ambient=beta*vault(d);
+                L+=ambient;
+                if(depth>1)checks.w+=dot(ambient,vec3(.22,.68,.10));
+            }
+            break;
+        }
+        if(depth==0){checks.x=1.;coverage=1.;}else if(depth==1)checks.y=1.;else if(depth==2)checks.z=1.;
+        Tri t=tri[id];Surf m=surf[id];vec3 v=-d;
+        vec3 ng=normalize(cross(t.b.xyz,t.c.xyz));if(dot(ng,v)<0.)ng=-ng;
+        vec3 raw=m.n1.xyz*(1.-bary.x-bary.y)+m.n2.xyz*bary.x+m.n3.xyz*bary.y;
+        vec3 n=dot(raw,raw)>.0001?normalize(raw):ng;
+        if(dot(n,ng)<0.)n=-n;
+        if(dot(n,v)<.0001)n=ng;
+        vec3 hit=t.a.xyz+t.b.xyz*bary.x+t.c.xyz*bary.y;
+        vec3 from=hit+.00020*ng+.000035*n;
+        float nv=clamp(dot(n,v),.00001,1.);
+        float metal=clamp(m.props.x,0.,1.);
+        vec3 C=clamp(m.albedo.rgb,0.,1.);
+        float rough=clamp(.87*m.props.y,.051,1.);
+        float alpha=rough*rough,a2=alpha*alpha;
+        vec3 f0=mix(vec3(.029+.019*m.props.w),C,metal);
+        vec3 diffuse=C*(1.-metal);
+        float gate;
+        vec3 key=bounceSun(n,ng,v,from,diffuse,f0,nv,a2,si,gate);
+        if(withoutLight==1)key=vec3(0.);
+        sunPass+=vec4(beta*key,gate);
+        L+=beta*(C*m.props.z+key);
+        if(depth==depthMax)break;
+        mat3 B=basis(n);
+        vec3 edge=F(f0,nv);
+        float se=dot(edge,vec3(.30,.58,.12));
+        float df=(1.-se)*dot(diffuse,vec3(.30,.58,.12));
+        float pSpec=clamp(se/max(.00001,se+df),.07,.985);
+        // Cosine-hemisphere control variate in linear space, no filtering.
+        vec3 cv=useCV*beta*diffuse*(1.-f0);
+        if(depth==0)L+=cv*cosineVault(n);
+        vec2 u=pair2(53u+si);
+        if(u01(owen(sob3,pcg(pix+113u+si)))<pSpec){
+            vec3 h=B*vndf(transpose(B)*v,alpha,u);
+            d=reflect(-v,h);
+            float ni=clamp(dot(n,d),0.,1.);
+            if(ni<=.0)break;
+            float ratio=ni*(nv+lambda(nv,a2))/max(.0000001,ni*lambda(nv,a2)+nv*lambda(ni,a2));
+            beta*=F(f0,dot(v,h))*ratio/pSpec;
+        }else{
+            d=B*hemisphere(u);
+            if(depth==0)L-=cv*vault(d)/(1.-pSpec);
+            vec3 h=normalize(v+d);
+            beta*=diffuse*(1.-F(f0,dot(v,h)))/(1.-pSpec);
+        }
+        if(dot(d,ng)<=0.)break;
+        if(depth>=2){
+            float rr=clamp(max(beta.x,max(beta.y,beta.z)),.13,.96);
+            if(randDim(34u+si)>rr)break;
+            beta/=rr;
+        }
+        o=from;
+    }
+    vec4 add=vec4(L,coverage)/float(nSamples);
+    vec4 s=(qInStratum>0?imageLoad(air,p):vec4(0.))+add;
+    imageStore(air,p,s);
+    imageStore(stats,p,(j>0?imageLoad(stats,p):vec4(0.))+checks);
+    imageStore(solarStats,p,(j>0?imageLoad(solarStats,p):vec4(0.))+sunPass);
+}

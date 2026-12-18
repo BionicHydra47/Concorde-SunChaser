@@ -1,0 +1,24 @@
+#version 430
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform image2D finalHDR;
+layout(rgba32f,binding=1) uniform image2D visibility;
+layout(rgba32f,binding=5) uniform image2D openSky;
+uniform sampler2D planeSample,skySample;
+uniform int sampleIndex,parts;
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(p,imageSize(finalHDR))))return;
+    vec4 scene=texelFetch(skySample,p,0);
+    vec4 plane=texelFetch(planeSample,p,0);
+    float vis=clamp(1.-plane.w,0.,1.);
+    vec3 aerial=max(plane.rgb,vec3(0.))*.983+exp2(.64)*vec3(.000074,.000136,.000353)*plane.w;
+    vec3 hdr=vis*scene.rgb+aerial;
+    // Premultiplied radiance is resolved by actual foreground visibility before optics. Alpha is front coverage.
+    vec4 add=vec4(hdr,plane.w)/float(parts);
+    vec4 channels=vec4(plane.w,scene.a,vis*scene.w,dot(aerial,vec3(.23,.67,.10)));
+    // Only actually visible distant radiance feeds the foreground wrap.
+    vec4 bg=vec4(scene.rgb*vis,1.-vis)/float(parts);
+    imageStore(openSky,p,bg+(sampleIndex==0?vec4(0.):imageLoad(openSky,p)));
+    imageStore(finalHDR,p,add+(sampleIndex==0?vec4(0.):imageLoad(finalHDR,p)));
+    imageStore(visibility,p,channels/float(parts)+(sampleIndex==0?vec4(0.):imageLoad(visibility,p)));
+}

@@ -1,0 +1,169 @@
+"""V04 P1.6 B-portal. Frozen airframe, custom analytic transmitted bore."""
+from pathlib import Path
+import ast,sys,argparse,math,json,numpy as np,shutil,hashlib
+from PIL import Image
+sys.dont_write_bytecode=True
+H=Path(__file__).resolve().parent;R=H.parents[1]
+assert H==(Path(__file__).resolve().parents[5] / 'Concorde-PathTrace/vnext/release-vnext04/phase1p6-optics-abc/B-portal')
+sys.path.insert(0,str(R/'phase1p5/lens'))
+import optic as previous
+rt,prep,norm=previous.rt,previous.prep,previous.norm
+C,N,X,Y=previous.C,previous.N,previous.X,previous.Y
+gl=previous.moderngl
+MD=R/'vfx/b2/phase1'
+F1440=MD/'frames/F1440.png'
+WIDE=MD/'reference/F1440-clean-wide.png'
+CELL=H/'landing/F1205.png'
+B2=json.loads((MD/'motherplates.json').read_text(encoding='utf8'))
+SHAH=prep.sha(F1440);SHAW=prep.sha(WIDE)
+assert SHAH==B2['F1440']['png_sha256'] and SHAW==B2['F1440-clean-wide']['png_sha256']
+CELL_SHA='64b3663107ad8df0859b0c086f7cd26637b6217248453790717a1b4f00f9f06e'
+assert prep.sha(CELL)==CELL_SHA
+SZ=(1280,536)
+M=tuple((np.array(json.loads((MD/'frames/F1440.json').read_text(encoding='utf8'))['camera']['moonXY'])*.5)*[1,-1]+[0,SZ[1]])
+e=previous.ease
+def view(f):
+ # P1.5 aircraft route, but no invisible syringe-like speed jump at F1201.
+ # First match F1107 precisely. Past 1193 the camera itself dollies, never scales a mask.
+ a=previous.view(min(f,1195.))
+ if f>1193:
+  start=previous.view(1193.);n=norm(a['cam']-C)
+  att=e(1193.,1196.8,f)
+  n=norm((1.-att)*n+att*N)
+  
+  t=max(0.,f-1193.)
+  r0=previous.coords(start)[2]
+  # a continuous physical push accelerating into the near pupil.
+  r=r0+5.1*t+0.755*t**3
+  a['cam']=C+n*(640*.0592/(start['scale']*r))
+  fw=norm(C-a['cam']);a['fw']=fw;ey=norm((1.-att)*a['up']+att*Y);a['right']=norm(np.cross(fw,ey));a['up']=norm(np.cross(a['right'],fw))
+  a['scale']=start['scale']
+  a['secs']=(f-1100.)/24.
+  a['time0']=a['secs']
+ lx,ly,r=previous.coords(a)
+ if f<=1193:
+  lunarR=.555*r
+ else:
+  t=(f-1193.)/11.
+  low=.555*previous.coords(previous.view(1193.))[2];hi=184.45
+  lunarR=(1.-(t*t*(3.-2.*t)))*low+(t*t*(3.-2.*t))*hi+4.*t*(1.-t)*e(1196.,1200.,f)
+ g=e(1184.,1204.,f)
+ drift=r*np.array([.104,-.042])*e(1168.,1184.,f)*(1.-e(1197.,1202.,f))
+ centre=(1.-g)*np.array([lx,ly])+g*np.array([641.47,270.72])+drift
+ a['portField']=[float(centre[0]),float(SZ[1]-centre[1]),float(lunarR),float(f)]
+ return a
+def image_tex(ctx,p,slot):
+ im=Image.open(p).convert('RGB').transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+ tex=ctx.texture(im.size,3,im.tobytes(),alignment=1)
+ tex.repeat_x=False;tex.repeat_y=False;tex.build_mipmaps();tex.filter=(gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR)
+ tex.use(slot);return tex
+def engine():
+ g,base,uniform,bvh,QUAD,sky,grade,EDL=rt.read_engine()
+ mesh,bvh=previous.flight_geometry()
+ # Normalize the original fastener plates shading, not their measured topology.
+ xyz=(mesh[:,:,:3].mean(axis=1)-C)@np.stack((X,Y,N)).T
+ rho=np.linalg.norm(xyz[:,:2],axis=1)
+ mount=(rho>.059)&(rho<.1165)&(xyz[:,2]>-.004)&(xyz[:,2]<.013)&(mesh[:,0,12]<1.)
+ assert 4490<mount.sum()<7400
+ mesh[mount,:,12]=21.
+ g.update(QUAD=QUAD,uniform=uniform,sha=rt.digest,base=base,build_bvh=bvh,EDL=EDL,gl=gl)
+ s=rt.text(rt.O/'flight_backend.py')
+ src=[ast.get_source_segment(s,x) for x in ast.parse(s).body if isinstance(x,(ast.FunctionDef,ast.ClassDef)) and x.name in ('env_shader','sobol','vdc','Render')]
+ exec(compile('\n\n'.join(src),'P1.6 B: primary and indirect transport','exec'),g)
+ sys.path.insert(0,str(rt.O));from net import pathnets
+ # Input only validated shader from P1.5 (not its images). Remove all its optical internals.
+ comp=rt.text(R/'phase1p5/lens/frames/meta/roof-integrated.comp')
+ assert 'precisionLens' in comp and 'roofPhoto' not in comp
+ import re
+ comp=re.sub(r'^#define LEAF \d+\n#define PROOF 1\n\n','',comp,flags=re.M)
+ i=comp.index('// A distant luminous sphere');k=comp.index('// The input mesh is',i)
+ # Environment and exterior model are the same relative photometry, without any non-B2 eclipse.
+ comp=comp[:i]+comp[k:]
+ i=comp.index('vec3 eclipseBackdrop(');k=comp.index('vec3 liner(',i)
+ comp=comp[:i]+rt.text(H/'port.glsl')+'\n'+comp[k:]
+ comp=comp.replace('bool stem=true','vec4 through=vec4(0.);bool stem=true')
+ comp=comp.replace('bool moonIntercept=false,limbPassed=false,frontMoon=false,frontLimb=false;','').replace('moonIntercept=false;limbPassed=false;','')
+ comp=comp.replace('eclipseBackdrop(o,d,cone,delta)','clearRoofSky(o,d,cone,delta)')
+ comp=comp.replace('if(moonIntercept)silhouette.y=1.;','').replace('if(limbPassed)silhouette.z=1.;','')
+ comp=comp.replace('if(kind>=11){','if(kind==11){')
+ comp=comp.replace('vec3 outGlass=precisionLens(p,d);','''vec4 samplePort;
+    vec3 outGlass=traversePortal(p,d,uv*dim,depth==0,samplePort);
+    if(depth==0)through=samplePort;''')
+ i=comp.index('   vec3 l;vec3 key=sampleCorona(');k=comp.index('   vec3 mdir=sampleRim(',i)
+ comp=comp[:i]+'   int sh; float st; vec2 sb;\n'+comp[k:]
+ comp=comp.replace('   float alpha=rough*rough,a2=alpha*alpha;', '''   if (kind==21) {
+     vec3 iso=normalize(axisN);
+     vec3 rel=p-apertureCentre;
+     float rad=length(rel-iso*dot(iso,rel))*1000.;
+     float flush=smoothstep(61.3,70.0,rad);
+     // Gentle raised seam and the original hardware at lower contrast.
+     C=mix(C,vec3(.683,.715,.756),flush*.79);
+     metal=mix(metal,.17,flush*.82);
+     rough=mix(rough,.442,flush*.75);
+     nv=clamp(dot(n,v),.00001,1.);
+   }
+   float alpha=rough*rough,a2=alpha*alpha;''')
+ # Keep opaque and transmitted radiance separate until the display/light sensor response.
+ comp=comp.replace(' vec4 add=vec4(L,z)/float(spp);',''' vec4 oldPort=j==0?vec4(0.):imageLoad(portSamples,px);
+ imageStore(portSamples,px,oldPort+through/float(spp));
+ vec4 add=vec4(L,z)/float(spp);''')
+ assert 'focalPlane' not in comp and 'curtain' not in grade and 'precisionLens' not in comp and 'upperSky(' not in comp and 'moonIntercept' not in comp
+ grade=grade.replace('uniform float power,focus;','uniform float power,focus;uniform sampler2D plateThrough;')
+ grade=grade.replace(' color=vec4(z+g*.014,1.);',''' vec4 port=texture(plateThrough,U);
+ vec3 scene=pow(max(z+g*.010,vec3(0.)),vec3(2.2));
+ vec3 exposed=pow(max(scene*(1.-port.a)+port.rgb,vec3(0.)),vec3(1./2.2));
+ color=vec4(exposed,1.);''')
+ assert 'plateThrough,U' in grade
+ r=g['Render'](SZ,True,2048,mesh=mesh,shader=comp)
+ r.net=r.ctx.buffer(pathnets(4096));r.net.bind_to_storage_buffer(3)
+ r.aovs=[r.ctx.texture(SZ,4,dtype='f4') for _ in range(4)]
+ for k,t in enumerate(r.aovs,2):t.bind_to_image(k,read=True,write=True)
+ r.aovs[-1].use(11)
+ r.skyTex=[image_tex(r.ctx,p,8+i) for i,p in enumerate((F1440,WIDE,CELL))]
+ uniform(r.cs,B2Head=8,B2Wide=9,emulsion1205=10,srcMoon=M,locX=X,locY=Y)
+ r.program(grade,plateThrough=11)
+ return r,g,sky,grade,g['env_shader'](sky)
+def save_meta(p,f,m):
+ tmp=p.with_suffix('.part');tmp.write_text(json.dumps(dict(frame=f,**m),indent=2),encoding='utf8');tmp.replace(p)
+def render(dst,frames,spp):
+ assert dst.parent==H and dst.resolve().parent==H and not (H/'READY.json').exists()
+ assert all(1108<=f<=1219 for f in frames)
+ assert not (H/'STOP').exists() and not (H.parent/'STOP').exists()
+ dst.mkdir(exist_ok=True);meta=dst/'meta';meta.mkdir(exist_ok=True)
+ head=[f for f in frames if f<1205]
+ if head:
+  r,g,sky,grade,env=engine()
+  (meta/'portal-integrated.comp').write_text(r.shader,encoding='utf8')
+  (meta/'portal-grade.glsl').write_text(grade,encoding='utf8')
+  samples=[]
+  for f in head:
+   if (H/'STOP').exists() or (H.parent/'STOP').exists():return
+   sh=.34*(1.-.57*e(1174.,1204.,f))
+   im,m=r.render(view,f,spp,6,sh,sky,grade,envsrc=env)
+   rgb=np.frombuffer(r.aovs[-1].read(),np.float32).reshape(SZ[1],SZ[0],4)
+   assert np.isfinite(rgb).all(),(f,np.sum(~np.isfinite(rgb)),np.argwhere(~np.isfinite(rgb))[:9].tolist())
+   plate=rgb[:,:,3];through=list(map(float,[plate.mean(),plate.min(),plate.max()]))
+   target=dst/f'F{f:04}.png';temp=target.with_suffix('.part');im.save(temp,format='PNG',compress_level=2);temp.replace(target)
+   m.update(sha256=prep.sha(target),b2_head=SHAH,b2_wide=SHAW,first_negative_sha256=CELL_SHA,
+            bore_coverage=through,lensXYR=previous.coords(view(f)),
+            aperture_radius_mm=51.65,glass_curve_front_mm=281.,glass_curve_back_mm=274.)
+   save_meta(meta/f'F{f:04}.json',f,m)
+   samples.append(dict(frame=f,transport=through,projected_port=m['lensXYR'],view=view(f)['portField'],gpu_seconds=m['wall_s']))
+   print(f,'transmission',round(through[0],6),'Rport',round(m['lensXYR'][2],2),'Rmoon',round(view(f)['portField'][2],2),flush=True)
+  (meta/'portal-geometry.json').write_text(json.dumps(samples,indent=2),encoding='utf8')
+  r.ctx.release()
+ for f in frames:
+  if f<1205:continue
+  if (H/'STOP').exists() or (H.parent/'STOP').exists():return
+  name=f'F{f:04}.png'
+  r=H/'landing';record=json.loads((r/'meta'/f'F{f:04}.json').read_text(encoding='utf8'));p=dst/name;tmp=p.with_suffix('.part')
+  assert record['sha256']==prep.sha(r/name) and record['b2_head']==SHAH and record['b2_wide']==SHAW and record['shutter_overlay'] is False
+  shutil.copyfile(r/name,tmp);tmp.replace(p)
+  shutil.copyfile(r/'meta'/f'F{f:04}.json',meta/f'F{f:04}.json')
+ assert prep.sha(F1440)==SHAH and prep.sha(WIDE)==SHAW
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('out');p.add_argument('frames');p.add_argument('spp',type=int);a=p.parse_args()
+ frames=[]
+ for token in a.frames.split(','):
+  lim=token.split('-');frames+=list(range(int(lim[0]),int(lim[-1])+1))
+ render(H/a.out,frames,a.spp)

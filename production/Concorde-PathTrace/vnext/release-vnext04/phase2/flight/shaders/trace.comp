@@ -1,0 +1,490 @@
+#version 430
+#define PROOF 1
+// RTX 5080 / GLSL compute: primary visibility, NEE and sampled BSDF paths, no mesh raster.
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform image2D accum;
+#ifdef PROOF
+layout(rgba32f,binding=1) uniform image2D counts;
+layout(rgba32f,binding=2) uniform image2D dem;
+#endif
+uniform vec3 cam,fw,right,up,sun;
+uniform vec2 dim,jitter;
+uniform float scale,time0,power,daylight,illumination;
+uniform sampler2D env,back;
+uniform int j,spp,orbit,bounces;
+struct Node{vec4 lo;vec4 hi;};
+struct Tri{vec4 a;vec4 b;vec4 c;};
+struct Surf{vec4 n1;vec4 n2;vec4 n3;vec4 albedo;vec4 props;};
+layout(std430,binding=0) readonly buffer Tree{Node node[];};
+layout(std430,binding=1) readonly buffer Soup{Tri tri[];};
+layout(std430,binding=2) readonly buffer Atlas{Surf surf[];};
+const float PI=3.141592654;
+const float TAU=6.283185307;
+uint pcg(uint x) {
+ x=x*747796405u+2891336453u;
+ uint y=((x>>((x>>28u)+4u))^x)*277803737u;
+ return (y>>22u)^y;
+}
+uint pix;
+layout(std430,binding=3) readonly buffer SobolTable{uint net[];};
+// Owen scrambling in inverted-bit order, random digit flips per pixel and dimension.
+uint owen(uint x,uint seed){
+ x+=seed;x^=x*0x6c50b47cu;x^=x*0xb82f1e52u;x^=x*0xc7afe638u;x^=x*0x8d22f6e6u;
+ return bitfieldReverse(x);
+}
+float u01(uint u){return (float(u>>9u)+.5)/8388608.;}
+
+float qmc(uint d){return u01(owen(net[(uint(j)<<5u)+(d&31u)],pcg(pix+d*0x7ba345fdu)));}
+vec2 pair2(uint d){return vec2(qmc(d),qmc(d+1u));}
+bool trace(vec3 o,vec3 d,float reach,bool anyHit,out int id,out float nearest,out vec2 bary) {
+ vec3 inv=1./mix(d,vec3(1e-19),lessThan(abs(d),vec3(1e-19)));
+ uint stack[32];int sp=0;uint cur=1u;
+ nearest=reach;id=-1;
+ for(;;) {
+  Node n=node[cur];vec3 p=(n.lo.xyz-o)*inv,q=(n.hi.xyz-o)*inv;
+  vec3 a=min(p,q),b=max(p,q);
+  if(max(0.,max(max(a.x,a.y),a.z))<=min(nearest,min(min(b.x,b.y),b.z))) {
+   if(n.lo.w>=0.) {
+    uint side=uint(d[int(n.lo.w)]<0.);
+    uint child=uint(n.hi.w);stack[sp++]=child+1u-side;cur=child+side;continue;
+   }
+   int start=-int(n.lo.w)-1;
+   for(int k=start;k<start+int(n.hi.w);k++) {
+    Tri t=tri[k];
+    vec3 x=cross(d,t.c.xyz),delta=o-t.a.xyz;
+    float det=dot(t.b.xyz,x);
+    if(abs(det)<1.e-15)continue;
+    float u=dot(delta,x)/det;if(u<-.000001||u>1.000001)continue;
+    vec3 y=cross(delta,t.b.xyz);
+    float v=dot(y,d)/det;if(v<-.000001||u+v>1.000001)continue;
+    float z=dot(t.c.xyz,y)/det;
+    if(z<.000075||z>nearest)continue;
+    id=k;nearest=z;bary=vec2(u,v);
+    if(anyHit)return true;
+   }
+  }
+  if(sp==0)break;
+  cur=stack[--sp];
+ } return id>=0;
+}
+mat3 basis(vec3 n){
+ vec3 t=normalize(cross(abs(n.z)<.992?vec3(0,0,1):vec3(1,0,0),n));
+ return mat3(t,cross(n,t),n);
+}
+vec3 hemisphere(vec2 u){
+ float a=TAU*u.x;
+ return vec3(cos(a)*sqrt(u.y),sin(a)*sqrt(u.y),sqrt(max(0.,1.-u.y)));
+}
+vec3 vndf(vec3 v,float alpha,vec2 u) {
+ // Heitz visible normal sampling of the GGX distribution.
+ vec3 vh=normalize(vec3(alpha*v.xy,v.z));
+ float l=dot(vh.xy,vh.xy);
+ vec3 t=l<1.e-9?vec3(1,0,0):vec3(-vh.y,vh.x,0.)*inversesqrt(l);
+ vec3 b=cross(vh,t);
+ vec2 z=hemisphere(u).xy;
+ z.y=mix(sqrt(max(0.,1.-z.x*z.x)),z.y,.5+.5*vh.z);
+ vec3 nh=t*z.x+b*z.y+vh*sqrt(max(0.,1.-dot(z,z)));
+ return normalize(vec3(alpha*nh.xy,max(.000001,nh.z)));
+}
+vec3 F(vec3 f0,float c) {
+ float a=1.-clamp(c,0.,1.);return f0+(1.-f0)*(a*a*a*a*a);
+}
+float lambda(float c,float a2){return sqrt(c*c*(1.-a2)+a2);}
+// Shared geographic, lighting and volume coordinate system for both cameras.
+// Units: km for planetary fields, m inside the body BVH. Positive x is the
+// flight/umbra progression. Shot timing is compressed, not an orbital ephemeris.
+uniform vec3 worldX,worldY,worldZ,sunWorld;
+uniform vec2 worldPlane,umbraCenter;
+uniform float secs,throttle,exposure;
+uniform sampler2D nearTerrain,midTerrain,farTerrain,shadowAtlas;
+uniform sampler3D air;
+uniform vec3 airLo,invTex;
+uniform float slope,topH;
+uniform int frameSeed,nearDetail;
+const vec2 SURVEY=vec2(698.35,2214.10);
+const vec2 CLOUD_ORIGIN=vec2(22.,16.);
+const vec2 RADII=vec2(154.,125.);
+const float ALT=17.;
+const float EARTH=6371.;
+bool haveDEM;
+float ss(float lo,float hi,float v){return smoothstep(lo,hi,v);}
+vec3 toWorld(vec3 d){return vec3(dot(d,worldX),dot(d,worldY),dot(d,worldZ));}
+float distUmbra(vec2 q,float h){
+ vec2 g=q-h*(sunWorld.xy/sunWorld.z);
+ return (length((g-umbraCenter)/RADII)-1.)*RADII.y;
+}
+
+ // Depth of observation within totality, in km. Attenuation is identical
+ // at every terrain hit of this observer; no screen coordinates or shot keys.
+ float eyeDepth(){return -distUmbra(worldPlane,ALT);}
+ float screenEnergy(){return 1.-ss(.28,.612,eyeDepth());}
+ float exposureAir(){return ss(.442,.932,eyeDepth());}
+ float sunFlux(float d){
+ return .81*ss(-.015,3.29,d)+.19*ss(.0,19.,d);
+}
+float daylightAt(vec2 q,float h,float foot){
+ float z=distUmbra(q,h)/foot;
+ return .012+screenEnergy()*(.61*sunFlux(z)+.298*ss(-5.30,8.2,z)+.080*ss(-18.,15.,z));
+}
+float sectorAtHull(vec3 p){
+ vec3 a=toWorld(p)*.001;
+ return distUmbra(worldPlane+a.xy,ALT+a.z);
+}
+float edge(vec2 q){return min(min(q.x,q.y),1.-max(q.x,q.y));}
+vec4 survey(vec2 p,float lod){
+ vec2 fst=(p-vec2(717.51,2267.37))/vec2(40.96,-30.72);
+ vec2 mid=(p-vec2(699.96,2300.04))/vec2(109.80,-109.80);
+ vec2 faruv=(p-vec2(540.,2400.))/vec2(360.,-288.);
+ vec4 bed=textureLod(farTerrain,faruv,max(0.,lod-3.));
+ if(edge(mid)>.001)bed=mix(bed,textureLod(midTerrain,mid,max(0.,lod-1.)),ss(.001,.038,edge(mid)));
+ if(edge(fst)>.001)bed=mix(bed,textureLod(nearTerrain,fst,max(0.,lod)),ss(.001,.037,edge(fst)));
+ return bed;
+}
+float heightAt(vec2 p){return survey(SURVEY+p,0.).a*.6375+.225;}
+float rayDist(float alt,float ht,float down){
+ float gap=alt-ht;
+ return 2.*gap/(down+sqrt(max(.000035,down*down-2.*gap*(1.-down*down)/EARTH)));
+}
+float valueNoise(vec2 v){
+ vec2 s=floor(v),u=fract(v);u=u*u*(3.-2.*u);
+ vec2 h0=vec2(dot(s,vec2(12.9898,78.233)),dot(s,vec2(43.733,95.607)));
+ vec2 h1=vec2(78.233,95.607);
+ vec2 f0=fract(sin(h0)*vec2(43758.5453,15731.7433));
+ vec2 f1=fract(sin(h0+h1)*vec2(43758.5453,15731.7433));
+ return mix(mix(f0.x,f0.y,u.x),mix(f1.x,f1.y,u.x),u.y);
+}
+vec3 evening(vec3 d,vec2 ground){
+ // Antisolar sunlight filtering through air outside the shadow; not a coloured rim on the jet.
+ float ang=dot(d,normalize(vec3(.64,.76,-.075)));
+ float horizon=exp(-abs(d.z+.068)*29.);
+ float directional=pow(max(.0,ang),3.8);
+ float lever=daylightAt(ground+90.*d.xy,3.,1.85);
+ vec3 dark=mix(vec3(.027,.053,.098),vec3(.0065,.014,.034),ss(-.15,.56,d.z));
+ vec3 edgeGlow=mix(vec3(.083,.059,.057),vec3(.37,.176,.071),lever);
+ vec3 thin=mix(vec3(.03,.052,.086),vec3(.29,.129,.053),lever);
+ return dark+edgeGlow*horizon*(.35+.65*directional)+thin*exp(-abs(d.z+.074)*101.)*directional;
+}
+vec4 cloudDensity(vec2 ro,vec3 d,float alt,float stop){
+ float down=-d.z;
+ float s0=rayDist(alt,airLo.z+topH,down),s1=min(stop,rayDist(alt,airLo.z,down));
+ if(s0>=s1)return vec4(0.,0.,0.,1.);
+ vec2 a=(ro+s0*d.xy-airLo.xy-CLOUD_ORIGIN)*invTex.xy;
+ vec2 b=(ro+s1*d.xy-airLo.xy-CLOUD_ORIGIN)*invTex.xy;
+ if(any(greaterThan(min(a,b),vec2(1.))) || any(lessThan(max(a,b),vec2(0.))))return vec4(0.,0.,0.,1.);
+ const int MAX_VOLUME_STEPS=62;
+ int n=clamp(int((s1-s0)/.106),1,MAX_VOLUME_STEPS);
+ float stepSize=(s1-s0)/float(n);
+ float phaseMix=.83+.17*pow(max(0.,dot(d,sunWorld)),2.);
+ float jitterS=qmc(29u);
+ float alpha=1.;
+ vec3 L=vec3(0.);
+ for(int i=0;i<n&&alpha>.009;i++){
+   float s=s0+(float(i)+jitterS)*stepSize;
+   vec2 p=ro+s*d.xy;
+   float h=alt+s*(d.z+s*(1.-down*down)/(2.*EARTH));
+   vec3 q=(vec3(p-CLOUD_ORIGIN,h)-airLo)*invTex+vec3(.5)/vec3(textureSize(air,0));
+   float border=ss(.0,.062,edge(q.xy));
+   if(border<.001)continue;
+   vec4 dens=textureLod(air,q,0.);
+   if(dens.r<.006)continue;
+   // Use the surveyed volume and fine-scale shape. Lighting sampled at cloud height.
+   float detail=valueNoise(p*9.6+vec2(h*1.63,-2.7*h));
+   float rho=max(0.,dens.r*(.83+.41*detail)-.043);
+   float da=(1.-exp(-rho*stepSize*(9.9*border)))*alpha;
+   float lit=pow(daylightAt(p,h,.88),1.26);
+   vec2 vis=clamp(dens.gb/max(.00001,dens.r),0.,1.);
+   vec3 ambient=vec3(.025,.052,.087)+lit*vec3(.42,.49,.55);
+   vec3 direct=vec3(.020,.037,.067)+lit*phaseMix*vec3(1.75,1.49,1.19);
+   // Grade energy in the direct cloud return for the bright up-sun mass in the west.
+   // Preserve all density, self-occlusion, ambient/dark-cloud return and aircraft light.
+   float east=ss(9.55,12.05,p.x-.58*(h-2.65)-.33*(p.y-18.));
+   float fill=mix(1.,mix(.365,1.,east),ss(.24,.58,lit));
+   vec3 litCloud=direct*fill*vis.x*(.43+.57*vis.x)+ambient*(.20+.80*vis.y);
+   vec3 farAir=mix(vec3(.011,.023,.052),vec3(.310,.292,.245),lit);
+   
+   float pen=ss(.11,.9,lit);
+   L+=da*mix(farAir,litCloud,exp(-s*.0067))*mix(vec3(1.),vec3(.427,.466,.524),pen);
+
+   alpha-=da;
+ }
+ return vec4(L,alpha);
+}
+vec3 landscape(vec3 localD,vec3 localO,bool primary,float cone){
+ vec3 d=toWorld(localD),o=toWorld(localO);
+ vec2 c=worldPlane+o.xy*.001;
+ float alt=ALT+o.z*.001,down=-d.z;
+ vec3 bg=evening(d,c);
+ if(down<.077)return bg;
+ float curve=(1.-down*down)/(2.*EARTH);
+ float discriminant=down*down-4.*curve*(alt-.6);
+ if(discriminant<=.0)return bg;
+ float denom=sqrt(discriminant);
+ float t=2.*(alt-.60)/(down+denom);
+ vec2 p=c+t*d.xy;
+ float h=heightAt(p);
+ for(int i=0;i<4;i++){
+  p=c+t*d.xy;h=heightAt(p);
+  t+=(alt-h-t*(down-curve*t))/max(.009,down-2.*curve*t);
+ }
+ p=c+t*d.xy;
+ float width=max(.009,2.*t*scale/dim.x*inversesqrt(down));
+ if(!primary)width=max(width,clamp(t*sqrt(max(.00001,cone))*.044,.024,8.));
+ float lod=max(0.,log2(width/.01)-.25);
+ vec3 sr=survey(SURVEY+p,lod).rgb;
+ vec3 bed=sr*sr*1.64;
+ vec3 sand=max(vec3(.012,.011,.010),bed*vec3(1.22,1.15,1.01)-vec3(.058,.050,.038));
+ float dr=max(.018,width);
+ vec2 step0=vec2(dr,0.);
+ vec2 grad=vec2(heightAt(p+step0)-heightAt(p-step0),heightAt(p+step0.yx)-heightAt(p-step0.yx))/(2.*dr);
+ vec3 normal=normalize(vec3(-grad,1.));
+ float relief=clamp(dot(normal,sunWorld),.12,1.);
+ float u=daylightAt(p,h,1.12);
+ float localK=screenEnergy()*ss(.0,.97,sunFlux(distUmbra(p,h)));
+ vec2 shadeUV=(p-CLOUD_ORIGIN-airLo.xy+vec2(0.,(airLo.z-h)*slope))*invTex.xy;
+ float occ=mix(1.,textureLod(shadowAtlas,shadeUV,.52).r,.68*ss(.0,.040,edge(shadeUV)));
+ vec3 shadow=vec3(.021,.061,.124);
+ vec3 direct=vec3(1.23,.91,.59);
+ vec3 lit=sand*mix(vec3(.46,.58,.78),vec3(1.),occ)*(shadow*(.71+.29*relief)+direct*(.22*u+.78*localK)*relief);
+ float k=.23*daylightAt(mix(p,c,.24),3.4,1.6)+.77*daylightAt(p,3.,1.26);
+ vec3 haze=mix(vec3(.012,.034,.070),vec3(.285,.251,.216),k*k);
+ vec3 tau=exp(-vec3(.0070,.0085,.0106)*t);
+ 
+ vec3 col=mix(haze,lit,tau);
+ // Penumbra attenuates lit ground and its airlight in linear radiance,
+ // not display values. Keep the cool umbral material separate.
+ float eclipseLit=ss(.01,.54,max(k,localK));
+ float energy=dot(col,vec3(.2126,.7152,.0722));
+ vec3 straw=mix(col,vec3(energy),.21)*vec3(.837,1.079,1.289);
+ straw*=energy/max(1.e-7,dot(straw,vec3(.2126,.7152,.0722)));
+ col=mix(col,straw*exp2(-1.36),eclipseLit);
+
+ if(primary){
+   vec4 cloud=cloudDensity(c,d,alt,t);
+   col=col*cloud.a+cloud.rgb;
+   haveDEM=ss(.082,.144,down)>.10;
+ }else{
+   // The previously unlit side is still seeing reflected daylight on the horizon.
+   // The last ray bounce hits real terrain, not an image sampled by screen coordinates.
+   haveDEM=ss(.096,.163,down)>.10;
+ }
+ return mix(bg,col,ss(.082,.150,down));
+}
+vec3 dryHeat(vec3 d){
+ // Weak axial wake refraction, not an orange afterburner or an inserted second throttle.
+ // The field is evaluated only for primary rays that missed every part of the hull.
+ if(dot(d.yz,d.yz)<.00003)return d;
+ vec2 drift=vec2(0.);
+ for(int i=0;i<4;i++){
+  float y=(i<2?-1.:1.)*((i&1)==0?4.219292:5.636708);
+  vec2 yz=cam.yz-vec2(y,-1.524348);
+  float t=-dot(yz,d.yz)/dot(d.yz,d.yz);
+  if(t<=0.)continue;
+  float axial=-20.117954-(cam.x+t*d.x);
+  if(axial<.03||axial>38.)continue;
+  vec2 b=yz+t*d.yz;
+  float spread=.64+.03*axial;
+  float r=length(b)/spread;
+  if(r>1.42)continue;
+  float wa=exp(-r*r*2.0-axial*.065)*(1.-ss(24.,38.,axial));
+  float p=secs*62.2;
+  vec2 eddies=vec2(sin(axial*2.8+b.y*5.-p+y*.6),cos(axial*1.9+b.x*4.-p*.83+y*.4));
+  drift+=.0012*wa*eddies*throttle;
+ }
+ return normalize(d+vec3(0.,drift));
+}
+vec3 engineMaterial(vec3 p,vec3 c,float metallic){
+ float y=(p.y<0.?-1.:1.)*(abs(p.y)<4.928?4.219292:5.636708);
+ float r=length(p.yz-vec2(y,-1.524348));
+ float x=p.x+20.117954;
+ if(abs(p.y)<3.35||abs(p.y)>6.55||r>.83||x<-.1||x>2.6)return c;
+ float angle=atan(p.y-y,p.z+1.524348);
+ vec3 tint=mix(vec3(.72,.76,.83),vec3(.98,.81,.66),valueNoise(vec2(p.x*3.6,angle*5.7)));
+ float burled=.93+.13*valueNoise(vec2(p.x*20.,angle*81.));
+ return c*mix(vec3(1.),tint*burled,ss(.48,.75,metallic));
+}
+vec3 liner(vec3 p){
+ float y=(p.y<0.?-1.:1.)*(abs(p.y)<4.928?4.219292:5.636708);
+ float r=length(p.yz-vec2(y,-1.524348));
+ float x=p.x+20.117954;
+ if(r>.68||x<.02||x>1.25)return vec3(0.);
+ float a=atan(p.y-y,p.z+1.524348);
+ float v=exp(-pow((r-.455)*14.,2.))*(.87+.13*sin(a*24.));
+ return vec3(.092,.029,.010)*v*ss(.02,.19,x)*(1.-ss(.64,1.23,x))*throttle;
+}
+vec3 indirect(vec3 d,vec3 o,float cone){
+ vec3 worldD=toWorld(d);
+ vec3 L=landscape(d,o,false,cone);
+ vec3 worldO=.001*toWorld(o);
+ float u=daylightAt(worldPlane+worldO.xy,ALT+worldO.z,1.30);
+ float z=worldD.z;
+ float horizon=exp(-abs(z+.105)*8.4);
+ float gap=pow(max(.0,dot(worldD.xy,vec2(.186,-.9825))),5.)*horizon;
+ vec3 rim=mix(vec3(.045,.065,.091),vec3(.291,.207,.122),u);
+ 
+ // Secondary rays currently sample beyond totality, where the sunlit desert and
+ // the warm horizon are still visible. Attenuate the *directional incoming flux*
+ // reflected from far outside the column. Apply this before the BRDF, never to 
+ // the primary terrain, material paint/albedo, nav lights or film grade.
+ float eye=distUmbra(worldPlane+worldO.xy, ALT+worldO.z);
+ float inside=1.-ss(0.,3.15,eye);
+ float luma=max(.00001,dot(L,vec3(.2126,.7152,.0722)));
+ float desert=ss(-.04,.15,(L.r-L.b)/luma);
+ vec3 distantSky=vec3(.674,1.016,1.427)*(luma/(1.+luma*.64));
+ L=mix(L,distantSky,.96*inside*desert);
+ rim=mix(rim,vec3(.055,.092,.154),inside);
+ return L+mix(vec3(.016,.024,.039),vec3(.044,.062,.082),ss(-.19,.32,z))+gap*rim;
+}
+
+const vec3 rimE=vec3(.056,.068,.092);
+const vec3 rimD=vec3(.600,.770,.165);
+const float rimK=22.;
+float rimPdf(vec3 w){
+ return (rimK+1.)/TAU*pow(max(0.,dot(w,normalize(rimD))),rimK);
+}
+float rimG(vec3 w){return smoothstep(-.064,.034,w.z);}
+vec3 rimRadiance(vec3 w,float pdf){
+ return rimE*(PI*pdf*rimG(w));
+}
+vec3 sampleRim(vec2 u){
+ float t=TAU*u.x,c=pow(u.y,1./(rimK+1.));
+ return basis(normalize(rimD))*vec3(sqrt(max(0.,1.-c*c))*vec2(cos(t),sin(t)),c);
+}
+float opaquePdf(float si,float nv,float nl,float nh,float a2){
+ float q=nh*nh*(a2-1.)+1.;
+ return mix(nl/PI,a2/(2.*PI*q*q*(nv+lambda(nv,a2))),si);
+}
+
+ // Fresh HDR angular fields, evaluated on this same pupil and on a complete
+ // sphere. Both are re-integrated from terrain and the cloud volume.
+ uniform sampler2D roofAir,roofSphere;
+ vec3 ambientField(vec3 d,float cone){
+   vec2 uv=vec2(atan(d.y,d.x)/TAU,asin(clamp(d.z,-1.,1.))/PI)+.5;
+   vec3 b=max(vec3(0.),textureLod(roofSphere,uv,clamp(log2(max(1.,cone*130.)),0.,5.)).rgb);
+   b*=mix(vec3(.85,.98,1.20),vec3(.93,1.09,1.35),ss(-.18,.27,d.z));
+   vec3 clear=mix(vec3(.010,.021,.044),vec3(.024,.049,.106),ss(-.06,.65,d.z));
+   clear+=vec3(.24,.179,.122)*exp(-abs(d.z+.10)*10.);
+   return mix(b,clear*vec3(1.00,1.21,1.62),ss(.23,.60,d.z));
+ }
+void main(){
+ ivec2 px=ivec2(gl_GlobalInvocationID.xy);
+ if(any(greaterThanEqual(px,ivec2(dim))))return;
+ pix=pcg(uint(px.x)+uint(px.y)*8192u);
+ vec2 uv=(vec2(px)+.5+jitter)/dim;
+ vec3 o=cam,d=normalize(fw+scale*(2.*uv.x-1.)*right+scale*(2.*uv.y-1.)*(dim.y/dim.x)*up);
+ vec3 beta=vec3(1.),L=vec3(0.);
+ float advance=max(0.,length(o)-180.);o+=d*advance;float z=0.,cone=0.;vec4 audit=vec4(0.);
+ vec4 dirt=vec4(0.);float hazeIn=exposureAir();float prevPdf=0.;
+ for(int depth=0;depth<=bounces;depth++){
+  uint base=uint(depth)*6u;
+  int id;float t;vec2 bary;
+  if(!trace(o,d,15000.,false,id,t,bary)){
+   haveDEM=false;
+   vec3 val=depth==0 ? landscape(dryHeat(d),cam,true,cone) : indirect(d,o,cone);
+
+   if(hazeIn>0.){
+     if(depth==0) {
+       // Extinction/in-scattering on the terrain miss, before the path sum.
+       // The incoming field is a numerical ray integral, not an archive.
+       vec3 scatter=texelFetch(roofAir,px,0).rgb;
+       val=mix(val,scatter,.988*hazeIn);
+     } else {
+       float pdf=rimPdf(d);
+       vec3 fill=ambientField(d,cone)+rimRadiance(d,pdf)*prevPdf/max(1.e-20,prevPdf+pdf);
+       val=mix(val,fill,hazeIn);
+     }
+   }
+   if(haveDEM) {
+      if(depth==0)dirt.x=1.;
+      else if(depth==1)dirt.y=1.;
+      else dirt.z=1.;
+   }
+   L+=beta*val;
+   if(depth>1)audit.w+=dot(beta*val,vec3(.2126,.7152,.0722));
+   break;
+  }
+  if(depth==0){z=t+advance;audit.x=1.;}else if(depth==1)audit.y=1.;else if(depth==2)audit.z=1.;
+  Tri tr=tri[id];Surf m=surf[id];vec3 v=-d;
+  vec3 ng=normalize(cross(tr.b.xyz,tr.c.xyz));if(dot(ng,v)<0.)ng=-ng;
+  vec3 n0=m.n1.xyz*(1.-bary.x-bary.y)+m.n2.xyz*bary.x+m.n3.xyz*bary.y;
+  vec3 n=dot(n0,n0)>.01?normalize(n0):ng;
+  if(dot(n,ng)<0.)n=-n;
+  if(dot(n,v)<.0001)n=ng;
+  vec3 p=tr.a.xyz+tr.b.xyz*bary.x+tr.c.xyz*bary.y;
+  vec3 from=p+.00022*ng+.00004*n;
+  float nv=clamp(dot(n,v),.00001,1.);
+  float metal=clamp(m.props.x,0.,1.);
+  vec3 C=engineMaterial(p,clamp(m.albedo.rgb,0.,1.),metal);
+  float rough=clamp(m.props.y*.85,.065,1.);
+  float alpha=rough*rough,a2=alpha*alpha;
+  vec3 f0=mix(vec3(.026+.018*m.props.w),C,metal);
+  vec3 diffuse=C*(1.-metal);
+  vec3 here=C*m.props.z+liner(p);
+  // Solar irradiance divided by pi, sun integrated over an angular disk with visibility rays.
+  float ambientDistance=sectorAtHull(p);
+  float daylight0=ambientDistance>0. ? sunFlux(ambientDistance) : 0.;
+  if(depth==0 && ambientDistance>.0)dirt.w=1.;
+  vec3 key=vec3(.99,.945,.819)*daylight0;
+  vec3 l=normalize(sun+.00458*basis(sun)*vec3(hemisphere(pair2(3u+base)).xy,0.));
+  float nl=clamp(dot(n,l),0.,1.);
+  int sh;float st;vec2 sb;
+  if(daylight0>.000002&&nl>0.&&dot(ng,l)>0.&&!trace(from,l,90.,true,sh,st,sb)){
+   vec3 h=normalize(v+l);
+   float nh=clamp(dot(h,n),0.,1.);
+   float q=nh*nh*(a2-1.)+1.;
+   float ggx=.5*a2/(max(.0000001,nl*lambda(nv,a2)+nv*lambda(nl,a2))*q*q);
+   vec3 fr=F(f0,dot(v,h));
+   here+=min(vec3(17.),nl*key*((1.-fr)*diffuse+ggx*fr));
+  }
+  vec3 edge=F(f0,nv);
+  float se=dot(edge,vec3(.30,.58,.12));
+  float df=(1.-se)*dot(diffuse,vec3(.30,.58,.12));
+  float pSpec=clamp(se/max(.00001,se+df),.07,.985);
+  if(hazeIn>0.){
+   vec3 mdir=sampleRim(pair2(base+3u));
+   float rnl=clamp(dot(n,mdir),0.,1.);
+   if(rnl>0.&&dot(ng,mdir)>0.&&rimG(mdir)>0.&&!trace(from,mdir,90.,true,sh,st,sb)){
+    vec3 h=normalize(v+mdir);
+    float nh=clamp(dot(h,n),0.,1.);
+    float q=nh*nh*(a2-1.)+1.;
+    float ggx=.5*a2/(max(.0000001,rnl*lambda(nv,a2)+nv*lambda(rnl,a2))*q*q);
+    vec3 fr=F(f0,dot(v,h));
+    float pdf=rimPdf(mdir);
+    float mis=depth==bounces?1.:pdf/max(1.e-20,pdf+opaquePdf(pSpec,nv,rnl,nh,a2));
+    here+=hazeIn*rnl*rimE*(mis*rimG(mdir))*((1.-fr)*diffuse+ggx*fr);
+   }
+  }
+  L+=beta*here;
+  if(depth>0)audit.w+=dot(beta*here,vec3(.2126,.7152,.0722));
+  if(depth==bounces)break;
+  mat3 B=basis(n);
+  vec2 u=pair2(0u+base);
+  if(qmc(2u+base)<pSpec){
+   vec3 h=B*vndf(transpose(B)*v,alpha,u);
+   d=reflect(-v,h);
+   float ni=clamp(dot(n,d),0.,1.);
+   if(ni<=.0)break;
+   float ratio=ni*(nv+lambda(nv,a2))/max(.0000001,ni*lambda(nv,a2)+nv*lambda(ni,a2));
+   beta*=F(f0,dot(v,h))*ratio/pSpec;
+   cone=max(cone,.23*alpha);
+  }else{
+   d=B*hemisphere(u);
+   vec3 h=normalize(v+d);
+   beta*=diffuse*(1.-F(f0,dot(v,h)))/(1.-pSpec);
+   cone=max(cone,.27);
+  }
+  if(dot(d,ng)<=0.)break;
+  prevPdf=opaquePdf(pSpec,nv,clamp(dot(n,d),0.,1.),clamp(dot(n,normalize(d+v)),0.,1.),a2);
+  if(depth>=2) {
+   float rr=clamp(max(beta.x,max(beta.y,beta.z)),.13,.96);
+   if(qmc(5u+base)>rr)break;
+   beta/=rr;
+  }
+  o=from;
+ }
+ vec4 add=vec4(L,z)/float(spp);
+ imageStore(accum,px,(j==0?vec4(0.):imageLoad(accum,px))+add);
+#ifdef PROOF
+ imageStore(counts,px,(j==0?vec4(0.):imageLoad(counts,px))+audit);
+ imageStore(dem,px,(j==0?vec4(0.):imageLoad(dem,px))+dirt);
+#endif
+}

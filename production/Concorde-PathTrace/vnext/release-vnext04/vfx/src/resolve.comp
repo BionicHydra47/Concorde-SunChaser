@@ -1,0 +1,38 @@
+#version 430
+// Final 2:1 photographic resolve in floating-point print space, before grain and
+// integer conversion. Windowed sinc (3 lobes), separable, local anti-ringing guard.
+layout(local_size_x=8,local_size_y=8) in;
+layout(rgba32f,binding=0) uniform writeonly image2D reduced;
+uniform sampler2D source;
+uniform ivec2 direction;
+uniform float phase,grain;
+const float PI=3.14159265359;
+uint pcg(uint x){x=x*747796405u+2891336453u;uint y=((x>>((x>>28u)+4u))^x)*277803737u;return (y>>22u)^y;}
+float h(uint x){return float(pcg(x)>>9u)*(1./8388608.);}
+float randomTri(uint x){return h(x)+h(x+19173u)+h(x+17431u)-1.5;}
+float sinc(float x){return sin(x*PI)/(x*PI);}
+void main(){
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(p,imageSize(reduced))))return;
+    ivec2 q=p+direction*p;
+    ivec2 hi=textureSize(source,0)-1;
+    vec3 result=vec3(0.),floorval=vec3(1.),ceilval=vec3(0.);
+    float total=0.;
+    for(int j=-5;j<=6;j++){
+        float x=(float(j)-.5)*.5;
+        float w=sinc(x)*sinc(x/3.);
+        vec3 sampleCol=texelFetch(source,clamp(q+direction*j,ivec2(0),hi),0).rgb;
+        result+=w*sampleCol;
+        total+=w;
+        if(j>=-1&&j<=2){floorval=min(floorval,sampleCol);ceilval=max(ceilval,sampleCol);}
+    }
+    vec3 film=clamp(result/total,floorval,ceilval);
+    if(direction.y!=0 && grain>0.){
+        uint seed=uint(p.x)+uint(p.y)*3181u+uint(phase+1.)*3719783u;
+        float y=clamp(dot(film,vec3(.22,.68,.10)),0.,1.);
+        float density=.0053+.0069*sqrt(y*(1.-y));
+        vec3 dye=vec3(randomTri(seed+719411u),randomTri(seed+992146u),randomTri(seed+165443u));
+        film+=grain*density*(randomTri(seed)+.30*dye);
+    }
+    imageStore(reduced,p,vec4(clamp(film,0.,1.),1.));
+}
