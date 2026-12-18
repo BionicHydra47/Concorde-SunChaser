@@ -66,7 +66,7 @@ python examples/render_eclipse.py --output output/eclipse.png
 ## Contributors
 
 - **Qin ZiJia**：发起项目、执导并审定成片。
-- **[OpenAI Codex](https://chatgpt.com/codex/)（大肥龙）**：协助实现建模与渲染管线，迭代镜头并核验交付。
+- **[OpenAI Codex](https://chatgpt.com/codex/)**：协助实现建模与渲染管线，迭代镜头并核验交付。
 
 ## 许可与边界说明
 
