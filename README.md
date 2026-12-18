@@ -63,6 +63,11 @@ python examples/render_eclipse.py --output output/eclipse.png
 - `plane.bin`：447,176 个三角面
 - `plane.json`：部件与材质索引
 
+## Contributors
+
+- **Qin ZiJia**：发起项目、执导并审定成片。
+- **[OpenAI Codex](https://chatgpt.com/codex/)（大肥龙）**：协助实现建模与渲染管线，迭代镜头并核验交付。
+
 ## 许可与边界说明
 
 - **代码许可**：本仓库公开源码采用 **MIT License**（见 `LICENSE`）。
