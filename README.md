@@ -63,6 +63,8 @@ python examples/render_eclipse.py --output output/eclipse.png
 - `plane.bin`：447,176 个三角面
 - `plane.json`：部件与材质索引
 
+**2026-12-24 新增精细机体包**：[D10 / D11 模型下载（115.65 MB）](https://github.com/BionicHydra47/Concorde-SunChaser/releases/download/vnext04-airframe/Concorde-001-Detailed-Airframes-D10-D11.zip)。包含 D10（1,126,392 面 / 805 部件）、D11（1,709,598 面 / 1,096 部件）原生网格、rig、BVH、相关源码、许可及校验清单。旧 ZIP 保留。
+
 ## Contributors
 
 - **Qin ZiJia**：发起项目、执导并审定成片。
@@ -71,5 +73,5 @@ python examples/render_eclipse.py --output output/eclipse.png
 ## 许可与边界说明
 
 - **原片代码许可**：原有公开源码继续采用 **MIT License**（见 `LICENSE`）。2026-12-24 新增的 [观测窗 Remix 特效拆解源码](production/Concorde-PathTrace/breakdown-120/) 单独采用 **MITNC-1.0**（见该目录的 `LICENSE` 与 `LICENSE-NOTES.md`）。
-- **模型附件**：Release `vnext04-airframe` 中的机体模型附件**未另附独立许可**，使用前请自行注意权利边界。
+- **模型附件**：旧 `Concorde-001-airframe.zip` 未另附独立许可；新增 D10/D11 包的自有模型及首次发布源码适用包内 MITNC-1.0，已公开 MIT 源码仍适用 MIT。
 - **非一键复刻全片**：如 `MANIFEST.json` 中 `private_full_film_reproducible: false` 所示，仓库**不包含** 74 秒成片、配乐与音效、早期分段母片、历史参考素材/纹理/字体、未校验的几何缓存及第三方运行时，无法直接一键重新合出完整影片。
