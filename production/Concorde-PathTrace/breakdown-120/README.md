@@ -30,4 +30,7 @@
 
 本目录新增的项目原创资料采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)，SPDX: LicenseRef-MITNC-1.0。此前依 MIT 公开的代码继续适用原 MIT 许可，见 [LICENSE-NOTES.md](LICENSE-NOTES.md)。这是源码可用（source-available）许可，不是 OSI 意义的开源许可证，不改变第三方许可和任何既有权利。
 
-制作：Qin ZiJia / OpenAI Codex。
+## Contributors
+
+- **Qin ZiJia**：项目发起、导演、创作方向与最终审定。
+- **[OpenAI Codex](https://chatgpt.com/codex/)**：协助建模、编写 GPU 渲染和合成管线、镜头迭代与交付核验。
