@@ -20,6 +20,10 @@
 | [4:3 B 站封面](reframe/remix/bilibili-cover/Concorde-Remix-Cover-4x3-Bilibili.jpg) | [16:9 封面](reframe/remix/bilibili-cover/Concorde-Remix-Cover-16x9-Bilibili.jpg) |
 | 文件及 SHA-256 | [MANIFEST.json](MANIFEST.json) |
 
+## 精细机体资产
+
+[下载 D10/D11 精细模型（115.65 MB）](https://github.com/BionicHydra47/Concorde-SunChaser/releases/download/vnext04-airframe/Concorde-001-Detailed-Airframes-D10-D11.zip)。两套原生网格、rig、BVH、相关工程源码及逐项校验清单详见压缩包。包内自有新增模型采用 MITNC-1.0；旧版模型附件及原 MIT 源码的许可不变。
+
 ## 使用边界
 
 生产源码快照不是一键复刻整部电影的安装包。原脚本需要生产模型、逐帧母板、字体、历史归档和相应本机工具（Python、NumPy、Pillow、ModernGL/OpenGL、FFmpeg/NVENC、C++/MSVC 等）；缺失的私有输入和路径需使用者自行合法提供、适配。部分原脚本引用未随快照公开的声音或视频输入，故不声明完整重渲已可运行。原制作记录中链接的中间素材未必随本仓库分发。
