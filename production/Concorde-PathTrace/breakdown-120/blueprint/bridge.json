@@ -1,0 +1,207 @@
+[
+  {
+    "k": 84,
+    "p95_speed": 2.483,
+    "p95_acceleration": 0.603
+  },
+  {
+    "k": 85,
+    "p95_speed": 2.658,
+    "p95_acceleration": 0.504
+  },
+  {
+    "k": 86,
+    "p95_speed": 3.08,
+    "p95_acceleration": 0.425
+  },
+  {
+    "k": 87,
+    "p95_speed": 3.429,
+    "p95_acceleration": 0.364
+  },
+  {
+    "k": 88,
+    "p95_speed": 3.696,
+    "p95_acceleration": 0.316
+  },
+  {
+    "k": 89,
+    "p95_speed": 3.9,
+    "p95_acceleration": 0.284
+  },
+  {
+    "k": 90,
+    "p95_speed": 4.035,
+    "p95_acceleration": 0.261
+  },
+  {
+    "k": 91,
+    "p95_speed": 4.119,
+    "p95_acceleration": 0.234
+  },
+  {
+    "k": 92,
+    "p95_speed": 4.146,
+    "p95_acceleration": 0.218
+  },
+  {
+    "k": 93,
+    "p95_speed": 4.12,
+    "p95_acceleration": 0.219
+  },
+  {
+    "k": 94,
+    "p95_speed": 4.032,
+    "p95_acceleration": 0.226
+  },
+  {
+    "k": 95,
+    "p95_speed": 3.89,
+    "p95_acceleration": 0.235
+  },
+  {
+    "k": 96,
+    "p95_speed": 3.698,
+    "p95_acceleration": 0.252
+  },
+  {
+    "k": 97,
+    "p95_speed": 3.464,
+    "p95_acceleration": 0.293
+  },
+  {
+    "k": 98,
+    "p95_speed": 3.18,
+    "p95_acceleration": 0.348
+  },
+  {
+    "k": 99,
+    "p95_speed": 4.202,
+    "p95_acceleration": 1.788
+  },
+  {
+    "k": 100,
+    "p95_speed": 6.953,
+    "p95_acceleration": 3.13
+  },
+  {
+    "k": 101,
+    "p95_speed": 9.379,
+    "p95_acceleration": 2.563
+  },
+  {
+    "k": 102,
+    "p95_speed": 11.311,
+    "p95_acceleration": 2.001
+  },
+  {
+    "k": 103,
+    "p95_speed": 12.728,
+    "p95_acceleration": 1.446
+  },
+  {
+    "k": 104,
+    "p95_speed": 13.582,
+    "p95_acceleration": 0.895
+  },
+  {
+    "k": 105,
+    "p95_speed": 13.847,
+    "p95_acceleration": 0.402
+  },
+  {
+    "k": 106,
+    "p95_speed": 13.536,
+    "p95_acceleration": 0.399
+  },
+  {
+    "k": 107,
+    "p95_speed": 12.641,
+    "p95_acceleration": 0.915
+  },
+  {
+    "k": 108,
+    "p95_speed": 11.182,
+    "p95_acceleration": 1.491
+  },
+  {
+    "k": 109,
+    "p95_speed": 9.166,
+    "p95_acceleration": 2.086
+  },
+  {
+    "k": 110,
+    "p95_speed": 6.648,
+    "p95_acceleration": 2.69
+  },
+  {
+    "k": 111,
+    "p95_speed": 3.867,
+    "p95_acceleration": 3.297
+  },
+  {
+    "k": 112,
+    "p95_speed": 2.681,
+    "p95_acceleration": 3.893
+  },
+  {
+    "k": 113,
+    "p95_speed": 5.96,
+    "p95_acceleration": 4.486
+  },
+  {
+    "k": 114,
+    "p95_speed": 10.706,
+    "p95_acceleration": 5.071
+  },
+  {
+    "k": 115,
+    "p95_speed": 16.238,
+    "p95_acceleration": 5.638
+  },
+  {
+    "k": 116,
+    "p95_speed": 22.309,
+    "p95_acceleration": 6.184
+  },
+  {
+    "k": 117,
+    "p95_speed": 28.989,
+    "p95_acceleration": 6.703
+  },
+  {
+    "k": 118,
+    "p95_speed": 36.156,
+    "p95_acceleration": 7.192
+  },
+  {
+    "k": 119,
+    "p95_speed": 37.48,
+    "p95_acceleration": 1.429
+  },
+  {
+    "k": 120,
+    "p95_speed": 33.072,
+    "p95_acceleration": 5.359
+  },
+  {
+    "k": 121,
+    "p95_speed": 29.194,
+    "p95_acceleration": 4.712
+  },
+  {
+    "k": 122,
+    "p95_speed": 25.8,
+    "p95_acceleration": 4.13
+  },
+  {
+    "k": 123,
+    "p95_speed": 22.88,
+    "p95_acceleration": 3.597
+  },
+  {
+    "k": 124,
+    "p95_speed": 20.378,
+    "p95_acceleration": 3.092
+  }
+]

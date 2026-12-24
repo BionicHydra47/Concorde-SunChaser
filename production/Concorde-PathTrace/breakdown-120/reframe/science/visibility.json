@@ -1,0 +1,66 @@
+{
+  "roof1": {
+    "first": 149,
+    "usable_from": 149,
+    "high_visibility_from": 181,
+    "end": 237,
+    "min_px": 1125,
+    "min_px_after182": 1311,
+    "start_xy": [
+      1920.5,
+      302.5
+    ],
+    "end_xy": [
+      1920.5,
+      203.5
+    ]
+  },
+  "photographic_barrel": {
+    "first": 161,
+    "usable_from": 165,
+    "high_visibility_from": 182,
+    "end": 237,
+    "min_px": 26610,
+    "min_px_after182": 40058,
+    "start_xy": [
+      1880.5,
+      658.5
+    ],
+    "end_xy": [
+      1875.5,
+      620.5
+    ]
+  },
+  "magazine-1": {
+    "first": 168,
+    "usable_from": 170,
+    "high_visibility_from": 182,
+    "end": 237,
+    "min_px": 19725,
+    "min_px_after182": 34136,
+    "start_xy": [
+      1775.5,
+      1045.5
+    ],
+    "end_xy": [
+      1760.5,
+      1053.5
+    ]
+  },
+  "magazine1": {
+    "first": 168,
+    "usable_from": 170,
+    "high_visibility_from": 182,
+    "end": 237,
+    "min_px": 20129,
+    "min_px_after182": 33024,
+    "start_xy": [
+      2064.5,
+      1045.5
+    ],
+    "end_xy": [
+      2079.5,
+      1053.5
+    ]
+  }
+}

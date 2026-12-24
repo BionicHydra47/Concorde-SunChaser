@@ -1,0 +1,238 @@
+{
+ "ready": true,
+ "outputs": {
+  "UHD": {
+   "path": "D:\\Claude\\Concorde-PathTrace\\breakdown-120\\reframe\\remix\\visual\\UHD.mp4",
+   "sha256": "66fbf19868301d4a50176e80dde083e1944f74e6223af7d696662ea222f90121",
+   "size": 1628213804,
+   "source_sha256": "181716d0d02bdb3cb1f2d947863d4075980d94a1831aafd94f118190ac10cdb3",
+   "fps": 24,
+   "frames": 2920,
+   "silent": true,
+   "chapters": 0,
+   "outside_decoded_equal": 2845,
+   "outside_packet_equal": 2845,
+   "outside_timestamp_equal": 2845,
+   "changed_frames_inclusive": [
+    238,
+    312
+   ],
+   "encoding": {
+    "codec_name": "h264",
+    "codec_tag_string": "avc1",
+    "profile": "High",
+    "level": 51,
+    "width": 3840,
+    "height": 2160,
+    "pix_fmt": "yuv420p",
+    "has_b_frames": 2,
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_range": "tv",
+    "field_order": "progressive",
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "time_base": "1/24000",
+    "extradata_hash": "SHA256:c2803e34880aa786ce154353b290d67ef4f7a2dbe0ba07f9d73eb6b703628f04"
+   },
+   "quality": {
+    "psnr_avg": {
+     "min": 52.29,
+     "median": 55.12,
+     "frame_min": 252
+    },
+    "psnr_y": {
+     "min": 51.62,
+     "median": 54.37,
+     "frame_min": 252
+    },
+    "psnr_u": {
+     "min": 53.98,
+     "median": 56.93,
+     "frame_min": 252
+    },
+    "psnr_v": {
+     "min": 54.14,
+     "median": 57.08,
+     "frame_min": 252
+    }
+   }
+  },
+  "HD": {
+   "path": "D:\\Claude\\Concorde-PathTrace\\breakdown-120\\reframe\\remix\\visual\\HD.mp4",
+   "sha256": "cd142f3ca29fb72db3b6c220d7efed7082dfa4d09284b17bc54336084ffc32e9",
+   "size": 232734035,
+   "source_sha256": "81d9a2d322203228d37c608a12b2ad31b27ab934df3667e1b960bc05ee9f761b",
+   "fps": 24,
+   "frames": 2920,
+   "silent": true,
+   "chapters": 0,
+   "outside_decoded_equal": 2845,
+   "outside_packet_equal": 2845,
+   "outside_timestamp_equal": 2845,
+   "changed_frames_inclusive": [
+    238,
+    312
+   ],
+   "encoding": {
+    "codec_name": "h264",
+    "codec_tag_string": "avc1",
+    "profile": "High",
+    "level": 41,
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "has_b_frames": 2,
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_range": "tv",
+    "field_order": "progressive",
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "time_base": "1/24000",
+    "extradata_hash": "SHA256:f9703b47ed152513819bb8687d1d0edf137066a1081d1ee35d08d12a792b39e7"
+   },
+   "quality": {
+    "psnr_avg": {
+     "min": 51.26,
+     "median": 56.45,
+     "frame_min": 256
+    },
+    "psnr_y": {
+     "min": 50.74,
+     "median": 55.96,
+     "frame_min": 256
+    },
+    "psnr_u": {
+     "min": 52.39,
+     "median": 57.56,
+     "frame_min": 256
+    },
+    "psnr_v": {
+     "min": 52.66,
+     "median": 57.65,
+     "frame_min": 253
+    }
+   }
+  },
+  "RGB": {
+   "path": "D:\\Claude\\Concorde-PathTrace\\breakdown-120\\reframe\\remix\\visual\\RGB.mov",
+   "sha256": "50570400e2212dec278b27b6fe73928c840e0602745612f6ae74cb4d78fa0716",
+   "size": 10692145662,
+   "source_sha256": "ff6f472fcab80fd5c5e4353f7686e25963a46b230381b186b6727c12058bbd90",
+   "fps": 24,
+   "frames": 2920,
+   "silent": true,
+   "chapters": 0,
+   "outside_decoded_equal": 2845,
+   "outside_packet_equal": 2845,
+   "outside_timestamp_equal": 2845,
+   "changed_frames_inclusive": [
+    238,
+    312
+   ],
+   "encoding": {
+    "codec_name": "h264",
+    "codec_tag_string": "avc1",
+    "profile": "High 4:4:4 Predictive",
+    "level": 51,
+    "width": 3840,
+    "height": 2160,
+    "pix_fmt": "gbrp",
+    "has_b_frames": 0,
+    "color_space": "gbr",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_range": "pc",
+    "field_order": "progressive",
+    "r_frame_rate": "24/1",
+    "avg_frame_rate": "24/1",
+    "time_base": "1/24000",
+    "extradata_hash": "SHA256:cdd435c12db4a54f3ed411f4533b9937c38a2a0e4909cc86c027de9da7b680ad"
+   },
+   "quality": "lossless, all 75 decoded frames match SHA-256 of the input composites"
+  }
+ },
+ "text": "机身先合拢，机翼与起落架减速靠近，随重拍锁定。",
+ "changed_plates": [
+  271,
+  272,
+  273,
+  274,
+  275,
+  276,
+  277,
+  278,
+  279,
+  280,
+  281,
+  282,
+  283,
+  284,
+  285,
+  286,
+  287,
+  288,
+  289,
+  290,
+  291,
+  292,
+  293,
+  294,
+  295,
+  296,
+  297,
+  298,
+  299,
+  300
+ ],
+ "focus": [
+  300,
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312
+ ],
+ "bar_changed": [
+  273,
+  274,
+  275,
+  276,
+  277,
+  278,
+  279,
+  280,
+  281,
+  282,
+  283,
+  284,
+  285,
+  286,
+  287,
+  288,
+  289,
+  290,
+  291,
+  292,
+  293,
+  294,
+  295,
+  296,
+  297,
+  298,
+  299
+ ],
+ "progress_markers_checked": 225,
+ "other_border_differences": 0,
+ "drive_free_GiB": 96.03
+}

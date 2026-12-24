@@ -1,0 +1,122 @@
+{
+  "0": {
+    "coverage": 6e-06,
+    "visible": 0.0,
+    "ray_travel_min_mm": 3.778,
+    "ray_travel_max_mm": 3.778
+  },
+  "43": {
+    "coverage": 0.000257,
+    "visible": 0.0,
+    "ray_travel_min_mm": 3.6647,
+    "ray_travel_max_mm": 3.9067
+  },
+  "59": {
+    "coverage": 0.003172,
+    "visible": 0.0,
+    "ray_travel_min_mm": 3.6621,
+    "ray_travel_max_mm": 3.9125
+  },
+  "80": {
+    "coverage": 0.028918,
+    "visible": 0.0,
+    "ray_travel_min_mm": 3.5202,
+    "ray_travel_max_mm": 3.8096
+  },
+  "90": {
+    "coverage": 0.061322,
+    "visible": 0.0,
+    "ray_travel_min_mm": 3.4304,
+    "ray_travel_max_mm": 3.7264
+  },
+  "110": {
+    "coverage": 0.140503,
+    "visible": 0.0,
+    "ray_travel_min_mm": 3.2698,
+    "ray_travel_max_mm": 3.5246
+  },
+  "119": {
+    "coverage": 0.157614,
+    "visible": 0.0,
+    "ray_travel_min_mm": 3.2361,
+    "ray_travel_max_mm": 3.4735
+  },
+  "128": {
+    "coverage": 0.171758,
+    "visible": 0.005953,
+    "ray_travel_min_mm": 3.2118,
+    "ray_travel_max_mm": 3.4341
+  },
+  "134": {
+    "coverage": 0.181722,
+    "visible": 0.041103,
+    "ray_travel_min_mm": 3.1988,
+    "ray_travel_max_mm": 3.4114
+  },
+  "140": {
+    "coverage": 0.191383,
+    "visible": 0.095423,
+    "ray_travel_min_mm": 3.1875,
+    "ray_travel_max_mm": 3.391
+  },
+  "146": {
+    "coverage": 0.200729,
+    "visible": 0.153912,
+    "ray_travel_min_mm": 3.1771,
+    "ray_travel_max_mm": 3.3708
+  },
+  "150": {
+    "coverage": 0.20702,
+    "visible": 0.187109,
+    "ray_travel_min_mm": 3.1707,
+    "ray_travel_max_mm": 3.3583
+  },
+  "158": {
+    "coverage": 0.220703,
+    "visible": 0.220703,
+    "ray_travel_min_mm": 3.1595,
+    "ray_travel_max_mm": 3.3346
+  },
+  "165": {
+    "coverage": 0.233984,
+    "visible": 0.233984,
+    "ray_travel_min_mm": 3.1515,
+    "ray_travel_max_mm": 3.3157
+  },
+  "177": {
+    "coverage": 0.26408,
+    "visible": 0.26408,
+    "ray_travel_min_mm": 3.1413,
+    "ray_travel_max_mm": 3.2897
+  },
+  "189": {
+    "coverage": 0.313007,
+    "visible": 0.313007,
+    "ray_travel_min_mm": 3.1351,
+    "ray_travel_max_mm": 3.27
+  },
+  "200": {
+    "coverage": 0.386987,
+    "visible": 0.386987,
+    "ray_travel_min_mm": 3.1314,
+    "ray_travel_max_mm": 3.2535
+  },
+  "214": {
+    "coverage": 0.630218,
+    "visible": 0.630218,
+    "ray_travel_min_mm": 3.13,
+    "ray_travel_max_mm": 3.2411
+  },
+  "225": {
+    "coverage": 1.0,
+    "visible": 1.0,
+    "ray_travel_min_mm": 3.13,
+    "ray_travel_max_mm": 3.2372
+  },
+  "237": {
+    "coverage": 1.0,
+    "visible": 1.0,
+    "ray_travel_min_mm": 3.13,
+    "ray_travel_max_mm": 3.1784
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "parts": 805,
+  "triangles": 1126392,
+  "group_by_rig_id": {
+    "Body": {
+      "parts": 335,
+      "triangles": 381088
+    },
+    "Wing": {
+      "parts": 162,
+      "triangles": 265440
+    },
+    "Olympus": {
+      "parts": 204,
+      "triangles": 326902
+    },
+    "Science": {
+      "parts": 39,
+      "triangles": 81640
+    },
+    "Gear": {
+      "parts": 46,
+      "triangles": 30960
+    },
+    "Fin": {
+      "parts": 19,
+      "triangles": 40362
+    }
+  },
+  "details": {
+    "Body/frame": 81,
+    "Body/stringer": 96,
+    "Body/rack": 19,
+    "Wing/spar": 36,
+    "Wing/lattice": 26,
+    "Science/stations": 4,
+    "Olympus/engines": 4
+  },
+  "held_indices": [
+    142
+  ],
+  "named_groups": 789,
+  "source_sha256": "8474daca737294ed1d0b7306d81e87fcac9d25c7098dac5ec45e8e2ede338066"
+}

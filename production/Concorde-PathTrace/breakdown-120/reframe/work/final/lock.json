@@ -1,0 +1,14 @@
+{
+ "reframe/edit/Mix.wav": "626027ef6f01516d84d4f0793e6da3d326e88f6ff36eef96d6ada5d08c0d0955",
+ "reframe/edit/FX.wav": "8bc5c3e217300972dd230f6aea41acdf11265791facd6b71f1400d9013aaaa14",
+ "reframe/work/opening/input.ffconcat": "f745463231efe543a582cc11d56b1f30f74d19177fb947c85c196fda9842d113",
+ "reframe/work/final/input.ffconcat": "5ef82a0fd6ba808774e889fcf3001500ad7813c6c7707af8622726267276be3a",
+ "reframe/work/opening/exposures.json": "24414f354a8ab05a2723f1ef1b1b60f7eef353f9f2e94628ba9fc37046dcee1f",
+ "reframe/work/final/exposures.json": "329a53c984208323485dafc035e961adbeb29ad604ca9b0eeb43438af0cd3fb0",
+ "reframe/work/final/titles.ffmeta": "0e51ba7aa4050845872f9d5f8ffa42b50c66547922ffc6c6b2a859f3936e7a5d",
+ "reframe/opening.py": "c71b20f1d25fad1fe5182e5b2e143ca6a26b53c6c591b33f348d30eb01c9a54e",
+ "reframe/atelier.py": "74f3be7df4e83769ac49f07fdb03684d266e2e43c2d7aa2a15cf4ef668db6ccd",
+ "reframe/score.py": "c0b98a839a099b6316eadcbc8ad6ee9614bcd61fca4c6a80d52f252442170d70",
+ "reframe/work/tail-4k.mp4": "9ec0394ae177e0a266d3dd04079c42b7004834485fb7568801b3f2440652f5b3",
+ "reframe/work/tail-hd.mp4": "e627cb4554e14af8d0afbfc7eea245db6e89c08f87b4bcea97274082056c43cf"
+}

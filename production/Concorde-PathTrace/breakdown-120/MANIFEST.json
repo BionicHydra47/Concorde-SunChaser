@@ -1,0 +1,2289 @@
+{
+  "release": "Observation Remix visual source snapshot",
+  "source_date": "2026-12-20",
+  "cover_date": "2026-12-24",
+  "frames": 2920,
+  "fps": 24,
+  "full_reproduction": false,
+  "private_audio_and_media_included": false,
+  "sanitized_source_paths": [
+    "ignition/audit4k.py"
+  ],
+  "files": [
+    {
+      "path": "blueprint/MATCH.md",
+      "bytes": 863,
+      "sha256": "ba035c3fd3bec79cfb0cfc982365d51b50026dc8309dd95862f05c94e32ae477",
+      "source_sha256": "ba035c3fd3bec79cfb0cfc982365d51b50026dc8309dd95862f05c94e32ae477",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/README.md",
+      "bytes": 5687,
+      "sha256": "1f53ac773fa18dd258179f1e4dcaf82459cc02c5d93ead0670510041a5e8a31a",
+      "source_sha256": "1f53ac773fa18dd258179f1e4dcaf82459cc02c5d93ead0670510041a5e8a31a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/annotations.py",
+      "bytes": 2897,
+      "sha256": "36b5ffa5a45df13a7ad7818bc2aacf0adcf4a36a152e20505b85c7f59e86e5b6",
+      "source_sha256": "36b5ffa5a45df13a7ad7818bc2aacf0adcf4a36a152e20505b85c7f59e86e5b6",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/blue.glsl",
+      "bytes": 8598,
+      "sha256": "286d41f8a7cae6f8010cf139f0fa59a176b2161fbd99234c840b051ca333568e",
+      "source_sha256": "286d41f8a7cae6f8010cf139f0fa59a176b2161fbd99234c840b051ca333568e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/bridge.json",
+      "bytes": 3353,
+      "sha256": "3d7d092095112282493610e12e6845ba31f1f0b1d30f4209da5dc8482470091c",
+      "source_sha256": "3d7d092095112282493610e12e6845ba31f1f0b1d30f4209da5dc8482470091c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/build.py",
+      "bytes": 2601,
+      "sha256": "e7a37957090ed19f3c2c24aff3dc7a6bc596461f75cfeaba3c763bddd81a8027",
+      "source_sha256": "e7a37957090ed19f3c2c24aff3dc7a6bc596461f75cfeaba3c763bddd81a8027",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/check_path.py",
+      "bytes": 960,
+      "sha256": "ef4d530f52bdb261f2056ec1100095e58667dcf38480f3ced5efc7382094b483",
+      "source_sha256": "ef4d530f52bdb261f2056ec1100095e58667dcf38480f3ced5efc7382094b483",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/clear.py",
+      "bytes": 1698,
+      "sha256": "841a26f8f2a7f9fdfd351b19da3858ac7f28a039028795724b11acadf94713a2",
+      "source_sha256": "841a26f8f2a7f9fdfd351b19da3858ac7f28a039028795724b11acadf94713a2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/grade.glsl",
+      "bytes": 1097,
+      "sha256": "606b9b33dcaf640675353f9daf1226b3825cb0a094e72d5c1c7d6fde11c95328",
+      "source_sha256": "606b9b33dcaf640675353f9daf1226b3825cb0a094e72d5c1c7d6fde11c95328",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/halo.glsl",
+      "bytes": 1553,
+      "sha256": "64f167ddfb6dec132c48710de871008aff6133c96678b6e71bc4402e91d80857",
+      "source_sha256": "64f167ddfb6dec132c48710de871008aff6133c96678b6e71bc4402e91d80857",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/README.md",
+      "bytes": 2766,
+      "sha256": "4f0cda038197edb3cbcc559ffe60fad987e8a567536d2548339bd47bc80eb6d0",
+      "source_sha256": "4f0cda038197edb3cbcc559ffe60fad987e8a567536d2548339bd47bc80eb6d0",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/compose.py",
+      "bytes": 3656,
+      "sha256": "4862062d4d43b9ad0cf5e4ad2a6b687e020637e473bc33b3be125142ca36cbc8",
+      "source_sha256": "4862062d4d43b9ad0cf5e4ad2a6b687e020637e473bc33b3be125142ca36cbc8",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/cover.py",
+      "bytes": 5900,
+      "sha256": "78061e797463d9fce55494e4bd0d3498d9a62caafebe9d013d99b1813558a58e",
+      "source_sha256": "78061e797463d9fce55494e4bd0d3498d9a62caafebe9d013d99b1813558a58e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/key.glsl",
+      "bytes": 1227,
+      "sha256": "543f606bb71dbc52f3d3a271bf88f919c3f5dfe29c53f9595fb709932387bb4a",
+      "source_sha256": "543f606bb71dbc52f3d3a271bf88f919c3f5dfe29c53f9595fb709932387bb4a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/package.py",
+      "bytes": 3233,
+      "sha256": "cc6cc961fb895b2c20ddf8519b6f95e92daea2375da91be40f2f1deea1ffff06",
+      "source_sha256": "cc6cc961fb895b2c20ddf8519b6f95e92daea2375da91be40f2f1deea1ffff06",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/pose.py",
+      "bytes": 2873,
+      "sha256": "2c303a7de89272cd682c5e1486f9eb227c3d645bb249a725472b195fc0e45caf",
+      "source_sha256": "2c303a7de89272cd682c5e1486f9eb227c3d645bb249a725472b195fc0e45caf",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/release.py",
+      "bytes": 795,
+      "sha256": "2f5dd3cfed1eceb2441b9d351b39756acfc597233e4a6bbd472a419c3c748027",
+      "source_sha256": "2f5dd3cfed1eceb2441b9d351b39756acfc597233e4a6bbd472a419c3c748027",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/resolve.glsl",
+      "bytes": 1037,
+      "sha256": "9f2854feb1dab6be7a04c4b2c1e8dfb7a8991f6718f3ae798812701931c957bd",
+      "source_sha256": "9f2854feb1dab6be7a04c4b2c1e8dfb7a8991f6718f3ae798812701931c957bd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/keyart/verify.py",
+      "bytes": 4991,
+      "sha256": "ac8a291ca4593f1f4ef0dfe6c1136760c0f2a402969ffe83672e11fe3ceafe47",
+      "source_sha256": "ac8a291ca4593f1f4ef0dfe6c1136760c0f2a402969ffe83672e11fe3ceafe47",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/match.py",
+      "bytes": 2652,
+      "sha256": "fbf9f7915604e58726d63b3a6fce82e6ec07a3f9780b840774a3860aaebe66ae",
+      "source_sha256": "fbf9f7915604e58726d63b3a6fce82e6ec07a3f9780b840774a3860aaebe66ae",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/measure.py",
+      "bytes": 2595,
+      "sha256": "67c2977bb17f13a8a18e1019e28a0ed5b67f12e4a9251c5078ecd9a864ec47f6",
+      "source_sha256": "67c2977bb17f13a8a18e1019e28a0ed5b67f12e4a9251c5078ecd9a864ec47f6",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/move.py",
+      "bytes": 3605,
+      "sha256": "e1f9811255a3ce192269b998baaa24d982c62dd69f229f7b1387c51995b2e060",
+      "source_sha256": "e1f9811255a3ce192269b998baaa24d982c62dd69f229f7b1387c51995b2e060",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/optics.py",
+      "bytes": 6439,
+      "sha256": "bf62b6984f8cabcd3243f8b9db2622cd7fc1e4f4be3b8e8150200ffd6a057dd4",
+      "source_sha256": "bf62b6984f8cabcd3243f8b9db2622cd7fc1e4f4be3b8e8150200ffd6a057dd4",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/part-counts.json",
+      "bytes": 841,
+      "sha256": "fead391fbecebaee7f4e5fb21ab47f3dddb73bd15a599aa15ccf38c4ccad978f",
+      "source_sha256": "fead391fbecebaee7f4e5fb21ab47f3dddb73bd15a599aa15ccf38c4ccad978f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/pattern.py",
+      "bytes": 2314,
+      "sha256": "a950515732cc33fa65637319a7fe5e167a49a597a3716abbebe49580ce17719e",
+      "source_sha256": "a950515732cc33fa65637319a7fe5e167a49a597a3716abbebe49580ce17719e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/projection.csv",
+      "bytes": 20887,
+      "sha256": "e11e7d542805f2e372ba4da15b8ed06f54d9660e98ef22bc9a2887843e74781a",
+      "source_sha256": "e11e7d542805f2e372ba4da15b8ed06f54d9660e98ef22bc9a2887843e74781a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/render.py",
+      "bytes": 10586,
+      "sha256": "03ef8f628ab45e842704769b6936c13f3390339f691640f680c07ece5f8de909",
+      "source_sha256": "03ef8f628ab45e842704769b6936c13f3390339f691640f680c07ece5f8de909",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/seam.py",
+      "bytes": 1839,
+      "sha256": "a7898fd05b771a59fb6bbf5670d0d871b1a699b154fc0049a1b72941a3f4f706",
+      "source_sha256": "a7898fd05b771a59fb6bbf5670d0d871b1a699b154fc0049a1b72941a3f4f706",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/spotcheck.py",
+      "bytes": 4880,
+      "sha256": "603fc9e9543bc7af2cb4aa1279193277264ea1a0fa3ee5e680b535eb05301725",
+      "source_sha256": "603fc9e9543bc7af2cb4aa1279193277264ea1a0fa3ee5e680b535eb05301725",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/studio.glsl",
+      "bytes": 5917,
+      "sha256": "1681f9055b71e9e4bf66647134b011574e348a1b3fab8ba8489914aa2e22d283",
+      "source_sha256": "1681f9055b71e9e4bf66647134b011574e348a1b3fab8ba8489914aa2e22d283",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/transition.py",
+      "bytes": 1208,
+      "sha256": "213435d323c13f0dd42f018bde112841fa59907ee43536009904046bc7a23657",
+      "source_sha256": "213435d323c13f0dd42f018bde112841fa59907ee43536009904046bc7a23657",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "blueprint/verify.py",
+      "bytes": 4527,
+      "sha256": "dbdbbfd13dbad13135da38f2c80a7f2d6bd5095caf671af207795f8206bad78c",
+      "source_sha256": "dbdbbfd13dbad13135da38f2c80a7f2d6bd5095caf671af207795f8206bad78c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chapter_test.py",
+      "bytes": 1378,
+      "sha256": "0ddce5696f7e71460ffa5c5ca0ad8850fbe704390eb53c1650aa0f6d7e521da6",
+      "source_sha256": "0ddce5696f7e71460ffa5c5ca0ad8850fbe704390eb53c1650aa0f6d7e521da6",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/README.md",
+      "bytes": 5784,
+      "sha256": "142b91db62f1ad919054048fbc15db253b366ddaf14e726c745f188538b6881e",
+      "source_sha256": "142b91db62f1ad919054048fbc15db253b366ddaf14e726c745f188538b6881e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/camera.csv",
+      "bytes": 30687,
+      "sha256": "77828427852b4f84185f5edbb80d59efcdf7184e409bb301b092bb261b34bbc8",
+      "source_sha256": "77828427852b4f84185f5edbb80d59efcdf7184e409bb301b092bb261b34bbc8",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/camera.py",
+      "bytes": 5696,
+      "sha256": "827c8e86d4265de0b55933a3d6c40aa8922cb32f84ce0c78c2981f630f6a3db3",
+      "source_sha256": "827c8e86d4265de0b55933a3d6c40aa8922cb32f84ce0c78c2981f630f6a3db3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/crops.py",
+      "bytes": 762,
+      "sha256": "c50e1923ed0898b787367029145bb1073d82cbba8736ff77725f06615ed46661",
+      "source_sha256": "c50e1923ed0898b787367029145bb1073d82cbba8736ff77725f06615ed46661",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/geometry4k.json",
+      "bytes": 684,
+      "sha256": "4ad3c69b326d8713c3751a952d03a7e0ad6767ac28745a95db47c2f055861afb",
+      "source_sha256": "4ad3c69b326d8713c3751a952d03a7e0ad6767ac28745a95db47c2f055861afb",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/geometry_check.py",
+      "bytes": 5262,
+      "sha256": "5b94741bfd13a3fd9beb07e21f175275217f868f4ce93f63b616b449deb9f0d7",
+      "source_sha256": "5b94741bfd13a3fd9beb07e21f175275217f868f4ce93f63b616b449deb9f0d7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/grade.glsl",
+      "bytes": 1786,
+      "sha256": "d45e366f87fa9d23363e5d1c630c755788dd51e2033f8dc81cc86ce5ff102885",
+      "source_sha256": "d45e366f87fa9d23363e5d1c630c755788dd51e2033f8dc81cc86ce5ff102885",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/limb.glsl",
+      "bytes": 2722,
+      "sha256": "0b465f469537043b621e8b0a75ccccbf4298366505d00841dd84dcd210251822",
+      "source_sha256": "0b465f469537043b621e8b0a75ccccbf4298366505d00841dd84dcd210251822",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/proof_movie.py",
+      "bytes": 1653,
+      "sha256": "a6657b504e9151c8ac139c554dddc2d46573d4559c6896b9e1de36986fac4d6f",
+      "source_sha256": "a6657b504e9151c8ac139c554dddc2d46573d4559c6896b9e1de36986fac4d6f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/render.py",
+      "bytes": 8869,
+      "sha256": "9e6a20d4fd55e93a1899303d5db52d54149f151b9705bfd5c866f89f0507f47b",
+      "source_sha256": "9e6a20d4fd55e93a1899303d5db52d54149f151b9705bfd5c866f89f0507f47b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/render4k.py",
+      "bytes": 8983,
+      "sha256": "149b5fe8660880b5a1ff4fff0b6ee35165b61d37cc8fd01a34125540835e899e",
+      "source_sha256": "149b5fe8660880b5a1ff4fff0b6ee35165b61d37cc8fd01a34125540835e899e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/verify.py",
+      "bytes": 4992,
+      "sha256": "4c7f090b6258b2208029d4a788bbc500265e9e8e71a585e7ebeb35d83da27341",
+      "source_sha256": "4c7f090b6258b2208029d4a788bbc500265e9e8e71a585e7ebeb35d83da27341",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/verify4k.py",
+      "bytes": 5978,
+      "sha256": "5d44da67792ccb7815d8400b7309a02dc4708f27015b9ee62dbeef3bf7685608",
+      "source_sha256": "5d44da67792ccb7815d8400b7309a02dc4708f27015b9ee62dbeef3bf7685608",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "chase/wing_proof.py",
+      "bytes": 1302,
+      "sha256": "f3c528f34402820d07c7b322eb3d59343ffd7380c440d7fb26f20ee1719f94bb",
+      "source_sha256": "f3c528f34402820d07c7b322eb3d59343ffd7380c440d7fb26f20ee1719f94bb",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "conform.py",
+      "bytes": 8895,
+      "sha256": "b480da29f5c8e3ee3559e68661dfa92f59bae497932b3107903aa33e37b1fd16",
+      "source_sha256": "b480da29f5c8e3ee3559e68661dfa92f59bae497932b3107903aa33e37b1fd16",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/README.md",
+      "bytes": 4724,
+      "sha256": "7b3cd91f30fb7329dc874273ba3aac3115d3c00306132b916965b6028beef8b3",
+      "source_sha256": "7b3cd91f30fb7329dc874273ba3aac3115d3c00306132b916965b6028beef8b3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/camera-plan.json",
+      "bytes": 188773,
+      "sha256": "7bc7b63c7e742da4983e819bdf7999b1c9cd56673e877292bec34834161b709b",
+      "source_sha256": "7bc7b63c7e742da4983e819bdf7999b1c9cd56673e877292bec34834161b709b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/centre-rays.json",
+      "bytes": 11395,
+      "sha256": "4748d7f8130cbf8dd59e5b5c257cb814e12a561975898d1ad59431f178fe2bd6",
+      "source_sha256": "4748d7f8130cbf8dd59e5b5c257cb814e12a561975898d1ad59431f178fe2bd6",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/centre.py",
+      "bytes": 2167,
+      "sha256": "0c53ad9e6e590983f678814e484062b69bffdd00242ff0660e1f5e27b1133502",
+      "source_sha256": "0c53ad9e6e590983f678814e484062b69bffdd00242ff0660e1f5e27b1133502",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/check.py",
+      "bytes": 5316,
+      "sha256": "075675301c53fd477ee5a8354dcd8db9233551b51f5d77214a7c40e8c4df210e",
+      "source_sha256": "075675301c53fd477ee5a8354dcd8db9233551b51f5d77214a7c40e8c4df210e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/check4k.py",
+      "bytes": 8649,
+      "sha256": "c0e079522bb26929ccfe417d2e198c2dbeece9f45317cd6ce1b026e63cac3544",
+      "source_sha256": "c0e079522bb26929ccfe417d2e198c2dbeece9f45317cd6ce1b026e63cac3544",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/detail.py",
+      "bytes": 784,
+      "sha256": "69976dddafd2854f48d55290e46769a7f36cc68f4457d3bd6fd5764d5835bd3d",
+      "source_sha256": "69976dddafd2854f48d55290e46769a7f36cc68f4457d3bd6fd5764d5835bd3d",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/develop.py",
+      "bytes": 3867,
+      "sha256": "249cab17dcee21dd3b8e46a81266005246a6b2cfd2a3c3197c353795383fbb6c",
+      "source_sha256": "249cab17dcee21dd3b8e46a81266005246a6b2cfd2a3c3197c353795383fbb6c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/diamond.py",
+      "bytes": 7259,
+      "sha256": "1f1f947adf695659ab1c01c8fa59e9d5dd68b28e6967f08370adb30894684527",
+      "source_sha256": "1f1f947adf695659ab1c01c8fa59e9d5dd68b28e6967f08370adb30894684527",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/glint.glsl",
+      "bytes": 1169,
+      "sha256": "eb0b1f577a8e650085ef411a3eba76219b3f3d00d6d67ff8dc53d3753f48e27e",
+      "source_sha256": "eb0b1f577a8e650085ef411a3eba76219b3f3d00d6d67ff8dc53d3753f48e27e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/horizon.glsl",
+      "bytes": 787,
+      "sha256": "ff1e9131a446b2c27570e09ee55ee1b81f2e2f6a8a38acf1e2f64600b9065ba4",
+      "source_sha256": "ff1e9131a446b2c27570e09ee55ee1b81f2e2f6a8a38acf1e2f64600b9065ba4",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/limb.py",
+      "bytes": 966,
+      "sha256": "4fab69a381afe7ccd4b826c40282fb32d3d1c9d1f62d66ea64729c6440938e4e",
+      "source_sha256": "4fab69a381afe7ccd4b826c40282fb32d3d1c9d1f62d66ea64729c6440938e4e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/native4k.py",
+      "bytes": 8031,
+      "sha256": "f28bc1f67d50e93fcee5b3c62819991745e4ca452c9f40177302b0199d75883a",
+      "source_sha256": "f28bc1f67d50e93fcee5b3c62819991745e4ca452c9f40177302b0199d75883a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "diamond/rail.py",
+      "bytes": 2889,
+      "sha256": "d5bb96940563d9583eff51ac54d5376483ccd7d7796a533aba54188f265c05c3",
+      "source_sha256": "d5bb96940563d9583eff51ac54d5376483ccd7d7796a533aba54188f265c05c3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "edit/EDL.csv",
+      "bytes": 1078,
+      "sha256": "726b47d7b2072458897236c835fbcf503d29abc3aec2433ee9c47e7ebe554352",
+      "source_sha256": "726b47d7b2072458897236c835fbcf503d29abc3aec2433ee9c47e7ebe554352",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "edit/captions.csv",
+      "bytes": 4050,
+      "sha256": "de83cc14f847910a76d9ae7878cdd0fc7a5920b0e3c15d726cf19b226c331866",
+      "source_sha256": "de83cc14f847910a76d9ae7878cdd0fc7a5920b0e3c15d726cf19b226c331866",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "film/README.md",
+      "bytes": 4535,
+      "sha256": "737abe73e2e895e8c57380321b85105ea8bd8e1fc1384226323bb1cb2ee9391d",
+      "source_sha256": "737abe73e2e895e8c57380321b85105ea8bd8e1fc1384226323bb1cb2ee9391d",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "film/check.py",
+      "bytes": 5983,
+      "sha256": "03f826ff876bfaec57a2dec92ec2b74cc77f54953ec7ead8f15e0176c42ef7ff",
+      "source_sha256": "03f826ff876bfaec57a2dec92ec2b74cc77f54953ec7ead8f15e0176c42ef7ff",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "film/corner.py",
+      "bytes": 1453,
+      "sha256": "b243d34a029bdd584538f446f2dc3c833c43de2e1fc05cea9d093de546515056",
+      "source_sha256": "b243d34a029bdd584538f446f2dc3c833c43de2e1fc05cea9d093de546515056",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "film/film.py",
+      "bytes": 10898,
+      "sha256": "ddcc6334a4b60b972c0b68826c7c24ef2e57e3b09278e1d07610ecd60a56aba4",
+      "source_sha256": "ddcc6334a4b60b972c0b68826c7c24ef2e57e3b09278e1d07610ecd60a56aba4",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "film/print4k/active.glsl",
+      "bytes": 5281,
+      "sha256": "d906191992011265ab80f046efbbe150d066df4e9838431867c1a758aa7f471e",
+      "source_sha256": "d906191992011265ab80f046efbbe150d066df4e9838431867c1a758aa7f471e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "film/stock.py",
+      "bytes": 3942,
+      "sha256": "3ba496d518dfdd69b0362e67ace2fd15176bdbc14889bce334709443d9bed466",
+      "source_sha256": "3ba496d518dfdd69b0362e67ace2fd15176bdbc14889bce334709443d9bed466",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "film/strip4k/active.glsl",
+      "bytes": 11209,
+      "sha256": "03ff2f428b0ad602e196f0716bff1ba80dabf5dc75575da35210c826178d0cbb",
+      "source_sha256": "03ff2f428b0ad602e196f0716bff1ba80dabf5dc75575da35210c826178d0cbb",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "finish.py",
+      "bytes": 8903,
+      "sha256": "00170a954902aeeed42d25d74a6067c969c0a41db4cba4853149ee7539b602a7",
+      "source_sha256": "00170a954902aeeed42d25d74a6067c969c0a41db4cba4853149ee7539b602a7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "gpu.py",
+      "bytes": 3091,
+      "sha256": "4fb4635b3e68f748fa909cf27d60f4451223a2244607df0c83b2eab20155d838",
+      "source_sha256": "4fb4635b3e68f748fa909cf27d60f4451223a2244607df0c83b2eab20155d838",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/README.md",
+      "bytes": 4575,
+      "sha256": "653a31820d2c41c6570967917310f1173895722554262571e89586ce4e5be380",
+      "source_sha256": "653a31820d2c41c6570967917310f1173895722554262571e89586ce4e5be380",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/audit4k.py",
+      "bytes": 6419,
+      "sha256": "a92c74e879a620103512ac5680f4d907573639d8cf2eda85cfca585a5a474b3a",
+      "source_sha256": "33502f80770d67c30e30a6826044f5c2ae98415319d8b2761d6b27a9c975ee68",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/check.py",
+      "bytes": 3997,
+      "sha256": "b302347491c7b3651efc263f3bc8c58b41ac33046648e13a8ff70745ca3b0560",
+      "source_sha256": "b302347491c7b3651efc263f3bc8c58b41ac33046648e13a8ff70745ca3b0560",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/handoff.py",
+      "bytes": 1638,
+      "sha256": "afe4b31593c2062d6d378b5fa67b139c1e29b1b24b782d0a183ac425a301fe57",
+      "source_sha256": "afe4b31593c2062d6d378b5fa67b139c1e29b1b24b782d0a183ac425a301fe57",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/ignition.py",
+      "bytes": 7968,
+      "sha256": "00f7faeda48b036cf15a45b1f8582cfae742d46dcacf6a9aa6af60aac7d0dfef",
+      "source_sha256": "00f7faeda48b036cf15a45b1f8582cfae742d46dcacf6a9aa6af60aac7d0dfef",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/layers.glsl",
+      "bytes": 2885,
+      "sha256": "bb4c97ac9414e7aaf563d62e597a5aa281d8632a8c8bf648ccdf334b32ea4616",
+      "source_sha256": "bb4c97ac9414e7aaf563d62e597a5aa281d8632a8c8bf648ccdf334b32ea4616",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/native4k.py",
+      "bytes": 7770,
+      "sha256": "6b1b22a4054abe7b9ed8320f04ad040ce320d22ccf78b117e79449a3d57ef1ce",
+      "source_sha256": "6b1b22a4054abe7b9ed8320f04ad040ce320d22ccf78b117e79449a3d57ef1ce",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/queue4k.py",
+      "bytes": 1207,
+      "sha256": "6be50bb5f335a36778f2052a86549b67c501e3c12a36508a21440f2c05f38cf4",
+      "source_sha256": "6be50bb5f335a36778f2052a86549b67c501e3c12a36508a21440f2c05f38cf4",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/resolve.glsl",
+      "bytes": 1546,
+      "sha256": "6dadd32a3429bd75cc65da1e31e1916f6b399a792c3c199587ff62c796d726a9",
+      "source_sha256": "6dadd32a3429bd75cc65da1e31e1916f6b399a792c3c199587ff62c796d726a9",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/review.py",
+      "bytes": 1177,
+      "sha256": "68e82ef6d20cb6d1fcfa217dc8415a2754c3886b932b107edd50205aefa1bd64",
+      "source_sha256": "68e82ef6d20cb6d1fcfa217dc8415a2754c3886b932b107edd50205aefa1bd64",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "ignition/surface.glsl",
+      "bytes": 1967,
+      "sha256": "9c9f5726abcad846fda24e068024ce206acb60b59c9c497d86cab1fbc37bb7f9",
+      "source_sha256": "9c9f5726abcad846fda24e068024ce206acb60b59c9c497d86cab1fbc37bb7f9",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "keyart.py",
+      "bytes": 5991,
+      "sha256": "fa1ca99eb86eb3ff768af7e6a4685cc656b70e36e0d24177a44f96c17998dfd2",
+      "source_sha256": "fa1ca99eb86eb3ff768af7e6a4685cc656b70e36e0d24177a44f96c17998dfd2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/README.md",
+      "bytes": 4533,
+      "sha256": "81dd7ffa68306dc8cd072adae9a113a4d9e6f6efca9d0e2af2efad791a8829ea",
+      "source_sha256": "81dd7ffa68306dc8cd072adae9a113a4d9e6f6efca9d0e2af2efad791a8829ea",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/batch.py",
+      "bytes": 1407,
+      "sha256": "3ef217bfbb61b7692ace93259c2745af1d9ac17138e18a2d056b8c8f39b68090",
+      "source_sha256": "3ef217bfbb61b7692ace93259c2745af1d9ac17138e18a2d056b8c8f39b68090",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/combine.glsl",
+      "bytes": 2494,
+      "sha256": "34e1afbd7ebd7a3af6f1374e14fff7562114e1c24bcd2b013ede09408576b2cc",
+      "source_sha256": "34e1afbd7ebd7a3af6f1374e14fff7562114e1c24bcd2b013ede09408576b2cc",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/inputs.py",
+      "bytes": 1359,
+      "sha256": "fddaa066b6f02b6616594cf39fb8f562c2b9811044bff6d67a5b02a4604d0703",
+      "source_sha256": "fddaa066b6f02b6616594cf39fb8f562c2b9811044bff6d67a5b02a4604d0703",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/pipeline.py",
+      "bytes": 6974,
+      "sha256": "8ed314ec7f862ea6db64a0c72819d06c5b0122e05dc67ba2b68d5d2ed8cab012",
+      "source_sha256": "8ed314ec7f862ea6db64a0c72819d06c5b0122e05dc67ba2b68d5d2ed8cab012",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/pursuit.py",
+      "bytes": 8843,
+      "sha256": "724b7abf8949fa8764aa00b42462dda9b9d48c898ce182eb17336d4dbe54ca1c",
+      "source_sha256": "724b7abf8949fa8764aa00b42462dda9b9d48c898ce182eb17336d4dbe54ca1c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/run.py",
+      "bytes": 4156,
+      "sha256": "d39c9f32aa9a81ed1640135bedcb9fad174522fc80365bd0e11803a7803fec0e",
+      "source_sha256": "d39c9f32aa9a81ed1640135bedcb9fad174522fc80365bd0e11803a7803fec0e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "layers/validate.py",
+      "bytes": 5320,
+      "sha256": "4f426043344d699c674a680ac2c864d8fcabfad9b0e620cdcafe4db02fbb4a67",
+      "source_sha256": "4f426043344d699c674a680ac2c864d8fcabfad9b0e620cdcafe4db02fbb4a67",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/MATCH.md",
+      "bytes": 1164,
+      "sha256": "469644021f7f81e8f81f1522d141ab11d15ee1c2303f247cf5b29cb9cf0993ff",
+      "source_sha256": "469644021f7f81e8f81f1522d141ab11d15ee1c2303f247cf5b29cb9cf0993ff",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/README.md",
+      "bytes": 5301,
+      "sha256": "b8efe2a8b0347e617369bdc25fec508763441d88109c0e33bee4436c653d7081",
+      "source_sha256": "b8efe2a8b0347e617369bdc25fec508763441d88109c0e33bee4436c653d7081",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/check.py",
+      "bytes": 3926,
+      "sha256": "8a15edfd5a8e5a10f89e8886a0795fb8f32898026fe06663f27b6ffa7322be74",
+      "source_sha256": "8a15edfd5a8e5a10f89e8886a0795fb8f32898026fe06663f27b6ffa7322be74",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/cpu.py",
+      "bytes": 2167,
+      "sha256": "1e9ab0ffaf27da5add0b4c0e60dc038a6a0f8becf998c134eec7f2ff079c032d",
+      "source_sha256": "1e9ab0ffaf27da5add0b4c0e60dc038a6a0f8becf998c134eec7f2ff079c032d",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/crops.py",
+      "bytes": 631,
+      "sha256": "cc129f040288578bd81935c0f3a877ca58f891b8037b66a3c79205734181b43b",
+      "source_sha256": "cc129f040288578bd81935c0f3a877ca58f891b8037b66a3c79205734181b43b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/finish4k.glsl",
+      "bytes": 1097,
+      "sha256": "606b9b33dcaf640675353f9daf1226b3825cb0a094e72d5c1c7d6fde11c95328",
+      "source_sha256": "606b9b33dcaf640675353f9daf1226b3825cb0a094e72d5c1c7d6fde11c95328",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/flow.py",
+      "bytes": 1665,
+      "sha256": "181ed691de1b02541cbae5c31e00accf064a0d9f3787562846d113816a747f4f",
+      "source_sha256": "181ed691de1b02541cbae5c31e00accf064a0d9f3787562846d113816a747f4f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/grade.glsl",
+      "bytes": 1299,
+      "sha256": "f0140fbd3dc050fdb5b5d2b4c0beebac753b8ee2e7b12f6c370d7815925cc6da",
+      "source_sha256": "f0140fbd3dc050fdb5b5d2b4c0beebac753b8ee2e7b12f6c370d7815925cc6da",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/halo4k.glsl",
+      "bytes": 1553,
+      "sha256": "64f167ddfb6dec132c48710de871008aff6133c96678b6e71bc4402e91d80857",
+      "source_sha256": "64f167ddfb6dec132c48710de871008aff6133c96678b6e71bc4402e91d80857",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/isolate.py",
+      "bytes": 5812,
+      "sha256": "d3fa2363c3708c36cf3d097ed552ea2acaa881c0d9d20ac5ff6e5e103171a452",
+      "source_sha256": "d3fa2363c3708c36cf3d097ed552ea2acaa881c0d9d20ac5ff6e5e103171a452",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/join.py",
+      "bytes": 1324,
+      "sha256": "7576e667e276d816e71991f0d5c79670be869a3a04107f330da03925c27b036e",
+      "source_sha256": "7576e667e276d816e71991f0d5c79670be869a3a04107f330da03925c27b036e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/layout.cpp",
+      "bytes": 2056,
+      "sha256": "fff8e2600cd3a70dddb49fbfe06b5abb34ca5e1cebcbebc30f08536c0b0bd7f1",
+      "source_sha256": "fff8e2600cd3a70dddb49fbfe06b5abb34ca5e1cebcbebc30f08536c0b0bd7f1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/motion.json",
+      "bytes": 10097,
+      "sha256": "f6ad0e202a41bf0a5bc56fce5c4d3390ae52c8dd5fcd80ae9b520f0e22c3bc2a",
+      "source_sha256": "f6ad0e202a41bf0a5bc56fce5c4d3390ae52c8dd5fcd80ae9b520f0e22c3bc2a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/path.py",
+      "bytes": 4352,
+      "sha256": "0c33c37e65318dcc74061e262b42539145d8de569dfb5bf5e8830a7523544c66",
+      "source_sha256": "0c33c37e65318dcc74061e262b42539145d8de569dfb5bf5e8830a7523544c66",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/preflight.py",
+      "bytes": 2069,
+      "sha256": "9d05b096743a24b6d2c4ae7ae2c0a09f36936e2af5d398cc756f14fbff74c2c3",
+      "source_sha256": "9d05b096743a24b6d2c4ae7ae2c0a09f36936e2af5d398cc756f14fbff74c2c3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/rails.py",
+      "bytes": 2109,
+      "sha256": "3454062aafad17eb1b2e154a14143b64ece2118f03924a5fc52ac564c2a74e90",
+      "source_sha256": "3454062aafad17eb1b2e154a14143b64ece2118f03924a5fc52ac564c2a74e90",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/render.py",
+      "bytes": 7655,
+      "sha256": "697880e0e04e94211886be20b2953475adf21a6bb89626447ab454370d939d0e",
+      "source_sha256": "697880e0e04e94211886be20b2953475adf21a6bb89626447ab454370d939d0e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/render4k.py",
+      "bytes": 8483,
+      "sha256": "4c3a84fdfc3b0a8593a2da6c952064f2c3a9f0d4fee0835617409a27e0183b66",
+      "source_sha256": "4c3a84fdfc3b0a8593a2da6c952064f2c3a9f0d4fee0835617409a27e0183b66",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/rig.glsl",
+      "bytes": 5917,
+      "sha256": "1681f9055b71e9e4bf66647134b011574e348a1b3fab8ba8489914aa2e22d283",
+      "source_sha256": "1681f9055b71e9e4bf66647134b011574e348a1b3fab8ba8489914aa2e22d283",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/sample_compare.py",
+      "bytes": 1164,
+      "sha256": "f9b1479db2985d232fa26fb4a0b427567cb3fe7b57f0097c96eecfcc2d344e24",
+      "source_sha256": "f9b1479db2985d232fa26fb4a0b427567cb3fe7b57f0097c96eecfcc2d344e24",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/sampler.py",
+      "bytes": 3352,
+      "sha256": "d0cb3854078c593ad91b09de1514db275531ba1788653bac59272fe2beb51982",
+      "source_sha256": "d0cb3854078c593ad91b09de1514db275531ba1788653bac59272fe2beb51982",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/summarize_isolation.py",
+      "bytes": 2729,
+      "sha256": "30cb099126b47c54c5c1b936756c99c8fd50f0006de96826c217ca9d28991748",
+      "source_sha256": "30cb099126b47c54c5c1b936756c99c8fd50f0006de96826c217ca9d28991748",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/test_halo.py",
+      "bytes": 2463,
+      "sha256": "cad8bb05d43cc84ce59196750270a9314c38683f1c561461125a07579bc266af",
+      "source_sha256": "cad8bb05d43cc84ce59196750270a9314c38683f1c561461125a07579bc266af",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "orbit/trajectory.csv",
+      "bytes": 39530,
+      "sha256": "a777538881ebed9b230135bbca292328337f70691d2d8b242348d8d2ce4f7e91",
+      "source_sha256": "a777538881ebed9b230135bbca292328337f70691d2d8b242348d8d2ce4f7e91",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "picture_check.py",
+      "bytes": 5263,
+      "sha256": "4921a4b272622baaffad55e212492b0f5eafb67a9378cc5011e67f9109432e27",
+      "source_sha256": "4921a4b272622baaffad55e212492b0f5eafb67a9378cc5011e67f9109432e27",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "plates.py",
+      "bytes": 17400,
+      "sha256": "9dad1c513d674e269cd9d9f64199a6e2f5518540e8234faf9f2266c834340cd8",
+      "source_sha256": "9dad1c513d674e269cd9d9f64199a6e2f5518540e8234faf9f2266c834340cd8",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/README.md",
+      "bytes": 3636,
+      "sha256": "18f0eb94f61a20ab702c7bb5b70b88c5177eabbf25c03f0e6ed37f65415d7ee1",
+      "source_sha256": "18f0eb94f61a20ab702c7bb5b70b88c5177eabbf25c03f0e6ed37f65415d7ee1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/audit.py",
+      "bytes": 4390,
+      "sha256": "c3cc1f264e5bad39b8b1e8115f99ef63d65695b9931e01930556d1c32af33eee",
+      "source_sha256": "c3cc1f264e5bad39b8b1e8115f99ef63d65695b9931e01930556d1c32af33eee",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/detail.py",
+      "bytes": 1053,
+      "sha256": "ccf17d74b03d6e6a6b2911040cf86b1176bab0b2cc576ce689a46e2e3c1781cb",
+      "source_sha256": "ccf17d74b03d6e6a6b2911040cf86b1176bab0b2cc576ce689a46e2e3c1781cb",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/focus.json",
+      "bytes": 890,
+      "sha256": "e1a3c0ca0e0c44fdda5f3f925d149c84e491e162f90f864463b40b655387ad52",
+      "source_sha256": "e1a3c0ca0e0c44fdda5f3f925d149c84e491e162f90f864463b40b655387ad52",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/focus.py",
+      "bytes": 1500,
+      "sha256": "4a3ad6451ce074a0b81fd053b098dd0e97559ef5070657a3de4624cbfca17439",
+      "source_sha256": "4a3ad6451ce074a0b81fd053b098dd0e97559ef5070657a3de4624cbfca17439",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/light.glsl",
+      "bytes": 1603,
+      "sha256": "ab8eab8d45435fd2231b4f2eb52fa718acdf0c8fda3bf5af48e2c383dff17bb8",
+      "source_sha256": "ab8eab8d45435fd2231b4f2eb52fa718acdf0c8fda3bf5af48e2c383dff17bb8",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/port.py",
+      "bytes": 9809,
+      "sha256": "c218bb97c44cc4c554286e9f647417bd353b635e43c3960639afa6b2d29f8e95",
+      "source_sha256": "c218bb97c44cc4c554286e9f647417bd353b635e43c3960639afa6b2d29f8e95",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/predicted-bore.json",
+      "bytes": 2685,
+      "sha256": "036226767c72b77a0e1d90215bdee56b7df89299f712fc2e61ae3ed5ee08d823",
+      "source_sha256": "036226767c72b77a0e1d90215bdee56b7df89299f712fc2e61ae3ed5ee08d823",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/register.py",
+      "bytes": 2379,
+      "sha256": "a320d40bf4d84be74f0e8adad1ea540ccecdc8118478e8368018c14039df4b6b",
+      "source_sha256": "a320d40bf4d84be74f0e8adad1ea540ccecdc8118478e8368018c14039df4b6b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "port/series.py",
+      "bytes": 1423,
+      "sha256": "8258bb91d9e5efa16705d886a26ff2da26b17c0498edf5c42a252f013573f548",
+      "source_sha256": "8258bb91d9e5efa16705d886a26ff2da26b17c0498edf5c42a252f013573f548",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/README.md",
+      "bytes": 5307,
+      "sha256": "704224478a9c80846bcfd24fee31b3dbf54e2930b3db545a7936278d5d6f17a2",
+      "source_sha256": "704224478a9c80846bcfd24fee31b3dbf54e2930b3db545a7936278d5d6f17a2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/axis_xy_3840.csv",
+      "bytes": 2208,
+      "sha256": "9ab1f8f05246dae4bf8a3778fb0a153c37deae8c7a1c5d3754923620d3640044",
+      "source_sha256": "9ab1f8f05246dae4bf8a3778fb0a153c37deae8c7a1c5d3754923620d3640044",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/batches.py",
+      "bytes": 1586,
+      "sha256": "e05f070884dbdbf342b0fe59c46d1b119aef51a20e1190b48cf93855450f256f",
+      "source_sha256": "e05f070884dbdbf342b0fe59c46d1b119aef51a20e1190b48cf93855450f256f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/check.py",
+      "bytes": 4633,
+      "sha256": "afeaa29589b0fdfe159e5d6e542de605a1a1270b50e4bcffe0267e7b58b302cd",
+      "source_sha256": "afeaa29589b0fdfe159e5d6e542de605a1a1270b50e4bcffe0267e7b58b302cd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/check4k.py",
+      "bytes": 5070,
+      "sha256": "6c438ee9df11f954e453bc934b0821710add6d1a24eae143e8ed9213da1c92bd",
+      "source_sha256": "6c438ee9df11f954e453bc934b0821710add6d1a24eae143e8ed9213da1c92bd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/cpu.py",
+      "bytes": 1826,
+      "sha256": "d15ca14a27f8fafea45d9ecfa06d297e78d033e357c5a1ad3e0c549cf18ed541",
+      "source_sha256": "d15ca14a27f8fafea45d9ecfa06d297e78d033e357c5a1ad3e0c549cf18ed541",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/delivery4k.py",
+      "bytes": 4402,
+      "sha256": "048f04fbeb304e39ca74d2010261d71f7aeba6189b0d4e6dec1b2644fea4297e",
+      "source_sha256": "048f04fbeb304e39ca74d2010261d71f7aeba6189b0d4e6dec1b2644fea4297e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/detail_compare.py",
+      "bytes": 1065,
+      "sha256": "97677544dcdb19788682ea91340fc34ea7ccb4f7a237077bdd5d5d8f3ccf8fd9",
+      "source_sha256": "97677544dcdb19788682ea91340fc34ea7ccb4f7a237077bdd5d5d8f3ccf8fd9",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/finish4k.glsl",
+      "bytes": 1918,
+      "sha256": "77b99b847b315b3cab92936244aea3b5881b758d2579aec13da57d67507dadd6",
+      "source_sha256": "77b99b847b315b3cab92936244aea3b5881b758d2579aec13da57d67507dadd6",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/framing.cpp",
+      "bytes": 2178,
+      "sha256": "ee152287b19c4772a2e49ea666cc81030a4e793d062ea566ac27e0069adf773e",
+      "source_sha256": "ee152287b19c4772a2e49ea666cc81030a4e793d062ea566ac27e0069adf773e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/native4k.py",
+      "bytes": 4284,
+      "sha256": "e8be1b07e8722c2820fd8abd7dfbad136416c77885b3680101b9b4616ecee6f1",
+      "source_sha256": "e8be1b07e8722c2820fd8abd7dfbad136416c77885b3680101b9b4616ecee6f1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/native_studio.glsl",
+      "bytes": 11191,
+      "sha256": "d0474dc1c198367511e8dbf8d55ab1ddf861f63a5188ba13812b93a8ccc3409b",
+      "source_sha256": "d0474dc1c198367511e8dbf8d55ab1ddf861f63a5188ba13812b93a8ccc3409b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/power.py",
+      "bytes": 7008,
+      "sha256": "8502c05e7023057966c0d05dc0ebf6f774abf40e7ad9665efa7ebbf7cc78e265",
+      "source_sha256": "8502c05e7023057966c0d05dc0ebf6f774abf40e7ad9665efa7ebbf7cc78e265",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/power_tail.glsl",
+      "bytes": 3259,
+      "sha256": "7b7dd68cd338ea6aae4c053c83741e916e93ed65db7c5683837ceff2cf859505",
+      "source_sha256": "7b7dd68cd338ea6aae4c053c83741e916e93ed65db7c5683837ceff2cf859505",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/projection.json",
+      "bytes": 84168,
+      "sha256": "6a98e9885b1161d17c501bf85969572b7d2c4076d6f70e6d38e87900fd2d491a",
+      "source_sha256": "6a98e9885b1161d17c501bf85969572b7d2c4076d6f70e6d38e87900fd2d491a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/quality4k.py",
+      "bytes": 2444,
+      "sha256": "53645f97c66d8386e50f85ae20b5110e5978c178a95a7b81238945199f2d9c41",
+      "source_sha256": "53645f97c66d8386e50f85ae20b5110e5978c178a95a7b81238945199f2d9c41",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/render.py",
+      "bytes": 5069,
+      "sha256": "419a9a8a4c60aac37c76550e23321e76cb4ac34dc98a758d73a1bdab65c899e1",
+      "source_sha256": "419a9a8a4c60aac37c76550e23321e76cb4ac34dc98a758d73a1bdab65c899e1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/rig_test.py",
+      "bytes": 3394,
+      "sha256": "c576dcb571e899d70b48df5c5a1cb6cfb0838b300dfed722186c28a6632e1c54",
+      "source_sha256": "c576dcb571e899d70b48df5c5a1cb6cfb0838b300dfed722186c28a6632e1c54",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/studio.glsl",
+      "bytes": 11006,
+      "sha256": "fab6f7d199fd76180a72f6085585f60c7dd077ec6d2076970498689f4f961a9f",
+      "source_sha256": "fab6f7d199fd76180a72f6085585f60c7dd077ec6d2076970498689f4f961a9f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/tracks.py",
+      "bytes": 1351,
+      "sha256": "5702f9cf8388e1b0cbfce539681416c27b4017292554f5ec5b6d70ae5eb3d8f9",
+      "source_sha256": "5702f9cf8388e1b0cbfce539681416c27b4017292554f5ec5b6d70ae5eb3d8f9",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "power/visibility.py",
+      "bytes": 2106,
+      "sha256": "92b37450f57335f72b4d14d9ee1e7d9bbf13c1276d66a61b34c6175caa4ec91c",
+      "source_sha256": "92b37450f57335f72b4d14d9ee1e7d9bbf13c1276d66a61b34c6175caa4ec91c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "proof.py",
+      "bytes": 744,
+      "sha256": "8b12ee62a9fbf91a685ea0de88e0cc5c4696b0d10a3f4b34fd6d20ddff3fb697",
+      "source_sha256": "8b12ee62a9fbf91a685ea0de88e0cc5c4696b0d10a3f4b34fd6d20ddff3fb697",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/README.md",
+      "bytes": 5360,
+      "sha256": "4304961a5341c6b4bc4b7ad9fef2ec9a175508733f10c793516d6cfa38213dd6",
+      "source_sha256": "4304961a5341c6b4bc4b7ad9fef2ec9a175508733f10c793516d6cfa38213dd6",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/assets.py",
+      "bytes": 1161,
+      "sha256": "fde9916b819b4b05dbab16ce566084563ad32541321e64569f555c9338e8285a",
+      "source_sha256": "fde9916b819b4b05dbab16ce566084563ad32541321e64569f555c9338e8285a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/audit.py",
+      "bytes": 5979,
+      "sha256": "3b6c45167199270875da8d383aeeaae2065b1fc9c847ecf5350df400707c36e8",
+      "source_sha256": "3b6c45167199270875da8d383aeeaae2065b1fc9c847ecf5350df400707c36e8",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/blocking.py",
+      "bytes": 4856,
+      "sha256": "1d73e4083e93c9037a8cad5853ffb413545120a5ef91c3b942b32cebf5bf3328",
+      "source_sha256": "1d73e4083e93c9037a8cad5853ffb413545120a5ef91c3b942b32cebf5bf3328",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/board.py",
+      "bytes": 6575,
+      "sha256": "aa7ae65a2d013a41a202b31a694684fbd0632ea31bb50f27835aba9b5400671e",
+      "source_sha256": "aa7ae65a2d013a41a202b31a694684fbd0632ea31bb50f27835aba9b5400671e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/cutline.py",
+      "bytes": 1421,
+      "sha256": "4aba9e0b4565eaa511c08a0bb86b7270d5e6e42a266c72edd1380e81fd11aacd",
+      "source_sha256": "4aba9e0b4565eaa511c08a0bb86b7270d5e6e42a266c72edd1380e81fd11aacd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/cuts.py",
+      "bytes": 1255,
+      "sha256": "6b1f6d0973b0b943f880fafe2d9170dcab1e1d4ad8570aeafc1f9932e4a3adda",
+      "source_sha256": "6b1f6d0973b0b943f880fafe2d9170dcab1e1d4ad8570aeafc1f9932e4a3adda",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/evidence.py",
+      "bytes": 2471,
+      "sha256": "41560e0b051d71e08507b03783b7c7c8e12be6bc2268ede125a04cd067157335",
+      "source_sha256": "41560e0b051d71e08507b03783b7c7c8e12be6bc2268ede125a04cd067157335",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/locator.py",
+      "bytes": 3747,
+      "sha256": "12a34f2a3aff5d9f3dc8dcc6eb2ed4bfce84b0bbd86fb15b066a53ac9c96e838",
+      "source_sha256": "12a34f2a3aff5d9f3dc8dcc6eb2ed4bfce84b0bbd86fb15b066a53ac9c96e838",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/pin_check.py",
+      "bytes": 3169,
+      "sha256": "830fd7327f59625d9f7f80c9e79edcf75cd6a5b05766c9cdf7d72c5830be0075",
+      "source_sha256": "830fd7327f59625d9f7f80c9e79edcf75cd6a5b05766c9cdf7d72c5830be0075",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/station.glsl",
+      "bytes": 2128,
+      "sha256": "64dccdeba54e6676f97f80851fa109a458e129875ff7d04468412258f3b06341",
+      "source_sha256": "64dccdeba54e6676f97f80851fa109a458e129875ff7d04468412258f3b06341",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/survey.py",
+      "bytes": 4092,
+      "sha256": "53accb691235bf5a4572ef27a25a8d5a58736cb6dfb4a02214cf5a0879c5b52a",
+      "source_sha256": "53accb691235bf5a4572ef27a25a8d5a58736cb6dfb4a02214cf5a0879c5b52a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/take.py",
+      "bytes": 2706,
+      "sha256": "6931cc80daac2604cfe6df0df9035c4e548f11490ef172cdecaf594a681f51f1",
+      "source_sha256": "6931cc80daac2604cfe6df0df9035c4e548f11490ef172cdecaf594a681f51f1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/tele.py",
+      "bytes": 2600,
+      "sha256": "c38f63bfcd8280dfb7242715be98482832a90fedbfddf50ca6ab7eedbc268cda",
+      "source_sha256": "c38f63bfcd8280dfb7242715be98482832a90fedbfddf50ca6ab7eedbc268cda",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/travel-key.json",
+      "bytes": 8926,
+      "sha256": "eea2913a3580d1f38f78e761807ed10ed8dfecf7b0d143066535b27d36ef4086",
+      "source_sha256": "eea2913a3580d1f38f78e761807ed10ed8dfecf7b0d143066535b27d36ef4086",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/travel.csv",
+      "bytes": 48215,
+      "sha256": "460613e49d4b85c10e5de991615c98c7baa8658cfeceab8d641c6aa8cfe6cc8a",
+      "source_sha256": "460613e49d4b85c10e5de991615c98c7baa8658cfeceab8d641c6aa8cfe6cc8a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/assembly/travel.py",
+      "bytes": 3648,
+      "sha256": "648f15c0721a332889dbe7d508793aeb44889a1c5741803358e0f61e47f0c1a0",
+      "source_sha256": "648f15c0721a332889dbe7d508793aeb44889a1c5741803358e0f61e47f0c1a0",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/atelier.py",
+      "bytes": 6359,
+      "sha256": "74f3be7df4e83769ac49f07fdb03684d266e2e43c2d7aa2a15cf4ef668db6ccd",
+      "source_sha256": "74f3be7df4e83769ac49f07fdb03684d266e2e43c2d7aa2a15cf4ef668db6ccd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/clipmap.py",
+      "bytes": 1281,
+      "sha256": "e7838d757923f494145087712382b89b19ed9a900429957192023d309a46d223",
+      "source_sha256": "e7838d757923f494145087712382b89b19ed9a900429957192023d309a46d223",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/edit/EDL.csv",
+      "bytes": 1070,
+      "sha256": "8659ba496a399dcf91ead370caa7f83c0a131f9ccb5591fa65b636797eba7458",
+      "source_sha256": "8659ba496a399dcf91ead370caa7f83c0a131f9ccb5591fa65b636797eba7458",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/edit/captions.csv",
+      "bytes": 3180,
+      "sha256": "c2df90f1089058965faa7df1184654c96631e4352ad94dbde11ef1258c7b8ec7",
+      "source_sha256": "c2df90f1089058965faa7df1184654c96631e4352ad94dbde11ef1258c7b8ec7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/finish_cut.py",
+      "bytes": 6383,
+      "sha256": "cbe56f8204ddb9777d772fd2b9fffd67babd3b3b00d87fbcdff30c87377ff2a1",
+      "source_sha256": "cbe56f8204ddb9777d772fd2b9fffd67babd3b3b00d87fbcdff30c87377ff2a1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/gpu.py",
+      "bytes": 3091,
+      "sha256": "4fb4635b3e68f748fa909cf27d60f4451223a2244607df0c83b2eab20155d838",
+      "source_sha256": "4fb4635b3e68f748fa909cf27d60f4451223a2244607df0c83b2eab20155d838",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/inset/README.md",
+      "bytes": 1980,
+      "sha256": "e29de9db67d01a77b2527fdc6eee12f677bd26929c059e8c942659321b8ff196",
+      "source_sha256": "e29de9db67d01a77b2527fdc6eee12f677bd26929c059e8c942659321b8ff196",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/inset/inset.py",
+      "bytes": 6726,
+      "sha256": "b17506a326e09dde54004aa7a7150219eab05e327ca5d73b6401a4abe6ae1821",
+      "source_sha256": "b17506a326e09dde54004aa7a7150219eab05e327ca5d73b6401a4abe6ae1821",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/inset/verify.py",
+      "bytes": 4789,
+      "sha256": "0d06aa9f26ca13093a57889666bc4871da60fbf2e48039ca34c22f56ddec7372",
+      "source_sha256": "0d06aa9f26ca13093a57889666bc4871da60fbf2e48039ca34c22f56ddec7372",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/opening.py",
+      "bytes": 11960,
+      "sha256": "c71b20f1d25fad1fe5182e5b2e143ca6a26b53c6c591b33f348d30eb01c9a54e",
+      "source_sha256": "c71b20f1d25fad1fe5182e5b2e143ca6a26b53c6c591b33f348d30eb01c9a54e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/README.md",
+      "bytes": 4975,
+      "sha256": "f6a54e78fcca9642a5ff3d849b5dcdb8741ef5ce15c697213f52f2c8e0504129",
+      "source_sha256": "f6a54e78fcca9642a5ff3d849b5dcdb8741ef5ce15c697213f52f2c8e0504129",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/angles.py",
+      "bytes": 4491,
+      "sha256": "e8c82fb0d59f5f8b29474520140730859700c69e01aae9359991563ba34f5454",
+      "source_sha256": "e8c82fb0d59f5f8b29474520140730859700c69e01aae9359991563ba34f5454",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/camera-track.csv",
+      "bytes": 55332,
+      "sha256": "8f04788ac2914c12260481c79c4edb60e0c49dc08e469d8ea46e09e716283904",
+      "source_sha256": "8f04788ac2914c12260481c79c4edb60e0c49dc08e469d8ea46e09e716283904",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/camera-track.json",
+      "bytes": 323728,
+      "sha256": "4ca28f1431bcaa3349956822957423dbd4cd7dc151a583b96f23b29baea758da",
+      "source_sha256": "4ca28f1431bcaa3349956822957423dbd4cd7dc151a583b96f23b29baea758da",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/cameras.json",
+      "bytes": 13261,
+      "sha256": "69516d380ed3ce98692e3a191aa376d83c9519213d38a6038fa418d194863663",
+      "source_sha256": "69516d380ed3ce98692e3a191aa376d83c9519213d38a6038fa418d194863663",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/evidence.py",
+      "bytes": 4701,
+      "sha256": "0709c1c215179b822676b4b6d9a4560e35b81c96b61f1a4f1a434248fd86305e",
+      "source_sha256": "0709c1c215179b822676b4b6d9a4560e35b81c96b61f1a4f1a434248fd86305e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/final.py",
+      "bytes": 5778,
+      "sha256": "9e0da99e4d58a830dc4e4457a10458d4d3f7919f20aabd73ceaaf8b6593459c0",
+      "source_sha256": "9e0da99e4d58a830dc4e4457a10458d4d3f7919f20aabd73ceaaf8b6593459c0",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/flank.py",
+      "bytes": 1236,
+      "sha256": "0b24219b561e47f92a747413bc342d9e58907c256bdbe5c12593555d1205b71b",
+      "source_sha256": "0b24219b561e47f92a747413bc342d9e58907c256bdbe5c12593555d1205b71b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/glazing.py",
+      "bytes": 2345,
+      "sha256": "520febc61d3ef340936aa9fa74e60acdb9a4965b28604b989a76d1947aa68013",
+      "source_sha256": "520febc61d3ef340936aa9fa74e60acdb9a4965b28604b989a76d1947aa68013",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/pass.glsl",
+      "bytes": 659,
+      "sha256": "ddda8a442eb9fdbb1ce5452cab701d34907de99244c47eeca4b85f676db5f04e",
+      "source_sha256": "ddda8a442eb9fdbb1ce5452cab701d34907de99244c47eeca4b85f676db5f04e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/qc.py",
+      "bytes": 5508,
+      "sha256": "ff365fcf674379bfc7ba9f44489a7e090f263505b623fde7f79e484825397e43",
+      "source_sha256": "ff365fcf674379bfc7ba9f44489a7e090f263505b623fde7f79e484825397e43",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/review.py",
+      "bytes": 1448,
+      "sha256": "a1fb6f8e56dffa39cd1ee19038de7735745a0be4592f577eb86e18541793c9a3",
+      "source_sha256": "a1fb6f8e56dffa39cd1ee19038de7735745a0be4592f577eb86e18541793c9a3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/series.py",
+      "bytes": 1115,
+      "sha256": "fdf6869e8968f476643d1604f257aa5d44a9b7469a14f7afed66e0cc7a04cd6f",
+      "source_sha256": "fdf6869e8968f476643d1604f257aa5d44a9b7469a14f7afed66e0cc7a04cd6f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/stations.json",
+      "bytes": 10248,
+      "sha256": "a596583655aeca986c47f4f6de323c430648e827935561ecca7fa7470bf4aeb2",
+      "source_sha256": "a596583655aeca986c47f4f6de323c430648e827935561ecca7fa7470bf4aeb2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/stations.py",
+      "bytes": 4393,
+      "sha256": "62a9c2ab0a233148c36028f89ae971854fd811845a5112dade89060ccfc1c41e",
+      "source_sha256": "62a9c2ab0a233148c36028f89ae971854fd811845a5112dade89060ccfc1c41e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/sun-glare.glsl",
+      "bytes": 1069,
+      "sha256": "d6a6aa8cf82139df078df0f1966ad69740da79ac642ce77a2a1d0bd05f7a3f41",
+      "source_sha256": "d6a6aa8cf82139df078df0f1966ad69740da79ac642ce77a2a1d0bd05f7a3f41",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/port/track.py",
+      "bytes": 3864,
+      "sha256": "17f9611c388df3b1be48b6086a0f1cad93126a2e1c86d3d62158061a78ced300",
+      "source_sha256": "17f9611c388df3b1be48b6086a0f1cad93126a2e1c86d3d62158061a78ced300",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/preview.py",
+      "bytes": 902,
+      "sha256": "ee64c31bb9375f29eced4b1722ee03591e21fa42d4d94ea8f0acf76b3c24fafd",
+      "source_sha256": "ee64c31bb9375f29eced4b1722ee03591e21fa42d4d94ea8f0acf76b3c24fafd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/QC.json",
+      "bytes": 1030,
+      "sha256": "e823e203a7be8c9a7d08b751d3524f333b80bb226ec1b42218a666661e322f88",
+      "source_sha256": "e823e203a7be8c9a7d08b751d3524f333b80bb226ec1b42218a666661e322f88",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/README.md",
+      "bytes": 2855,
+      "sha256": "567d9d06b1e68c58f74958dea4616fb2d2c9f0251b59db5dbb5197c0999e3a2e",
+      "source_sha256": "567d9d06b1e68c58f74958dea4616fb2d2c9f0251b59db5dbb5197c0999e3a2e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/measure.py",
+      "bytes": 4223,
+      "sha256": "6c2fcfb71d72c64768ded4ded88ec8ad669285e9833025399b62f34050d1b07a",
+      "source_sha256": "6c2fcfb71d72c64768ded4ded88ec8ad669285e9833025399b62f34050d1b07a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/measurements.csv",
+      "bytes": 11267,
+      "sha256": "dafa5ab6e296cb332cfb5b122747ec39fed3e9695ec3de8ed61da44367812c04",
+      "source_sha256": "dafa5ab6e296cb332cfb5b122747ec39fed3e9695ec3de8ed61da44367812c04",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/motion.py",
+      "bytes": 4977,
+      "sha256": "0c7139f20b6a484fe1d04263e75ea95f87c23bdffd0211b51963ef37fdc78a67",
+      "source_sha256": "0c7139f20b6a484fe1d04263e75ea95f87c23bdffd0211b51963ef37fdc78a67",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/pilot.py",
+      "bytes": 2401,
+      "sha256": "d328208becace055b1c72d868413b097b3d052c9c03089de19f9f40feebc0c77",
+      "source_sha256": "d328208becace055b1c72d868413b097b3d052c9c03089de19f9f40feebc0c77",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/plates.py",
+      "bytes": 2612,
+      "sha256": "fffcbb90450c01e3cfe955125b727f68d2f3b9e91691fd9523bf352970796447",
+      "source_sha256": "fffcbb90450c01e3cfe955125b727f68d2f3b9e91691fd9523bf352970796447",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/proofs.py",
+      "bytes": 1368,
+      "sha256": "b364c3b5b7325a8424836af6f731b2079acc1a472ea543841bc3a234da82c0f1",
+      "source_sha256": "b364c3b5b7325a8424836af6f731b2079acc1a472ea543841bc3a234da82c0f1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/quality.py",
+      "bytes": 4603,
+      "sha256": "faa95082d962d7aafa83e3a23e73b9baf6704538a478c4b1531beb41c73ab978",
+      "source_sha256": "faa95082d962d7aafa83e3a23e73b9baf6704538a478c4b1531beb41c73ab978",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/release.py",
+      "bytes": 3120,
+      "sha256": "84573205e6625a7c2a83e8fa73fbdbd8ada83aefde302ec913ed9640e4eb4675",
+      "source_sha256": "84573205e6625a7c2a83e8fa73fbdbd8ada83aefde302ec913ed9640e4eb4675",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/return-travel.csv",
+      "bytes": 18523,
+      "sha256": "d2f79f27145291dafe3117d0440aa7222aaa345546ce89300004b9c1dae18ffd",
+      "source_sha256": "d2f79f27145291dafe3117d0440aa7222aaa345546ce89300004b9c1dae18ffd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/screen.py",
+      "bytes": 1802,
+      "sha256": "87e32b7297af98ab4b86701ad2fbc62bc032bb92854c4798430e50e3deda0793",
+      "source_sha256": "87e32b7297af98ab4b86701ad2fbc62bc032bb92854c4798430e50e3deda0793",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/seams.json",
+      "bytes": 5444,
+      "sha256": "f175da3285c161ab7926411c173e2de24e7de3c5e039ce3457b65b7d30a219cc",
+      "source_sha256": "f175da3285c161ab7926411c173e2de24e7de3c5e039ce3457b65b7d30a219cc",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/seams.py",
+      "bytes": 2165,
+      "sha256": "a713f340aec8a1a4c8bdeebf21811c450ab753025084913a6a68c5a1e3f5bf78",
+      "source_sha256": "a713f340aec8a1a4c8bdeebf21811c450ab753025084913a6a68c5a1e3f5bf78",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/step-pixels.csv",
+      "bytes": 11941,
+      "sha256": "0e8c04f4ef34fc4cc8b94477ce60cc16cdb9ce18db2777c4b2461cd1ecdecc8a",
+      "source_sha256": "0e8c04f4ef34fc4cc8b94477ce60cc16cdb9ce18db2777c4b2461cd1ecdecc8a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/timing.json",
+      "bytes": 2200,
+      "sha256": "8a7272c8d34c6a3aacba785896959b664147e8abf2e92857a9dc1611cd24b35e",
+      "source_sha256": "8a7272c8d34c6a3aacba785896959b664147e8abf2e92857a9dc1611cd24b35e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/travel.csv",
+      "bytes": 48462,
+      "sha256": "3455261ec85494535bcb2e7ad09cd8ec8f71526615da2b5c720d8f0d21eac374",
+      "source_sha256": "3455261ec85494535bcb2e7ad09cd8ec8f71526615da2b5c720d8f0d21eac374",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/airframe/versions.json",
+      "bytes": 3537,
+      "sha256": "cbe00b7bb8f51a27d528d352083525a0c239c847036d8de3524d8562afb816d3",
+      "source_sha256": "cbe00b7bb8f51a27d528d352083525a0c239c847036d8de3524d8562afb816d3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/bilibili-cover/Concorde-Remix-Cover-16x9-4K.png",
+      "bytes": 4764240,
+      "sha256": "e9e111676b427b0c449edc8e872dd4a513ec0a4a2f841f71904579489f9c4b57",
+      "source_sha256": "e9e111676b427b0c449edc8e872dd4a513ec0a4a2f841f71904579489f9c4b57",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/bilibili-cover/Concorde-Remix-Cover-16x9-Bilibili.jpg",
+      "bytes": 587708,
+      "sha256": "58e161daef500be3f55345d42c2d1b17b30cf2f000023aaaa2fd3bdf2bc30dad",
+      "source_sha256": "58e161daef500be3f55345d42c2d1b17b30cf2f000023aaaa2fd3bdf2bc30dad",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/bilibili-cover/Concorde-Remix-Cover-4x3-Bilibili.jpg",
+      "bytes": 594558,
+      "sha256": "49d2c3ca73a1588accf2265c570e3ad87013b246d61e473ed25746980a925b7b",
+      "source_sha256": "49d2c3ca73a1588accf2265c570e3ad87013b246d61e473ed25746980a925b7b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/bilibili-cover/Concorde-Remix-Cover-4x3-UHD.png",
+      "bytes": 2769436,
+      "sha256": "18f414a33df702dd22b8d147c1e86886131547d0ff6d33d178e9161a08045d2b",
+      "source_sha256": "18f414a33df702dd22b8d147c1e86886131547d0ff6d33d178e9161a08045d2b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/bilibili-cover/make_bilibili_covers.py",
+      "bytes": 32228,
+      "sha256": "e3ef32671948bd69547732ef8164066396fc350b8645088a88910149536b1a1e",
+      "source_sha256": "e3ef32671948bd69547732ef8164066396fc350b8645088a88910149536b1a1e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/README.md",
+      "bytes": 2549,
+      "sha256": "cb5cd386b381f8cf8882118ec186e652b78eba1ed3608c63b587594837715e60",
+      "source_sha256": "cb5cd386b381f8cf8882118ec186e652b78eba1ed3608c63b587594837715e60",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/base.py",
+      "bytes": 2732,
+      "sha256": "3ce629bb77d8e84ffcbdb6413904b1e445d885d5027464dbc0c8d03a071debdd",
+      "source_sha256": "3ce629bb77d8e84ffcbdb6413904b1e445d885d5027464dbc0c8d03a071debdd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/compare.py",
+      "bytes": 1592,
+      "sha256": "7526bd0f1b755abe1b43aa5ccd39667366b2a4000ad95b0bdfddb8042fe7f0b2",
+      "source_sha256": "7526bd0f1b755abe1b43aa5ccd39667366b2a4000ad95b0bdfddb8042fe7f0b2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/compose.py",
+      "bytes": 1934,
+      "sha256": "aec0416307f1a045b035a4ebf885469ed9b35e49d1c1d9c8621212fbd079a72d",
+      "source_sha256": "aec0416307f1a045b035a4ebf885469ed9b35e49d1c1d9c8621212fbd079a72d",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/cuts.py",
+      "bytes": 1482,
+      "sha256": "f4ded2a1d9a367aaafc4cfdd557b0bdb8bebb24f198dd4f4d122f2f50dfca12c",
+      "source_sha256": "f4ded2a1d9a367aaafc4cfdd557b0bdb8bebb24f198dd4f4d122f2f50dfca12c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/delivery.py",
+      "bytes": 2374,
+      "sha256": "6995eac526a40bc1ed27d45a322bb663f7b70759c6550448c2b27e87d04f6b5e",
+      "source_sha256": "6995eac526a40bc1ed27d45a322bb663f7b70759c6550448c2b27e87d04f6b5e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/join.py",
+      "bytes": 1970,
+      "sha256": "b3937cc688c7630440ff7b56195ede5564630781f644b191fa1e46ee4f133889",
+      "source_sha256": "b3937cc688c7630440ff7b56195ede5564630781f644b191fa1e46ee4f133889",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/packets.py",
+      "bytes": 2446,
+      "sha256": "bc5c11cf8664c931229482644fd50513d5a50d73fabf058ead41de61b37320fa",
+      "source_sha256": "bc5c11cf8664c931229482644fd50513d5a50d73fabf058ead41de61b37320fa",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/picture.py",
+      "bytes": 6723,
+      "sha256": "1f62063e41ca28d4b80c570b7c4863007655030c6786547935b62b117f6b41a1",
+      "source_sha256": "1f62063e41ca28d4b80c570b7c4863007655030c6786547935b62b117f6b41a1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/quality.py",
+      "bytes": 1355,
+      "sha256": "e81e1796b672dcf34be5100ef1861f83b5445a3ecd3b81a73a5af31e0903a1f2",
+      "source_sha256": "e81e1796b672dcf34be5100ef1861f83b5445a3ecd3b81a73a5af31e0903a1f2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/ready.json",
+      "bytes": 5039,
+      "sha256": "07c5d910bd66ea0d20242cb173d73a3e78b4174ca3f73bfe9527366107b9994f",
+      "source_sha256": "07c5d910bd66ea0d20242cb173d73a3e78b4174ca3f73bfe9527366107b9994f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/remix/visual/stage.py",
+      "bytes": 1692,
+      "sha256": "168d65b64ccf93253a22ed7bf12fad78b8a8fa27cbaa8f4d4d4af2246cad2ac7",
+      "source_sha256": "168d65b64ccf93253a22ed7bf12fad78b8a8fa27cbaa8f4d4d4af2246cad2ac7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/revision.py",
+      "bytes": 6408,
+      "sha256": "7e81b92864b9bf9b4caa2a0772d0867b90289153d9e506c0f4b8ad2510294d82",
+      "source_sha256": "7e81b92864b9bf9b4caa2a0772d0867b90289153d9e506c0f4b8ad2510294d82",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/README.md",
+      "bytes": 3841,
+      "sha256": "9f5193943c4acf2ca3d243b0030cd00120b086e9107003c2081891534052be8b",
+      "source_sha256": "9f5193943c4acf2ca3d243b0030cd00120b086e9107003c2081891534052be8b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/alignment.json",
+      "bytes": 35964,
+      "sha256": "0c184d12b49042e0e6e4bcc24f432b2527ba1603bc39eecb621f7b5840e5b414",
+      "source_sha256": "0c184d12b49042e0e6e4bcc24f432b2527ba1603bc39eecb621f7b5840e5b414",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/anchors.csv",
+      "bytes": 30012,
+      "sha256": "654590993e252d0d06cf1107d9cb50dc0e6957fef39328549a2c076b38726b27",
+      "source_sha256": "654590993e252d0d06cf1107d9cb50dc0e6957fef39328549a2c076b38726b27",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/anchors.json",
+      "bytes": 229711,
+      "sha256": "5a5f9ca3561e0591799ccc5f550fe43def606ed961009d6783745cd61f2cf9be",
+      "source_sha256": "5a5f9ca3561e0591799ccc5f550fe43def606ed961009d6783745cd61f2cf9be",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/angles.py",
+      "bytes": 354,
+      "sha256": "e8d5c57ef1ebfa2ea4e2aa583291f761bdcb6c632e486e668d01e59df01f8daf",
+      "source_sha256": "e8d5c57ef1ebfa2ea4e2aa583291f761bdcb6c632e486e668d01e59df01f8daf",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/audit.py",
+      "bytes": 3031,
+      "sha256": "6346fbd515be9c8b97e614a180a1b38f9678e923c60819cf6415fd04eeaa29b1",
+      "source_sha256": "6346fbd515be9c8b97e614a180a1b38f9678e923c60819cf6415fd04eeaa29b1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/cut.py",
+      "bytes": 2617,
+      "sha256": "8d007c6063d9c5722702fbd05ab32bd876db2e9303ad4501ea21102637b2f96e",
+      "source_sha256": "8d007c6063d9c5722702fbd05ab32bd876db2e9303ad4501ea21102637b2f96e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/deliver.py",
+      "bytes": 3625,
+      "sha256": "b61f9a4a5763c0b82819e235a0c17c1b5f13858be6a8522d9200ca7448b04ef2",
+      "source_sha256": "b61f9a4a5763c0b82819e235a0c17c1b5f13858be6a8522d9200ca7448b04ef2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/detail-anchors.csv",
+      "bytes": 31253,
+      "sha256": "d30083f0c3f8f3ea2b22ccc7f19ed66fbc99b9b4b18277c52a997dd0967c203b",
+      "source_sha256": "d30083f0c3f8f3ea2b22ccc7f19ed66fbc99b9b4b18277c52a997dd0967c203b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/detail-anchors.json",
+      "bytes": 277801,
+      "sha256": "e89f97e736fd3e38f00128374a993838aabb7d8027fb3c7abce80e9bbc1f69e1",
+      "source_sha256": "e89f97e736fd3e38f00128374a993838aabb7d8027fb3c7abce80e9bbc1f69e1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/edge_verify.py",
+      "bytes": 4066,
+      "sha256": "e042780567fed3318e74776a4eb05b981df25d8cfe841193333fb89e82e6cea6",
+      "source_sha256": "e042780567fed3318e74776a4eb05b981df25d8cfe841193333fb89e82e6cea6",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/edgepass.py",
+      "bytes": 2587,
+      "sha256": "c77afc2656a30860c7c323a9c2035ccfc1012189e8f30d3ba08f47281c58bce7",
+      "source_sha256": "c77afc2656a30860c7c323a9c2035ccfc1012189e8f30d3ba08f47281c58bce7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/edgepass2.py",
+      "bytes": 2713,
+      "sha256": "6195aedd4538ad025fa182b3dd54eabfc620234fcf56680247c552be792a4c2f",
+      "source_sha256": "6195aedd4538ad025fa182b3dd54eabfc620234fcf56680247c552be792a4c2f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/finish4k.glsl",
+      "bytes": 1097,
+      "sha256": "606b9b33dcaf640675353f9daf1226b3825cb0a094e72d5c1c7d6fde11c95328",
+      "source_sha256": "606b9b33dcaf640675353f9daf1226b3825cb0a094e72d5c1c7d6fde11c95328",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/halo4k.glsl",
+      "bytes": 1553,
+      "sha256": "64f167ddfb6dec132c48710de871008aff6133c96678b6e71bc4402e91d80857",
+      "source_sha256": "64f167ddfb6dec132c48710de871008aff6133c96678b6e71bc4402e91d80857",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/production.py",
+      "bytes": 2947,
+      "sha256": "3db35152e1bbb30abb9528b9b60366a6fb006688521a432784942b1b19a766a2",
+      "source_sha256": "3db35152e1bbb30abb9528b9b60366a6fb006688521a432784942b1b19a766a2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/proof_read.py",
+      "bytes": 1550,
+      "sha256": "f5bc4d52843f7cb6e5ff0d0d09bcee8e5d6ef778cc061a50ada45f2431171ea8",
+      "source_sha256": "f5bc4d52843f7cb6e5ff0d0d09bcee8e5d6ef778cc061a50ada45f2431171ea8",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/qa.py",
+      "bytes": 6234,
+      "sha256": "95956ce3f556d618631b313e9185bf75a23f17fcbd04890f3be17198692d56db",
+      "source_sha256": "95956ce3f556d618631b313e9185bf75a23f17fcbd04890f3be17198692d56db",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/saddle.py",
+      "bytes": 1332,
+      "sha256": "bc4ab482304e55efb8030ecd6a47128cf45dfd43b740eb45af3fa11483c5c481",
+      "source_sha256": "bc4ab482304e55efb8030ecd6a47128cf45dfd43b740eb45af3fa11483c5c481",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/sampler.py",
+      "bytes": 3352,
+      "sha256": "d0cb3854078c593ad91b09de1514db275531ba1788653bac59272fe2beb51982",
+      "source_sha256": "d0cb3854078c593ad91b09de1514db275531ba1788653bac59272fe2beb51982",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/science.glsl",
+      "bytes": 7201,
+      "sha256": "e2169adbc79ef3f22d4f64cbeddf90717db5cb90b19a9e428de1a24e78878c03",
+      "source_sha256": "e2169adbc79ef3f22d4f64cbeddf90717db5cb90b19a9e428de1a24e78878c03",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/science.py",
+      "bytes": 8196,
+      "sha256": "9ad1d3b7310ec5001cb2f6ad1d7b936a3e6efe989a96b928ef33a23a8c4f5b9f",
+      "source_sha256": "9ad1d3b7310ec5001cb2f6ad1d7b936a3e6efe989a96b928ef33a23a8c4f5b9f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/section.glsl",
+      "bytes": 545,
+      "sha256": "38c5f1b49f39aed6532cb2f2b67846498713853b764ee41fc69fc7fe7daf6c96",
+      "source_sha256": "38c5f1b49f39aed6532cb2f2b67846498713853b764ee41fc69fc7fe7daf6c96",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/staging.py",
+      "bytes": 301,
+      "sha256": "b4efa8f83c3ca5ab2dae280f86bdfd99b7421af1ee61d5dc84ef6c98918d7328",
+      "source_sha256": "b4efa8f83c3ca5ab2dae280f86bdfd99b7421af1ee61d5dc84ef6c98918d7328",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/studio-capped.glsl",
+      "bytes": 10246,
+      "sha256": "4e80d2938dc5288b6142146efa86b0098d4b8dfa065e82144520bf5778db671e",
+      "source_sha256": "4e80d2938dc5288b6142146efa86b0098d4b8dfa065e82144520bf5778db671e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/studio.glsl",
+      "bytes": 10244,
+      "sha256": "b5b52220e928869a11384c8e91086316531e7801666f30d271fa9016dcfb5a0a",
+      "source_sha256": "b5b52220e928869a11384c8e91086316531e7801666f30d271fa9016dcfb5a0a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/studio.py",
+      "bytes": 7173,
+      "sha256": "6389247543c57acbdb5357739c3a65112beba47e3da18597884732e65aef26a1",
+      "source_sha256": "6389247543c57acbdb5357739c3a65112beba47e3da18597884732e65aef26a1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/studio_capped.py",
+      "bytes": 7187,
+      "sha256": "284ec4b79a4e17bd0659d8e503c35b154c3db100692189291eb751984dd3bc1a",
+      "source_sha256": "284ec4b79a4e17bd0659d8e503c35b154c3db100692189291eb751984dd3bc1a",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/studio_tangent.py",
+      "bytes": 7188,
+      "sha256": "61988098ee672f3b6173ea4111f5ae31ad2a7ca2c7e723dd002636b6490835ee",
+      "source_sha256": "61988098ee672f3b6173ea4111f5ae31ad2a7ca2c7e723dd002636b6490835ee",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/trim.py",
+      "bytes": 7680,
+      "sha256": "fc71782a0a3c4535c9285176ceb3c2f7f59d1635fdd5e39d5eb8bb9ecc63bef1",
+      "source_sha256": "fc71782a0a3c4535c9285176ceb3c2f7f59d1635fdd5e39d5eb8bb9ecc63bef1",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/visibility.json",
+      "bytes": 1128,
+      "sha256": "55660350d6f2e0a819eba695f191532ec6450f560e99924713b759a62811294b",
+      "source_sha256": "55660350d6f2e0a819eba695f191532ec6450f560e99924713b759a62811294b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/wall-capped.glsl",
+      "bytes": 723,
+      "sha256": "37f81c78a3895891f2c389466856f886d4a897aeb45eb671d9632957acfdd704",
+      "source_sha256": "37f81c78a3895891f2c389466856f886d4a897aeb45eb671d9632957acfdd704",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/wall-tangent.glsl",
+      "bytes": 780,
+      "sha256": "659a5918037d90fa34bf7aa2da9ac28b53a137ca7a730bce9df5e8524e7d83d2",
+      "source_sha256": "659a5918037d90fa34bf7aa2da9ac28b53a137ca7a730bce9df5e8524e7d83d2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/science/wall.glsl",
+      "bytes": 559,
+      "sha256": "7780eaa0f0baec535953cdeaf2f995d1fc922f4f7e8cbbf80e761877630dcc79",
+      "source_sha256": "7780eaa0f0baec535953cdeaf2f995d1fc922f4f7e8cbbf80e761877630dcc79",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/studio.py",
+      "bytes": 1251,
+      "sha256": "2ff0a82b13ff5d6d417302243171532684a9d31913ff25c08cc5293d4ae47df0",
+      "source_sha256": "2ff0a82b13ff5d6d417302243171532684a9d31913ff25c08cc5293d4ae47df0",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/README.md",
+      "bytes": 4478,
+      "sha256": "4645ae3150e0d00d2ca84cfd3863180aa965e962e77e46ee90f54921e7347a67",
+      "source_sha256": "4645ae3150e0d00d2ca84cfd3863180aa965e962e77e46ee90f54921e7347a67",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/anchors.py",
+      "bytes": 3554,
+      "sha256": "2a2636d7dd163400254190abc7317113221cbd60b96a665bf10ff73f523c0a0c",
+      "source_sha256": "2a2636d7dd163400254190abc7317113221cbd60b96a665bf10ff73f523c0a0c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/batch.py",
+      "bytes": 552,
+      "sha256": "630ea6f24d70ae4759f033aeadb1779b69fec7db6efd74a59a9f9e3252d6614e",
+      "source_sha256": "630ea6f24d70ae4759f033aeadb1779b69fec7db6efd74a59a9f9e3252d6614e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/camera-tracks.json",
+      "bytes": 73212,
+      "sha256": "1380283c1578d9c5de49f6541eeb85ab827699d8b5ccf91c56aa4f8ad02f6101",
+      "source_sha256": "1380283c1578d9c5de49f6541eeb85ab827699d8b5ccf91c56aa4f8ad02f6101",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/closeup.py",
+      "bytes": 5385,
+      "sha256": "98b03dee48223b617411a62e75574d75e6e0b930a14b55634095153da1e6f0aa",
+      "source_sha256": "98b03dee48223b617411a62e75574d75e6e0b930a14b55634095153da1e6f0aa",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/cut.glsl",
+      "bytes": 2763,
+      "sha256": "0a2f4702a026d47921d3d935b9808c3bbebf85c5ebb42d3f4980ab690d55928b",
+      "source_sha256": "0a2f4702a026d47921d3d935b9808c3bbebf85c5ebb42d3f4980ab690d55928b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/foils.py",
+      "bytes": 3260,
+      "sha256": "1a6ee6522d46c2bad83f8929d4b50d899707c9cb951211d1203097bda9c15e94",
+      "source_sha256": "1a6ee6522d46c2bad83f8929d4b50d899707c9cb951211d1203097bda9c15e94",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/joins.py",
+      "bytes": 1974,
+      "sha256": "9e2f2c69278d2b468a07fb4cf78ca17027431f418f39a520ec164a77fe1e59e2",
+      "source_sha256": "9e2f2c69278d2b468a07fb4cf78ca17027431f418f39a520ec164a77fe1e59e2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/markers.py",
+      "bytes": 2007,
+      "sha256": "3af06d59a5d4b1cf693fed2c1434e6a67abfed2656db8f702090d00bd01bb383",
+      "source_sha256": "3af06d59a5d4b1cf693fed2c1434e6a67abfed2656db8f702090d00bd01bb383",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/motion.py",
+      "bytes": 2708,
+      "sha256": "037dc0453ce7994880c2f3875dc81d81104f3d843be70c91862bc831c2eacec3",
+      "source_sha256": "037dc0453ce7994880c2f3875dc81d81104f3d843be70c91862bc831c2eacec3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/rail.py",
+      "bytes": 1969,
+      "sha256": "85905225b0c093ceed1ac6224cdf686294b632dc6ac18fcfe9bbbb59eb1dd7db",
+      "source_sha256": "85905225b0c093ceed1ac6224cdf686294b632dc6ac18fcfe9bbbb59eb1dd7db",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/registration.json",
+      "bytes": 6791,
+      "sha256": "a0cfd9ce692158f9a705557ed2e55bc64ff8dc8449891dc25d65305a8116d828",
+      "source_sha256": "a0cfd9ce692158f9a705557ed2e55bc64ff8dc8449891dc25d65305a8116d828",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/scout.py",
+      "bytes": 7512,
+      "sha256": "7ba7d0a0c09c39286a2ec1a6fca138d83ba89ccd77a9477ebb9e5e6d4ce46293",
+      "source_sha256": "7ba7d0a0c09c39286a2ec1a6fca138d83ba89ccd77a9477ebb9e5e6d4ce46293",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/sight.json",
+      "bytes": 733,
+      "sha256": "8298d75c3ffbc0ef1dd0444af792038d004900e6f97e3d3eea3c66a085fed0ba",
+      "source_sha256": "8298d75c3ffbc0ef1dd0444af792038d004900e6f97e3d3eea3c66a085fed0ba",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/sight.py",
+      "bytes": 2000,
+      "sha256": "1e14ac4920c471c49c91a167cfecd9047764afe2049f7dd99fffb4143984bcba",
+      "source_sha256": "1e14ac4920c471c49c91a167cfecd9047764afe2049f7dd99fffb4143984bcba",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/sources.py",
+      "bytes": 2826,
+      "sha256": "8282dd178ae0e0d91a5e85ea8e98a8f71f6ee1be85bf3caef1d012d0925cf27c",
+      "source_sha256": "8282dd178ae0e0d91a5e85ea8e98a8f71f6ee1be85bf3caef1d012d0925cf27c",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/tracking.csv",
+      "bytes": 12018,
+      "sha256": "fa17a95ac079a56755e3f1d5663f901ed914b723963f104c6d07239e6e9712c8",
+      "source_sha256": "fa17a95ac079a56755e3f1d5663f901ed914b723963f104c6d07239e6e9712c8",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/trackpass.py",
+      "bytes": 1992,
+      "sha256": "544b94fdc8dd7971dbb4aa1f93fb7f810838bbcaebc09bdc319a2c81e0472ac7",
+      "source_sha256": "544b94fdc8dd7971dbb4aa1f93fb7f810838bbcaebc09bdc319a2c81e0472ac7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/winglink/verify.py",
+      "bytes": 4107,
+      "sha256": "3a20778989537242a8d07073f1a96968673116ca568914353e90905178f6c963",
+      "source_sha256": "3a20778989537242a8d07073f1a96968673116ca568914353e90905178f6c963",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "reframe/work/final/lock.json",
+      "bytes": 1198,
+      "sha256": "ed7e5dc2c30b763bdf4628022130388c341b9ab94f513508c6a7b06da21f0273",
+      "source_sha256": "ed7e5dc2c30b763bdf4628022130388c341b9ab94f513508c6a7b06da21f0273",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "rush/README.md",
+      "bytes": 4516,
+      "sha256": "ab45975e59048376887b06df580c2288d5124140c24b1c628bce1336efa27e3e",
+      "source_sha256": "ab45975e59048376887b06df580c2288d5124140c24b1c628bce1336efa27e3e",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "rush/batches.py",
+      "bytes": 1498,
+      "sha256": "b0a587694981e7b2c9c523dac436fc2ecc73320ca75143ed00db0c838d92d706",
+      "source_sha256": "b0a587694981e7b2c9c523dac436fc2ecc73320ca75143ed00db0c838d92d706",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "rush/details.py",
+      "bytes": 1875,
+      "sha256": "6ca3d18344ebae3d910bf98b9c2ae2bb137f9206213b9e84c020a79a5d4b7872",
+      "source_sha256": "6ca3d18344ebae3d910bf98b9c2ae2bb137f9206213b9e84c020a79a5d4b7872",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "rush/render.py",
+      "bytes": 10802,
+      "sha256": "83205e36a79ce5c857cabd445b30793da0e06dc0d19c6bc27eee1e98a0c6e51b",
+      "source_sha256": "83205e36a79ce5c857cabd445b30793da0e06dc0d19c6bc27eee1e98a0c6e51b",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "rush/verify.py",
+      "bytes": 6516,
+      "sha256": "4a15751e327cac2218e0721799689d3466cfd32db80b0001a0086b316b154d8d",
+      "source_sha256": "4a15751e327cac2218e0721799689d3466cfd32db80b0001a0086b316b154d8d",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "schematic.py",
+      "bytes": 3011,
+      "sha256": "5dd538f7bfc38c3151b55dade69be62e31200dfd335d9a6826afa99803a98dfe",
+      "source_sha256": "5dd538f7bfc38c3151b55dade69be62e31200dfd335d9a6826afa99803a98dfe",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/README.md",
+      "bytes": 4151,
+      "sha256": "cd8fd97232c07356386a3d0eac48a51b411260c7e252fa3bf6e85a127bedaa32",
+      "source_sha256": "cd8fd97232c07356386a3d0eac48a51b411260c7e252fa3bf6e85a127bedaa32",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/batch.py",
+      "bytes": 1278,
+      "sha256": "33c6fbd0e6118e6937380ec0499edce9a11ed6b866cc776c147b23cfefb240c3",
+      "source_sha256": "33c6fbd0e6118e6937380ec0499edce9a11ed6b866cc776c147b23cfefb240c3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/clean.py",
+      "bytes": 5737,
+      "sha256": "3bf63e6b8ce051ec84eb00d8d401751dec0e688f4678fd40128516caf1ff35bb",
+      "source_sha256": "3bf63e6b8ce051ec84eb00d8d401751dec0e688f4678fd40128516caf1ff35bb",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/geometry.py",
+      "bytes": 3195,
+      "sha256": "18ea2d8d538ee6e07589529e6151cdcd7f7c02c342d3df9dbd62df8658213f45",
+      "source_sha256": "18ea2d8d538ee6e07589529e6151cdcd7f7c02c342d3df9dbd62df8658213f45",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/marks.glsl",
+      "bytes": 3359,
+      "sha256": "50d87b40c9a6a4963a097beb70eb9ea8eef53f580825f0441b9067264fb13dd2",
+      "source_sha256": "50d87b40c9a6a4963a097beb70eb9ea8eef53f580825f0441b9067264fb13dd2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/shaders.py",
+      "bytes": 3201,
+      "sha256": "fc62ba90449cf12c2d164a42363572f81deb5816872e59eb408ebd453039802f",
+      "source_sha256": "fc62ba90449cf12c2d164a42363572f81deb5816872e59eb408ebd453039802f",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/shoot.py",
+      "bytes": 9005,
+      "sha256": "83cd20e687f4ec293347fe432ea4dfae5d1c24052bd5e7ae26fa9f1f57f6ac13",
+      "source_sha256": "83cd20e687f4ec293347fe432ea4dfae5d1c24052bd5e7ae26fa9f1f57f6ac13",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "sun/verify.py",
+      "bytes": 8590,
+      "sha256": "74c383a3228d83d9a8e840984065be9376d1de23cfcb0302a5a45afe6b248153",
+      "source_sha256": "74c383a3228d83d9a8e840984065be9376d1de23cfcb0302a5a45afe6b248153",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "timeline.py",
+      "bytes": 6502,
+      "sha256": "4e1acfa2caf9b7e0f9a22f26e0b75b17983a3ba562dde384df2ecdc10b2cec71",
+      "source_sha256": "4e1acfa2caf9b7e0f9a22f26e0b75b17983a3ba562dde384df2ecdc10b2cec71",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "type_check.py",
+      "bytes": 1964,
+      "sha256": "ec302696e40f070273e4992fc5c932b605893ca43fc08511e1c95cb67f909ff5",
+      "source_sha256": "ec302696e40f070273e4992fc5c932b605893ca43fc08511e1c95cb67f909ff5",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/README.md",
+      "bytes": 3813,
+      "sha256": "5833ab6d5fd55c7ce9038e2bc7223c7347013fdd14d83558fe8578fd8b0e79cf",
+      "source_sha256": "5833ab6d5fd55c7ce9038e2bc7223c7347013fdd14d83558fe8578fd8b0e79cf",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/block.py",
+      "bytes": 1874,
+      "sha256": "2954bd7a57d624783deda73e5f89c1ec27271a0a091de6ab4d856314ed210574",
+      "source_sha256": "2954bd7a57d624783deda73e5f89c1ec27271a0a091de6ab4d856314ed210574",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/camera.py",
+      "bytes": 796,
+      "sha256": "247f348be570ec38be66a6dc66848945ba51d57b0cf8c3b4ec1b2a9b4c7956c7",
+      "source_sha256": "247f348be570ec38be66a6dc66848945ba51d57b0cf8c3b4ec1b2a9b4c7956c7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/density.cpp",
+      "bytes": 1482,
+      "sha256": "489723c10d43d76c39b4f529a2aa181343eed1b3c9ace37a7193807790a20757",
+      "source_sha256": "489723c10d43d76c39b4f529a2aa181343eed1b3c9ace37a7193807790a20757",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/density.py",
+      "bytes": 1074,
+      "sha256": "29c7ff4625d901a07a546d2686472740db4ebc1a058b373fbbc2908ba86f25de",
+      "source_sha256": "29c7ff4625d901a07a546d2686472740db4ebc1a058b373fbbc2908ba86f25de",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/detail.json",
+      "bytes": 6191,
+      "sha256": "75850f452e3949ffe2f5ebd5cb86be5c025b1c9beb7b684889fa3adf27e4e8ca",
+      "source_sha256": "75850f452e3949ffe2f5ebd5cb86be5c025b1c9beb7b684889fa3adf27e4e8ca",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/edges.py",
+      "bytes": 2235,
+      "sha256": "a732aaced2d51325c0fd5c8444b13c7a9173e9e37765bc7ca0142fb1b8c87d71",
+      "source_sha256": "a732aaced2d51325c0fd5c8444b13c7a9173e9e37765bc7ca0142fb1b8c87d71",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/finish.py",
+      "bytes": 2798,
+      "sha256": "77a1f85a2542a19e649f383ae5edd067cf00d61f33319e250930029703174911",
+      "source_sha256": "77a1f85a2542a19e649f383ae5edd067cf00d61f33319e250930029703174911",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/labels/README.md",
+      "bytes": 1654,
+      "sha256": "692ef1e11c4bdf1de01cbd2495e22dfd84833937bbc8d5c76f1915c5c4e65b29",
+      "source_sha256": "692ef1e11c4bdf1de01cbd2495e22dfd84833937bbc8d5c76f1915c5c4e65b29",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/labels/check.cpp",
+      "bytes": 1562,
+      "sha256": "9166d85d801a14d5a8d367d6a6420dfe823efe99d447349d20d0242d76ce58a7",
+      "source_sha256": "9166d85d801a14d5a8d367d6a6420dfe823efe99d447349d20d0242d76ce58a7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/labels/choose.py",
+      "bytes": 1054,
+      "sha256": "626cb6d49d70276f72377b30a3f4bd2ea54f1f82615e5b62ebeb2bb0ba5c9fd7",
+      "source_sha256": "626cb6d49d70276f72377b30a3f4bd2ea54f1f82615e5b62ebeb2bb0ba5c9fd7",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/labels/export.py",
+      "bytes": 2483,
+      "sha256": "10f7377004e34f3c74fec13aa5da99ef1c93bff43a2f072212242d2b4c4bc4d9",
+      "source_sha256": "10f7377004e34f3c74fec13aa5da99ef1c93bff43a2f072212242d2b4c4bc4d9",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/labels/track.py",
+      "bytes": 3986,
+      "sha256": "9104708fe50432e8ef0bea86255b7d657361b17fc5307bea7c161ef1be888398",
+      "source_sha256": "9104708fe50432e8ef0bea86255b7d657361b17fc5307bea7c161ef1be888398",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/labels/tracks.csv",
+      "bytes": 2322,
+      "sha256": "fe26b9e5a5c199d6101667e3013d4593e33f3bc20ff349a904cb54f05af904fd",
+      "source_sha256": "fe26b9e5a5c199d6101667e3013d4593e33f3bc20ff349a904cb54f05af904fd",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/lights.py",
+      "bytes": 2121,
+      "sha256": "dc2063a9a16bb15a15681abb8d281e5e8ea20b83cc7cee1db0774efde1a0f698",
+      "source_sha256": "dc2063a9a16bb15a15681abb8d281e5e8ea20b83cc7cee1db0774efde1a0f698",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/proof.py",
+      "bytes": 2491,
+      "sha256": "b791346a9e9586ca2130d227e6828a6e181da1d758e21378b078db011afd9047",
+      "source_sha256": "b791346a9e9586ca2130d227e6828a6e181da1d758e21378b078db011afd9047",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/render.py",
+      "bytes": 5377,
+      "sha256": "c4e4c724b1f4e55ae17c5da0717670a6e442bfc7c566e1cb09e0082bc666eaa3",
+      "source_sha256": "c4e4c724b1f4e55ae17c5da0717670a6e442bfc7c566e1cb09e0082bc666eaa3",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/sampling.py",
+      "bytes": 1280,
+      "sha256": "296258e9fbe0a8604e8cee808006270efa13b93e1d365a6e9da1313190149b78",
+      "source_sha256": "296258e9fbe0a8604e8cee808006270efa13b93e1d365a6e9da1313190149b78",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/surface.glsl",
+      "bytes": 4581,
+      "sha256": "0ade04268b91c0ac2fed052009e7457257a16f36cb1a87d0cac85ec7fc044cf9",
+      "source_sha256": "0ade04268b91c0ac2fed052009e7457257a16f36cb1a87d0cac85ec7fc044cf9",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/verify.py",
+      "bytes": 5212,
+      "sha256": "053c84f6e317dd580ab599686e6559be4965b4ae6976ce45a0480848aaec26bc",
+      "source_sha256": "053c84f6e317dd580ab599686e6559be4965b4ae6976ce45a0480848aaec26bc",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/webs.json",
+      "bytes": 4957,
+      "sha256": "27c206906e195bcd71553b425aaaf24582f12dd0e0de87e4aebae6dc20550bc2",
+      "source_sha256": "27c206906e195bcd71553b425aaaf24582f12dd0e0de87e4aebae6dc20550bc2",
+      "license": "LicenseRef-MITNC-1.0"
+    },
+    {
+      "path": "wing/wing_mesh.py",
+      "bytes": 12049,
+      "sha256": "dd01c833107fcf1578480a096b2d454736f91907b0ac01bbb1c81dd6b4a46f27",
+      "source_sha256": "dd01c833107fcf1578480a096b2d454736f91907b0ac01bbb1c81dd6b4a46f27",
+      "license": "LicenseRef-MITNC-1.0"
+    }
+  ]
+}

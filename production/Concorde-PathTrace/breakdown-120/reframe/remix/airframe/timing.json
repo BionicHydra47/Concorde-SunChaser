@@ -1,0 +1,97 @@
+{
+  "groups": [
+    {
+      "group": "Body",
+      "brake_frames": 7.0423,
+      "q296": 0.148,
+      "slope296": -0.0034,
+      "joining_at": 299.82,
+      "p95_motion_F283": 2.872,
+      "p95_motion_F296": 0.7552,
+      "p95_motion_F298": 1.3512
+    },
+    {
+      "group": "Wing",
+      "brake_frames": 5.2066,
+      "q296": 0.162,
+      "slope296": -0.0037,
+      "joining_at": 299.94,
+      "p95_motion_F283": 6.9743,
+      "p95_motion_F296": 4.4357,
+      "p95_motion_F298": 45.401
+    },
+    {
+      "group": "Fin",
+      "brake_frames": 6.4808,
+      "q296": 0.15,
+      "slope296": -0.0037,
+      "joining_at": 299.86,
+      "p95_motion_F283": 4.4047,
+      "p95_motion_F296": 2.0463,
+      "p95_motion_F298": 12.4147
+    },
+    {
+      "group": "Olympus",
+      "brake_frames": 4.7277,
+      "q296": 0.166,
+      "slope296": -0.00364,
+      "joining_at": 299.97,
+      "p95_motion_F283": 5.0299,
+      "p95_motion_F296": 4.5905,
+      "p95_motion_F298": 68.0112
+    },
+    {
+      "group": "Gear",
+      "brake_frames": 4.0365,
+      "q296": 0.17,
+      "slope296": -0.00384,
+      "joining_at": 300.0,
+      "p95_motion_F283": 16.5957,
+      "p95_motion_F296": 14.626,
+      "p95_motion_F298": 191.8295
+    },
+    {
+      "group": "Science",
+      "brake_frames": 7.0423,
+      "q296": 0.148,
+      "slope296": -0.0034,
+      "joining_at": 299.82,
+      "p95_motion_F283": 0.5285,
+      "p95_motion_F296": 0.1394,
+      "p95_motion_F298": 0.2496
+    }
+  ],
+  "curve": "B",
+  "handoff": 271.0,
+  "entry_q": 0.326,
+  "entry_derivative": -0.023181818181818182,
+  "handoff_acceleration": 0.0,
+  "peak_frame": 298,
+  "camera": {
+    "name": "B",
+    "yaw": 34.77402991128097,
+    "elev": 30.764789722318735,
+    "roll": 20.227747666782477,
+    "span": 80.3,
+    "aim": [
+      4.349999904632568,
+      0.0,
+      0.1599999964237213
+    ],
+    "range": 172.0,
+    "fov": 26.278574892674616,
+    "magnification": 1.0,
+    "centre_in_B": [
+      1920.0,
+      804.0
+    ],
+    "lens_shift": [
+      0.0,
+      0.0
+    ]
+  },
+  "totals": {
+    "assembly_rows": 75,
+    "matching_schema_rows": 224
+  }
+}

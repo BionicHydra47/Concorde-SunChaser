@@ -1,0 +1,23 @@
+{
+  "triangles": 486632,
+  "camera_sha256": "827c8e86d4265de0b55933a3d6c40aa8922cb32f84ce0c78c2981f630f6a3db3",
+  "test_sha256": "5b94741bfd13a3fd9beb07e21f175275217f868f4ce93f63b616b449deb9f0d7",
+  "geometry_positions_sha256": "c53e748d51d8be4a30c1ebfd703d84fab9895e9aca8cd5abe7c354d8febd8ee4",
+  "sampled_closest_m": 7.405342512912157,
+  "subframe": 147.25,
+  "samples_per_frame": 8,
+  "speed_bound_m_per_frame": 0.8178962964545277,
+  "continuous_clearance_lower_bound_m": 7.35422399438375,
+  "whole_mesh_visible_intervals": [
+    [
+      0,
+      81
+    ],
+    [
+      205,
+      296
+    ]
+  ],
+  "count_full": 174,
+  "nose_clearance_px": 231.93059494175805
+}

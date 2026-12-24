@@ -1,0 +1,105 @@
+{
+  "base": {
+    "origin": {
+      "pattern.py": "a950515732cc33fa65637319a7fe5e167a49a597a3716abbebe49580ce17719e",
+      "match.py": "fbf9f7915604e58726d63b3a6fce82e6ec07a3f9780b840774a3860aaebe66ae",
+      "move.py": "e1f9811255a3ce192269b998baaa24d982c62dd69f229f7b1387c51995b2e060",
+      "render.py": "03ef8f628ab45e842704769b6936c13f3390339f691640f680c07ece5f8de909",
+      "studio.glsl": "1681f9055b71e9e4bf66647134b011574e348a1b3fab8ba8489914aa2e22d283",
+      "blue.glsl": "286d41f8a7cae6f8010cf139f0fa59a176b2161fbd99234c840b051ca333568e",
+      "grade.glsl": "606b9b33dcaf640675353f9daf1226b3825cb0a094e72d5c1c7d6fde11c95328",
+      "halo.glsl": "64f167ddfb6dec132c48710de871008aff6133c96678b6e71bc4402e91d80857",
+      "trace10.glsl": "9d1b7ac20ebff687e35e6003ad663f4b226309df1dce9404a3847dd15d7acfe5",
+      "stella.py": "e3aa49bc297121c35d664b45755d56fc83b299cd3d273084fb4651c29f045085",
+      "cine10.py": "2ab9b64a2408e73446f0c67162d55ce2ba98d71cf9a1aafa224ecad185495efd",
+      "mesh.npy": "bc21093acac33c5a3aec0ac2de5ea71d3e54ac12d8162babf8046a3286a49406",
+      "rig.json": "8474daca737294ed1d0b7306d81e87fcac9d25c7098dac5ec45e8e2ede338066",
+      "layout4.py": "3566bd0b86f7b79c5f5d9290d312fd3cfc879125957a41323cec3202edb961be",
+      "motion5.py": "b472f493b02257f5d9e74fa574eeca9959e349a16d8b21d1974a85af54b4b6f8",
+      "motion6.py": "cf6f895971fe03e4c7605c2fb1e3d9300416d84ba71c212291f2ad61130a6865",
+      "stage4.py": "bd33445d30852074c6f86d04ec43aa3bd46170a724e257910a8670c9ad171a98",
+      "bvh.py": "38ed43613a71b99f376d73859aa5bb040b9cf2ceb9958fed4cd458ef370b2908",
+      "trees.npy": "8efe814cff68efd08babdfcf5f33e717c15327c6d40d401fea7f413c3cbb2db4",
+      "bounds.npy": "c79332f1e8f04038820ed9297dfa0d0d96770adb1abe8da3289348e4ca00b811",
+      "points.npy": "aa9ff629b04bac7bce0dfd4812418672a7f917cf577f55d62cbb8ced65a75107"
+    },
+    "production": {
+      "assets.py": "fde9916b819b4b05dbab16ce566084563ad32541321e64569f555c9338e8285a",
+      "blocking.py": "1d73e4083e93c9037a8cad5853ffb413545120a5ef91c3b942b32cebf5bf3328",
+      "board.py": "aa7ae65a2d013a41a202b31a694684fbd0632ea31bb50f27835aba9b5400671e",
+      "station.glsl": "64dccdeba54e6676f97f80851fa109a458e129875ff7d04468412258f3b06341",
+      "take.py": "6931cc80daac2604cfe6df0df9035c4e548f11490ef172cdecaf594a681f51f1"
+    },
+    "size": [
+      3840,
+      1608
+    ],
+    "tele": false
+  },
+  "retime": {
+    "release.py": "84573205e6625a7c2a83e8fa73fbdbd8ada83aefde302ec913ed9640e4eb4675",
+    "plates.py": "fffcbb90450c01e3cfe955125b727f68d2f3b9e91691fd9523bf352970796447",
+    "motion.py": "0c7139f20b6a484fe1d04263e75ea95f87c23bdffd0211b51963ef37fdc78a67"
+  },
+  "preset": "B",
+  "rebuild": [
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300
+  ],
+  "camera": {
+    "name": "B",
+    "yaw": 34.77402991128097,
+    "elev": 30.764789722318735,
+    "roll": 20.227747666782477,
+    "span": 80.3,
+    "aim": [
+      4.349999904632568,
+      0.0,
+      0.1599999964237213
+    ],
+    "range": 172.0,
+    "fov": 26.278574892674616,
+    "magnification": 1.0,
+    "centre_in_B": [
+      1920.0,
+      804.0
+    ],
+    "lens_shift": [
+      0.0,
+      0.0
+    ]
+  },
+  "size": [
+    3840,
+    1608
+  ],
+  "fps": 24
+}
